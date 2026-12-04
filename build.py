@@ -179,7 +179,7 @@ def page(lang):
 <a class="skip" href="#main">{E(t["skip"])}</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="{img("logo.png")}" alt="Brave" width="88" height="44"><span>mind body</span></a>
+    <a class="brand" href="#top"><img src="{img("logo.png")}" alt="Brave Mind Body" width="88" height="44"></a>
     <nav class="nav" id="nav" aria-label="{E(t["menu"])}">{nav}</nav>
     <div class="tools">
       <a class="lang" href="{link(frm, PAGES[other])}" hreflang="{other}" lang="{other}" aria-label="{E(t["other_label"])}">{t["other"]}</a>
