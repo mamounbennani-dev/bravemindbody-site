@@ -79,8 +79,8 @@ p{margin:0}
 /* practitioners */
 .intro-block{max-width:720px;display:flex;flex-direction:column;gap:16px;margin-bottom:56px}
 .people{display:flex;flex-direction:column;gap:28px}
-.person{background:var(--card);border-radius:var(--r);display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);align-items:center;overflow:hidden}
-.person:nth-child(2){grid-template-columns:minmax(0,1fr) minmax(0,400px)}
+.person{background:var(--card);border-radius:var(--r);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;overflow:hidden}
+.person:nth-child(2){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .person:nth-child(2) img{order:2}
 .person img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 30%;align-self:start}
 .person-body{padding:clamp(24px,3.5vw,48px);display:flex;flex-direction:column;gap:14px;max-width:680px}
