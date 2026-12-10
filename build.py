@@ -32,12 +32,12 @@ T = {
   desc="Studio de massothérapie partagé par Maud Verney et Mamoun Bennani, massothérapeutes (RMPQ). Deep tissue, relâchement myofascial, prénatal, thaï. Près du métro Laurier.",
   skip="Aller au contenu", menu="Menu", book="Réserver", other="EN", other_label="English",
   nav=[("approche","Approche"),("praticiens","Maud et Mamoun"),("soins","Soins"),("studio","Le studio"),("contact","Contact")],
-  kicker="Massothérapie dans le Plateau, Montréal",
+  kicker="Massothérapie dans le Plateau-Mont-Royal, à Montréal",
   h1="Rester là où le corps a quelque chose à dire.",
   intro="Brave, c’est le studio que partagent Maud Verney et Mamoun Bennani, massothérapeutes. Deux pratiques, deux sensibilités, une même façon d’écouter : en profondeur, sans forcer, avec vous.",
   book_maud="Réserver avec Maud", book_mamoun="Réserver avec Mamoun",
-  where="Studio 101-A · 350, boul. Saint-Joseph E · à 4 minutes du métro Laurier · reçus d’assurance",
-  hero_alt="Maud et Mamoun debout dans leur salle de soins, entre la table de massage et les planches d’anatomie",
+  where="350, boul. Saint-Joseph E · métro Laurier",
+  hero_alt="Maud masse le haut du dos d’une cliente allongée, dans une salle aux murs vert sauge",
   hero_tag="Maud et Mamoun, au studio",
   ap_h="Ce que nous partageons",
   ap_lead="Nous n’avons pas forcément les mêmes clients, mais nous travaillons de la même façon. Que vous choisissiez Maud ou Mamoun, vous retrouverez ces quatre choses.",
@@ -59,7 +59,7 @@ T = {
   mamoun_tags="Deep tissue · sportif · thaï et étirements assistés · points gâchettes · entraînement",
   mamoun_alt="Portrait de Mamoun Bennani, souriant",
   photos_label="Au studio",
-  photos=[("maud-deep.jpg","Maud travaille le haut du dos d’une cliente"),("massage-back.jpg","Mamoun travaille le dos d’un client"),("maud-hands.jpg","Les mains de Maud posées sur le ventre d’une cliente"),("thai-stretch-2.jpg","Mamoun guide un étirement assisté au sol")],
+  photos=[("band-maud-neck.jpg","Les mains de Maud travaillent la nuque d’une cliente"),("band-mamoun-back.jpg","Mamoun travaille le dos d’un client en profondeur"),("band-maud-hands.jpg","Les mains de Maud posées sur le ventre d’une cliente"),("band-mamoun-stretch.jpg","Mamoun guide un étirement de l’épaule")],
   sv_h="Les soins",
   sv_lead="Chaque séance est faite sur mesure. Les tarifs et les disponibilités se trouvent dans la réservation de chacun.",
   sv_note="Reçus d’assurance pour tous les massages.",
@@ -91,12 +91,12 @@ T = {
   desc="A massage therapy studio shared by Maud Verney and Mamoun Bennani, registered massage therapists (RMPQ). Deep tissue, myofascial release, prenatal, Thai. Near Laurier metro.",
   skip="Skip to content", menu="Menu", book="Book", other="FR", other_label="Français",
   nav=[("approche","Approach"),("praticiens","Maud and Mamoun"),("soins","Treatments"),("studio","The studio"),("contact","Contact")],
-  kicker="Massage therapy in the Plateau, Montréal",
+  kicker="Massage therapy in the Plateau-Mont-Royal, Montréal",
   h1="Staying where the body has something to say.",
   intro="Brave is the studio Maud Verney and Mamoun Bennani share as massage therapists. Two practices, two sensibilities, one way of listening: in depth, without forcing, together with you.",
   book_maud="Book with Maud", book_mamoun="Book with Mamoun",
-  where="Studio 101-A · 350 boulevard Saint-Joseph E · 4 minutes from Laurier metro · insurance receipts",
-  hero_alt="Maud and Mamoun standing in their treatment room, between the massage table and anatomy prints",
+  where="350 boulevard Saint-Joseph E · Laurier metro",
+  hero_alt="Maud massaging the upper back of a client lying on her side, in a sage-green treatment room",
   hero_tag="Maud and Mamoun at the studio",
   ap_h="What we share",
   ap_lead="We don’t always see the same clients, but we work the same way. Whether you choose Maud or Mamoun, you’ll find these four things.",
@@ -118,7 +118,7 @@ T = {
   mamoun_tags="Deep tissue · sports · Thai and assisted stretching · trigger points · training",
   mamoun_alt="Portrait of Mamoun Bennani smiling",
   photos_label="At the studio",
-  photos=[("maud-deep.jpg","Maud working on a client’s upper back"),("massage-back.jpg","Mamoun working on a client’s back"),("maud-hands.jpg","Maud’s hands resting on a client’s abdomen"),("thai-stretch-2.jpg","Mamoun guiding an assisted stretch on the floor")],
+  photos=[("band-maud-neck.jpg","Maud’s hands working on a client’s neck"),("band-mamoun-back.jpg","Mamoun doing deep work on a client’s back"),("band-maud-hands.jpg","Maud’s hands resting on a client’s abdomen"),("band-mamoun-stretch.jpg","Mamoun guiding a shoulder stretch")],
   sv_h="Treatments",
   sv_lead="Every session is tailored to you. Rates and availability are in each practitioner’s booking page.",
   sv_note="Insurance receipts for all massages.",
@@ -168,7 +168,7 @@ def page(lang):
 <link rel="canonical" href="{alt_fr if lang == "fr" else alt_en}">
 <link rel="alternate" hreflang="fr" href="{alt_fr}"><link rel="alternate" hreflang="en" href="{alt_en}"><link rel="alternate" hreflang="x-default" href="{alt_fr}">
 <meta property="og:title" content="{E(t["title"])}"><meta property="og:description" content="{E(t["desc"])}">
-<meta property="og:image" content="{SITE}/img/studio-duo.jpg">
+<meta property="og:image" content="{SITE}/img/hero-maud.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{asset(frm, "style.css")}">
@@ -190,22 +190,25 @@ def page(lang):
 </header>
 
 <main id="main">
-<section class="hero sec" id="top">
+<section class="hero" id="top">
+  <img class="hero-img" src="{img("hero-maud.jpg")}" alt="{E(t["hero_alt"])}" fetchpriority="high">
   <div class="wrap">
     <div class="hero-text">
       <p class="kicker">{E(t["kicker"])}</p>
       <h1>{E(t["h1"])}</h1>
-      <p class="intro">{E(t["intro"])}</p>
       <div class="btns">
-        <a class="btn btn-dark" href="{BOOK_MAUD}">{E(t["book_maud"])}</a>
-        <a class="btn btn-line" href="{BOOK_MAMOUN}">{E(t["book_mamoun"])}</a>
+        <a class="btn btn-cream" href="{BOOK_MAUD}">{E(t["book_maud"])}</a>
+        <a class="btn btn-light" href="{BOOK_MAMOUN}">{E(t["book_mamoun"])}</a>
       </div>
-      <p class="small">{E(t["where"])}</p>
+      <p class="where">{E(t["where"])}</p>
     </div>
-    <figure>
-      <img src="{img("studio-duo.jpg")}" alt="{E(t["hero_alt"])}" fetchpriority="high">
-      <figcaption class="tag">{E(t["hero_tag"])}</figcaption>
-    </figure>
+  </div>
+</section>
+
+<section class="welcome sec">
+  <div class="wrap">
+    <img class="welcome-mark" src="{img("logo.png")}" alt="" width="120" height="60" loading="lazy">
+    <p>{E(t["intro"])}</p>
   </div>
 </section>
 
