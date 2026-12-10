@@ -64,15 +64,13 @@ T = {
   photos_label="Au studio",
   photos=[("band-maud-neck.jpg","Les mains de Maud travaillent la nuque d’une cliente"),("band-mamoun-back.jpg","Mamoun travaille le dos d’un client en profondeur"),("band-maud-hands.jpg","Les mains de Maud posées sur le ventre d’une cliente"),("band-mamoun-stretch.jpg","Mamoun guide un étirement de l’épaule")],
   sv_h="Les soins",
-  sv_lead="Chaque séance est faite sur mesure. Les tarifs et les disponibilités se trouvent dans la réservation de chacun.",
+  sv_lead="Chaque séance est faite sur mesure. Reçus d’assurance pour tous les massages.",
   sv_note="Reçus d’assurance pour tous les massages.",
   both="Maud et Mamoun",
   services=[
-    ("Massage en profondeur (deep tissue)","both"),("Relâchement myofascial et fascias","both"),
-    ("Massage thérapeutique","both"),("Régulation du système nerveux","both"),
-    ("Massage prénatal et postnatal","maud"),("Détente et relaxation musculaire","maud"),
-    ("Ventouses en silicone","maud"),("Massage pour enfants, dès 6 ans","maud"),
-    ("Massage thaï et étirements assistés","mamoun"),("Entraînement personnel","mamoun"),
+    ("Maud et Mamoun","Massage thérapeutique en profondeur","Deep tissue, fascias et points gâchettes, pour les tensions qui s’installent et reviennent."),
+    ("Maud","Grossesse, détente et famille","Massage prénatal et postnatal, détente, ventouses, et massage pour enfants dès 6 ans."),
+    ("Mamoun","Étirements et mouvement","Massage thaï, étirements assistés et entraînement, pour bouger plus librement."),
   ],
   st_h="Le studio",
   st_lead="Une seule salle, calme et chaleureuse. Lumière douce, bois clair, rien de superflu : un endroit pour déposer ce que vous portez.",
@@ -123,15 +121,13 @@ T = {
   photos_label="At the studio",
   photos=[("band-maud-neck.jpg","Maud’s hands working on a client’s neck"),("band-mamoun-back.jpg","Mamoun doing deep work on a client’s back"),("band-maud-hands.jpg","Maud’s hands resting on a client’s abdomen"),("band-mamoun-stretch.jpg","Mamoun guiding a shoulder stretch")],
   sv_h="Treatments",
-  sv_lead="Every session is tailored to you. Rates and availability are in each practitioner’s booking page.",
+  sv_lead="Every session is tailored to you. Insurance receipts for all massages.",
   sv_note="Insurance receipts for all massages.",
   both="Maud and Mamoun",
   services=[
-    ("Deep tissue massage","both"),("Myofascial release and fascia work","both"),
-    ("Therapeutic massage","both"),("Nervous system regulation","both"),
-    ("Prenatal and postnatal massage","maud"),("Relaxation massage","maud"),
-    ("Silicone cupping","maud"),("Massage for children, from age 6","maud"),
-    ("Thai massage and assisted stretching","mamoun"),("Personal training","mamoun"),
+    ("Maud and Mamoun","Deep therapeutic massage","Deep tissue, fascia and trigger points, for tension that settles in and keeps coming back."),
+    ("Maud","Pregnancy, relaxation and family","Prenatal and postnatal massage, relaxation, cupping, and massage for children from age 6."),
+    ("Mamoun","Stretching and movement","Thai massage, assisted stretching and training, to move more freely."),
   ],
   st_h="The studio",
   st_lead="One calm, warm room. Soft light, pale wood, nothing extra: a place to set down what you’re carrying.",
@@ -158,7 +154,7 @@ def page(lang):
     nav = "".join(f'<a href="#{i}">{E(l)}</a>' for i, l in t["nav"])
     pillars = "".join(f'<div><h3>{E(h)}</h3><p>{E(p)}</p></div>' for h, p in t["pillars"])
     photos = "".join(f'<img src="{img(f)}" alt="{E(a)}" loading="lazy" decoding="async">' for f, a in t["photos"])
-    svcs = "".join(f'<li><span class="name">{E(n)}</span><span class="who">{E(who[w])}</span></li>' for n, w in t["services"])
+    svcs = "".join(f'<article class="care"><p class="who">{E(w)}</p><h3>{E(n)}</h3><p>{E(d)}</p></article>' for w, n, d in t["services"])
     facts = "".join(f'<dt>{E(k)}</dt><dd>{E(v)}</dd>' for k, v in t["facts"])
     alt_fr = SITE + "/"; alt_en = SITE + "/en/"
     return f'''<!DOCTYPE html>
@@ -254,8 +250,8 @@ def page(lang):
 
 <section class="services sec" id="soins">
   <div class="wrap">
-    <div class="side"><h2 class="h2">{E(t["sv_h"])}</h2><p class="lead">{E(t["sv_lead"])}</p><p class="small">{E(t["sv_note"])}</p></div>
-    <ul class="svc">{svcs}</ul>
+    <div class="split"><h2 class="h2">{E(t["sv_h"])}</h2><p class="lead">{E(t["sv_lead"])}</p></div>
+    <div class="cares">{svcs}</div>
   </div>
 </section>
 
