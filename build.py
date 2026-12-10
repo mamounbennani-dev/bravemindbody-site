@@ -17,6 +17,9 @@ MAPS = "https://www.google.com/maps/search/?api=1&query=350+boulevard+Saint-Jose
 
 PAGES = {"fr": "index.html", "en": "en/index.html"}
 
+import hashlib
+CSSV = hashlib.sha1(open("src/style.css", "rb").read()).hexdigest()[:8]  # cache-buster for the stylesheet
+
 def link(frm, to):
     if CLEAN:
         return "/" + to.replace("index.html", "")
@@ -171,7 +174,7 @@ def page(lang):
 <meta property="og:image" content="{SITE}/img/hero-maud.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{asset(frm, "style.css")}">
+<link rel="stylesheet" href="{asset(frm, "style.css")}?v={CSSV}">
 <link rel="icon" type="image/png" href="{asset(frm, "favicon.png")}"><link rel="apple-touch-icon" href="{img("icon-180.png")}">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Brave Mind Body","url":"{SITE}","telephone":"+1-438-868-2805","address":{{"@type":"PostalAddress","streetAddress":"350 boulevard Saint-Joseph E, studio 101-A","addressLocality":"Montréal","addressRegion":"QC","addressCountry":"CA"}}}}</script>
 </head>
