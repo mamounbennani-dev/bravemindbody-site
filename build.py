@@ -40,7 +40,7 @@ T = {
   intro="Brave, c’est le studio que partagent Maud Verney et Mamoun Bennani, massothérapeutes. Deux pratiques, deux sensibilités, une même façon d’écouter : en profondeur, sans forcer, avec vous.",
   book_maud="Réserver avec Maud", book_mamoun="Réserver avec Mamoun",
   where="350, boul. Saint-Joseph E · métro Laurier",
-  hero_alt="Maud masse le haut du dos d’une cliente allongée, dans une salle aux murs vert sauge",
+  hero_alt="Maud étire le bras d’une cliente allongée ; Mamoun travaille l’épaule d’un client",
   hero_tag="Maud et Mamoun, au studio",
   ap_h="Ce que nous partageons",
   ap_lead="Nous n’avons pas forcément les mêmes clients, mais nous travaillons de la même façon. Que vous choisissiez Maud ou Mamoun, vous retrouverez ces quatre choses.",
@@ -99,7 +99,7 @@ T = {
   intro="Brave is the studio Maud Verney and Mamoun Bennani share as massage therapists. Two practices, two sensibilities, one way of listening: in depth, without forcing, together with you.",
   book_maud="Book with Maud", book_mamoun="Book with Mamoun",
   where="350 boulevard Saint-Joseph E · Laurier metro",
-  hero_alt="Maud massaging the upper back of a client lying on her side, in a sage-green treatment room",
+  hero_alt="Maud stretching a client’s arm; Mamoun working on a client’s shoulder",
   hero_tag="Maud and Mamoun at the studio",
   ap_h="What we share",
   ap_lead="We don’t always see the same clients, but we work the same way. Whether you choose Maud or Mamoun, you’ll find these four things.",
@@ -171,7 +171,7 @@ def page(lang):
 <link rel="canonical" href="{alt_fr if lang == "fr" else alt_en}">
 <link rel="alternate" hreflang="fr" href="{alt_fr}"><link rel="alternate" hreflang="en" href="{alt_en}"><link rel="alternate" hreflang="x-default" href="{alt_fr}">
 <meta property="og:title" content="{E(t["title"])}"><meta property="og:description" content="{E(t["desc"])}">
-<meta property="og:image" content="{SITE}/img/hero-maud.jpg">
+<meta property="og:image" content="{SITE}/img/hero-duo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{asset(frm, "style.css")}?v={CSSV}">
@@ -194,7 +194,7 @@ def page(lang):
 
 <main id="main">
 <section class="hero" id="top">
-  <img class="hero-img" src="{img("hero-maud.jpg")}" alt="{E(t["hero_alt"])}" fetchpriority="high">
+  <img class="hero-img" src="{img("hero-duo.jpg")}" alt="{E(t["hero_alt"])}" fetchpriority="high">
   <div class="wrap">
     <div class="hero-text">
       <p class="kicker">{E(t["kicker"])}</p>
