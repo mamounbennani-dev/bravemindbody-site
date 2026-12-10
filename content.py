@@ -1,0 +1,213 @@
+# -*- coding: utf-8 -*-
+"""All the words of the Brave Mind Body site, in French and English.
+
+Change text here, then run: python3 build.py
+FAQ answers may contain simple links.
+"""
+
+SITE = "https://www.bravemindbody.com"
+PHONE = "438 868-2805"
+PHONE_TEL = "+14388682805"
+EMAIL_MAUD = "maud.kcl.verney@gmail.com"
+EMAIL_MAMOUN = "mamounbennani@gmail.com"
+SITE_MAMOUN = {"fr": "https://www.mamounbennani.com/fr/", "en": "https://www.mamounbennani.com/"}
+MAPS = "https://www.google.com/maps/search/?api=1&query=350+boulevard+Saint-Joseph+E+Montr%C3%A9al+QC"
+
+# GOrendezvous (online booking) — one link per practitioner, plus the whole studio
+BOOK = {
+    "maud": "https://www.gorendezvous.com/bookingwidget/?companyId=126434&includedProfessionalIds=4127156",
+    "mamoun": "https://www.gorendezvous.com/bookingwidget/?companyId=126434&eids=150102",
+    "studio": "https://www.gorendezvous.com/bookingwidget/?companyId=126434",
+}
+
+T = {
+# =============================================================== FRANÇAIS
+"fr": dict(
+  title="Brave Mind Body · Massothérapie dans le Plateau-Mont-Royal, Montréal",
+  desc="Studio de massothérapie de Maud Verney et Mamoun Bennani, massothérapeutes membres RMPQ : massage en profondeur, relâchement myofascial, prénatal, thaï. Près du métro Laurier. Reçus d’assurance.",
+  skip="Aller au contenu", menu="Menu", book="Réserver", other="EN", other_label="English",
+  nav=[("approche", "Approche"), ("reserver", "Maud et Mamoun"), ("soins", "Soins"), ("studio", "Le studio"), ("faq", "Questions"), ("contact", "Contact")],
+  kicker="Massothérapie dans le Plateau-Mont-Royal, à Montréal",
+  h1="Rester là où le corps a quelque chose à dire.",
+  where="350, boul. Saint-Joseph E · métro Laurier",
+  hero_alt="Maud étire le bras d’une cliente allongée ; Mamoun travaille l’épaule d’un client",
+  intro="Brave, c’est le studio que partagent Maud Verney et Mamoun Bennani, massothérapeutes. Deux pratiques, deux sensibilités, une même façon d’écouter : en profondeur, sans forcer, avec vous.",
+
+  ap_h="Ce que nous partageons",
+  ap_lead="Nous n’avons pas forcément les mêmes clients, mais nous travaillons de la même façon. Que vous choisissiez Maud ou Mamoun, vous retrouverez ces quatre choses.",
+  pillars=[
+    ("Une approche non directive", "On ne force pas le changement : on vous y accompagne. Vous savez ce que nous faisons et pourquoi, pour faire partie du processus."),
+    ("Rester où ça coince", "Nos techniques viennent du travail en profondeur (deep tissue, fascias). On prend le temps de rester avec l’inconfort, à votre rythme, jusqu’à ce que ça relâche."),
+    ("La conscience du corps", "On pose beaucoup de questions, pas seulement pour savoir, mais pour vous aider à sentir ce qui se passe dans votre corps et ce qu’il exprime."),
+    ("Entre les séances", "Le plus grand changement se fait dehors. Vous repartez avec une ou deux pistes simples pour continuer chez vous."),
+  ],
+
+  pp_h="Choisissez la personne qui vous convient",
+  pp_lead="Certaines personnes préfèrent être traitées par une femme, d’autres par un homme ; certaines aiment un toucher plus enveloppant, d’autres plus direct. L’approche reste la même, le choix vous appartient.",
+  book_with={"maud": "Réserver avec Maud", "mamoun": "Réserver avec Mamoun"},
+  with_maud="Avec Maud", with_mamoun="Avec Mamoun",
+  book_online="Réserver en ligne",
+  her_site="", his_site="Son site",
+  receipts="Reçus d’assurance pour tous les massages. Réservation en ligne avec GOrendezvous, ou par téléphone au 438 868-2805.",
+  maud=dict(
+    role="Massothérapeute (RMPQ)",
+    desc="La précision du toucher, entre douceur et profondeur. Spécialiste du relâchement myofascial, Maud s’intéresse au lien entre les tensions physiques et émotionnelles, et adapte chaque rendez-vous à la personne qu’elle a devant elle.",
+    tags="Thérapeutique · tissus profonds · relâchement myofascial · prénatal · système nerveux · ventouses · enfants",
+    prices=[("30 min", "75 $"), ("60 min", "120 $"), ("75 min", "150 $"), ("90 min", "170 $")],
+    price_note="Massage thérapeutique, tissus profonds ou prénatal.",
+    alt="Portrait de Maud Verney, souriante, devant des plantes",
+  ),
+  mamoun=dict(
+    role="Massothérapeute (RMPQ) et entraîneur",
+    desc="Calme et posé, Mamoun travaille en profondeur et relie le massage au mouvement : ce que le corps répète, on le comprend, puis on le renforce pour sortir des vieux schémas.",
+    tags="Tissus profonds · sportif · thaï et étirements assistés · points gâchettes · entraînement",
+    prices=[("60 min", "115 $"), ("90 min", "160 $"), ("120 min", "210 $")],
+    price_note="Massage thérapeutique, sportif ou thaï.",
+    alt="Portrait de Mamoun Bennani, souriant",
+  ),
+
+  photos_label="Au studio",
+  photos=[("band-maud-neck.jpg", "Les mains de Maud travaillent la nuque d’une cliente"), ("band-mamoun-back.jpg", "Mamoun travaille le dos d’un client en profondeur"),
+          ("band-maud-hands.jpg", "Les mains de Maud posées sur le ventre d’une cliente"), ("band-mamoun-stretch.jpg", "Mamoun guide un étirement de l’épaule")],
+
+  sv_h="Les soins",
+  sv_lead="Chaque séance est faite sur mesure. Reçus d’assurance pour tous les massages.",
+  who={"both": "Maud et Mamoun", "maud": "Maud", "mamoun": "Mamoun"},
+  services=[
+    ("both", "Massage thérapeutique en profondeur", "Tissus profonds, fascias et points gâchettes, pour les tensions qui s’installent et reviennent."),
+    ("maud", "Grossesse, détente et famille", "Massage prénatal, massage pour apaiser le système nerveux, ventouses, et massage pour enfants dès 6 ans."),
+    ("mamoun", "Étirements et mouvement", "Massage thaï, étirements assistés et entraînement, pour bouger plus librement."),
+  ],
+
+  st_h="Le studio",
+  st_lead="Une seule salle, calme et chaleureuse. Lumière douce, bois clair, rien de superflu : un endroit pour déposer ce que vous portez.",
+  st_alt="La salle de soins du studio 101-A : table de massage, lampes chaudes, planches d’anatomie",
+  street="350, boul. Saint-Joseph E",
+  facts=[("Adresse", "Studio 101-A, 350, boul. Saint-Joseph E, Montréal"), ("Métro", "Laurier (ligne orange), à 4 minutes à pied"),
+         ("Stationnement", "Difficile dans le Plateau : le métro ou le vélo, c’est plus simple"), ("Accès", "Le studio n’est pas accessible en fauteuil roulant")],
+  directions="Itinéraire",
+
+  faq_h="Questions fréquentes",
+  faq_lead="Les détails pratiques avant votre premier rendez-vous. Votre question n’est pas là ? Appelez-nous au 438 868-2805.",
+  faq=[
+    ("Fournissez-vous des reçus d’assurance ?",
+     "Oui. Nous sommes tous les deux massothérapeutes membres du RMPQ (Réseau des massothérapeutes professionnels du Québec). Chaque massage donne droit à un reçu officiel, à envoyer à votre assureur. La couverture varie d’un régime à l’autre : vérifiez combien le vôtre rembourse."),
+    ("Avec qui réserver ?",
+     "Avec la personne qui vous attire. Nous partageons la même approche, mais chacun a son toucher et ses spécialités. Maud offre aussi le massage prénatal, les ventouses et le massage pour enfants ; Mamoun, le massage thaï, les étirements assistés et l’entraînement. Vous hésitez ? Appelez-nous, on vous guidera."),
+    ("Comment se passe un premier rendez-vous ?",
+     "Arrivez 5 à 10 minutes d’avance. On prend d’abord quelques minutes pour parler de votre historique de santé, de ce qui se passe et de ce que vous voulez travailler. Ensuite, on adapte la séance à vous, et on vous explique ce qu’on fait au fur et à mesure."),
+    ("Quelle durée choisir ?",
+     "60 minutes convient bien pour une ou deux zones, comme le cou et les épaules ou le bas du dos. 90 minutes laisse le temps de travailler tout le corps, ou des tensions installées depuis longtemps."),
+    ("Qu’est-ce que je porte ?",
+     "Pour le massage thérapeutique, vous vous dévêtez selon votre confort et vous restez couvert·e d’un drap : seule la zone travaillée est découverte. Pour le massage thaï et les étirements assistés, vous restez habillé·e : portez des vêtements amples."),
+    ("Comment réserver ?",
+     "En ligne, avec <a href=\"{BOOK_MAUD}\" target=\"_blank\" rel=\"noopener\">Maud</a> ou avec <a href=\"{BOOK_MAMOUN}\" target=\"_blank\" rel=\"noopener\">Mamoun</a> sur GOrendezvous. Vous pouvez aussi nous appeler au 438 868-2805."),
+  ],
+
+  ws_h="Ateliers",
+  ws_p="Des expériences en groupe autour du toucher, du mouvement et de l’écoute du corps, au studio ou en retraite.",
+  ws_link="Écrivez-nous pour les prochains ateliers",
+  ws_subject="Ateliers Brave",
+  ws_alt="Un atelier de groupe au sol, dans une salle lumineuse pleine de plantes",
+  ct_h="Nous joindre", ct_p="Une question avant de réserver ? Écrivez à la personne de votre choix, ou appelez-nous.",
+  ct_phone="Téléphone",
+
+  ft_p="Massothérapie en profondeur dans le Plateau-Mont-Royal. Un studio, deux praticiens.",
+  ft_studio="Le studio",
+),
+
+# =============================================================== ENGLISH
+"en": dict(
+  title="Brave Mind Body · Massage therapy in the Plateau-Mont-Royal, Montréal",
+  desc="Massage therapy studio of Maud Verney and Mamoun Bennani, registered massage therapists (RMPQ): deep tissue, myofascial release, prenatal, Thai. Near Laurier metro. Insurance receipts.",
+  skip="Skip to content", menu="Menu", book="Book", other="FR", other_label="Français",
+  nav=[("approche", "Approach"), ("reserver", "Maud and Mamoun"), ("soins", "Treatments"), ("studio", "The studio"), ("faq", "Questions"), ("contact", "Contact")],
+  kicker="Massage therapy in the Plateau-Mont-Royal, Montréal",
+  h1="Staying where the body has something to say.",
+  where="350 boulevard Saint-Joseph E · Laurier metro",
+  hero_alt="Maud stretching a client’s arm; Mamoun working on a client’s shoulder",
+  intro="Brave is the studio Maud Verney and Mamoun Bennani share as massage therapists. Two practices, two sensibilities, one way of listening: in depth, without forcing, together with you.",
+
+  ap_h="What we share",
+  ap_lead="We don’t always see the same clients, but we work the same way. Whether you choose Maud or Mamoun, you’ll find these four things.",
+  pillars=[
+    ("A non-directive approach", "We don’t force change: we go through it with you. You know what we’re doing and why, so you’re part of the process."),
+    ("Staying where it’s stuck", "Our techniques come from deep work (deep tissue, fascia). We take the time to stay with the discomfort, at your pace, until it lets go."),
+    ("Body awareness", "We ask a lot of questions, not just to gather information, but to help you feel what’s happening in your body and what it’s expressing."),
+    ("Between sessions", "The biggest change happens outside the studio. You leave with one or two simple things to keep working on at home."),
+  ],
+
+  pp_h="Choose the person who feels right",
+  pp_lead="Some people prefer to be treated by a woman, others by a man; some like a more enveloping touch, others a more direct one. The approach stays the same, and the choice is yours.",
+  book_with={"maud": "Book with Maud", "mamoun": "Book with Mamoun"},
+  with_maud="With Maud", with_mamoun="With Mamoun",
+  book_online="Book online",
+  her_site="", his_site="His site",
+  receipts="Insurance receipts for all massages. Book online through GOrendezvous, or call 438 868-2805.",
+  maud=dict(
+    role="Registered massage therapist (RMPQ)",
+    desc="Precise touch, between gentleness and depth. A specialist in myofascial release, Maud is interested in how physical and emotional tension connect, and tailors each appointment to the person in front of her.",
+    tags="Therapeutic · deep tissue · myofascial release · prenatal · nervous system · cupping · children",
+    prices=[("30 min", "$75"), ("60 min", "$120"), ("75 min", "$150"), ("90 min", "$170")],
+    price_note="Therapeutic, deep tissue or prenatal massage.",
+    alt="Portrait of Maud Verney smiling in front of plants",
+  ),
+  mamoun=dict(
+    role="Registered massage therapist (RMPQ) and trainer",
+    desc="Calm and grounded, Mamoun works in depth and links massage to movement: what the body keeps repeating, we understand, then strengthen, to step out of old patterns.",
+    tags="Deep tissue · sports · Thai and assisted stretching · trigger points · training",
+    prices=[("60 min", "$115"), ("90 min", "$160"), ("120 min", "$210")],
+    price_note="Therapeutic, sports or Thai massage.",
+    alt="Portrait of Mamoun Bennani smiling",
+  ),
+
+  photos_label="At the studio",
+  photos=[("band-maud-neck.jpg", "Maud’s hands working on a client’s neck"), ("band-mamoun-back.jpg", "Mamoun doing deep work on a client’s back"),
+          ("band-maud-hands.jpg", "Maud’s hands resting on a client’s abdomen"), ("band-mamoun-stretch.jpg", "Mamoun guiding a shoulder stretch")],
+
+  sv_h="Treatments",
+  sv_lead="Every session is tailored to you. Insurance receipts for all massages.",
+  who={"both": "Maud and Mamoun", "maud": "Maud", "mamoun": "Mamoun"},
+  services=[
+    ("both", "Deep therapeutic massage", "Deep tissue, fascia and trigger points, for tension that settles in and keeps coming back."),
+    ("maud", "Pregnancy, calm and family", "Prenatal massage, massage to settle the nervous system, cupping, and massage for children from age 6."),
+    ("mamoun", "Stretching and movement", "Thai massage, assisted stretching and training, to move more freely."),
+  ],
+
+  st_h="The studio",
+  st_lead="One calm, warm room. Soft light, pale wood, nothing extra: a place to set down what you’re carrying.",
+  st_alt="The treatment room at Studio 101-A: massage table, warm lamps, anatomy prints",
+  street="350 boulevard Saint-Joseph E",
+  facts=[("Address", "Studio 101-A, 350 boulevard Saint-Joseph E, Montréal"), ("Metro", "Laurier (orange line), a 4-minute walk"),
+         ("Parking", "Hard to find in the Plateau: the metro or a bike is easier"), ("Access", "The studio isn’t wheelchair accessible")],
+  directions="Get directions",
+
+  faq_h="Questions",
+  faq_lead="The practical details before your first appointment. Don’t see your question? Call us at 438 868-2805.",
+  faq=[
+    ("Do you provide insurance receipts?",
+     "Yes. We’re both registered massage therapists with the RMPQ (Réseau des massothérapeutes professionnels du Québec). Every massage comes with an official receipt to send to your insurer. Coverage varies from plan to plan, so check how much yours reimburses."),
+    ("Who should I book with?",
+     "With whoever you feel drawn to. We share the same approach, but each of us has our own touch and specialties. Maud also offers prenatal massage, cupping and massage for children; Mamoun offers Thai massage, assisted stretching and training. Not sure? Call us and we’ll help you choose."),
+    ("What happens at a first appointment?",
+     "Arrive 5 to 10 minutes early. We first take a few minutes to go over your health history, what’s going on and what you’d like to work on. Then we adapt the session to you, and explain what we’re doing as we go."),
+    ("Which length should I book?",
+     "60 minutes works well for one or two areas, like the neck and shoulders or the lower back. 90 minutes gives time for the whole body, or for tension that has been building for a long time."),
+    ("What should I wear?",
+     "For therapeutic massage, you undress to your comfort level and stay covered with a sheet: only the area being worked on is uncovered. For Thai massage and assisted stretching, you stay dressed, so wear loose clothes."),
+    ("How do I book?",
+     "Online, with <a href=\"{BOOK_MAUD}\" target=\"_blank\" rel=\"noopener\">Maud</a> or with <a href=\"{BOOK_MAMOUN}\" target=\"_blank\" rel=\"noopener\">Mamoun</a> on GOrendezvous. You can also call us at 438 868-2805."),
+  ],
+
+  ws_h="Workshops",
+  ws_p="Group experiences around touch, movement and listening to the body, at the studio or on retreat.",
+  ws_link="Write to us about upcoming workshops",
+  ws_subject="Brave workshops",
+  ws_alt="A group workshop on the floor in a bright room full of plants",
+  ct_h="Reach us", ct_p="A question before booking? Write to whichever of us you like, or give us a call.",
+  ct_phone="Phone",
+
+  ft_p="Deep massage therapy in the Plateau-Mont-Royal. One studio, two practitioners.",
+  ft_studio="The studio",
+),
+}

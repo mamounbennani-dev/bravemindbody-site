@@ -1,0 +1,21 @@
+{
+  // Cloudflare hosting settings for www.bravemindbody.com.
+  // The finished site is in /dist (made by: python3 build.py).
+  "name": "bravemindbody-site",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Switch on when Maud and Mamoun decide to move bravemindbody.com off Wix
+  // (the domain must first be added to Cloudflare):
+  // "routes": [
+  //   { "pattern": "www.bravemindbody.com", "custom_domain": true },
+  //   { "pattern": "bravemindbody.com", "custom_domain": true }
+  // ],
+  "workers_dev": true
+}

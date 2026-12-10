@@ -1,0 +1,30 @@
+// Brave Mind Body on Cloudflare.
+// 1. Sends bravemindbody.com to www.bravemindbody.com (one main address for Google).
+// 2. Sends the old Wix pages to the right place on the new one-page site, so old links and
+//    Google results keep working.
+// 3. Serves the finished site from /dist.
+const OLD_PAGES = {
+  "/services-9": "/#soins",
+  "/entrainement": "/#soins",
+  "/projects": "/#ateliers",
+  "/contact": "/#contact",
+  "/a-propos": "/#reserver",
+  "/%C3%A0-propos": "/#reserver",
+  "/blog": "/",
+  "/general-9": "/",
+};
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.hostname === "bravemindbody.com") {
+      url.hostname = "www.bravemindbody.com";
+      return Response.redirect(url.toString(), 301);
+    }
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+    const to = OLD_PAGES[path] || OLD_PAGES[path.toLowerCase()];
+    if (to) return Response.redirect(url.origin + to, 301);
+    if (path.startsWith("/post/") || path.startsWith("/blog/")) return Response.redirect(url.origin + "/", 301);
+    return env.ASSETS.fetch(request);
+  },
+};

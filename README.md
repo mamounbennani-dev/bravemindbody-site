@@ -1,7 +1,17 @@
 # Brave Mind Body — site
 
-New website for Brave Mind Body, the studio shared by Maud Verney and Mamoun Bennani (studio 101-A, 350 boul. Saint-Joseph E, Montréal).
+The shared website of Maud Verney and Mamoun Bennani, massage therapists at Studio 101-A,
+350 boulevard Saint-Joseph E, Montréal.
 
-- Content (French and English) lives in `build.py`, styles in `src/style.css`, photos in `src/img/`.
-- `python3 build.py` rebuilds the site into `docs/` (served by GitHub Pages as a preview).
-- `python3 build.py --clean` builds with clean `/` and `/en/` links, for the final domain.
+- **Words** (French and English): `content.py`. Booking links are at the top of that file.
+- **Look**: `src/style.css`. **Photos**: `src/img/`.
+- **Build**: `python3 build.py` writes two copies:
+  - `docs/` — the preview on GitHub Pages (https://mamounbennani-dev.github.io/bravemindbody-site/), hidden from Google.
+  - `dist/` — the live site for Cloudflare at www.bravemindbody.com, with sitemap, robots.txt and 404 page.
+
+## Going live on bravemindbody.com (when Maud and Mamoun agree)
+
+1. Add bravemindbody.com to Cloudflare and point its nameservers there (it is on Wix today).
+2. In Cloudflare, create a Worker from this repository (it reads `wrangler.jsonc`).
+3. Uncomment the `routes` in `wrangler.jsonc` and push.
+4. `worker/index.js` sends the old Wix pages (/contact, /services-9, …) to the right place on the new site.
