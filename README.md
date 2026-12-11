@@ -3,7 +3,8 @@
 The shared website of Maud Verney and Mamoun Bennani, massage therapists at Studio 101-A,
 350 boulevard Saint-Joseph E, Montréal.
 
-- **Words** (French and English): `content.py`. Booking links are at the top of that file.
+- **Words** (French and English): `content.py` (home page, booking links, prices) and `pages.py`
+  (treatment pages, Approche, questions and blog articles). To add a blog article, copy one in `POSTS`.
 - **Look**: `src/style.css`. **Photos**: `src/img/`.
 - **Build**: `python3 build.py` writes two copies:
   - `docs/` — the preview on GitHub Pages (https://mamounbennani-dev.github.io/bravemindbody-site/), hidden from Google.

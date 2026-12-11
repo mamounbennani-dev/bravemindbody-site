@@ -2,43 +2,114 @@
 """Builds the Brave Mind Body site.
 
   python3 build.py    writes two copies of the site:
-    docs/   preview for GitHub Pages (relative links, not indexed by Google)
-    dist/   live site for Cloudflare at www.bravemindbody.com (clean / and /en/ links)
+    docs/   preview for GitHub Pages (relative links, hidden from Google)
+    dist/   live site for Cloudflare at www.bravemindbody.com (clean addresses)
 
-All the words are in content.py (French and English). Styles are in src/style.css,
-photos in src/img/.
+Words: content.py (home and shared) and pages.py (treatments, approach, questions, blog).
+Styles: src/style.css. Photos: src/img/.
 """
-import os, shutil, html, hashlib, json, datetime
-from content import T, BOOK, MENU, book_service, CALENDLY, TRAINING_PAGE, XFIT_MAPS, MAPS, SITE, PHONE, PHONE_TEL, EMAIL_MAUD, EMAIL_MAMOUN, SITE_MAMOUN
+import os, re, shutil, html, hashlib, json, datetime
+from content import (T, BOOK, MENU, book_service, CALENDLY, TRAINING_PAGE, XFIT_MAPS, MAPS, SITE,
+                     PHONE, PHONE_TEL, EMAIL_MAUD, EMAIL_MAMOUN, SITE_MAMOUN)
+from pages import TREATMENTS, APPROACH, FAQ_PAGE, BLOG, POSTS
 
 E = html.escape
-PAGES = {"fr": "index.html", "en": "en/index.html"}
-NOT_FOUND = {"fr": "404.html"}
-CSSV = hashlib.sha1(open("src/style.css", "rb").read()).hexdigest()[:8]  # cache-buster for the stylesheet
+LANGS = ("fr", "en")
+CSSV = hashlib.sha1(open("src/style.css", "rb").read()).hexdigest()[:8]
 TODAY = datetime.date.today().isoformat()
+EXT = 'target="_blank" rel="noopener"'
+TREAT = {t["key"]: t for t in TREATMENTS}
+PORTRAIT = {"maud": "maud-portrait.jpg", "mamoun": "mamoun-portrait.jpg"}
+FULLNAME = {"maud": "Maud Verney", "mamoun": "Mamoun Bennani"}
+MONTHS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+# ------------------------------------------------------------------ page addresses
+PATHS = {
+    "home": {"fr": "index.html", "en": "en/index.html"},
+    "soins": {"fr": T["fr"]["soins_page"]["slug"] + ".html", "en": "en/" + T["en"]["soins_page"]["slug"] + ".html"},
+    "approche": {"fr": APPROACH["fr"]["slug"] + ".html", "en": "en/" + APPROACH["en"]["slug"] + ".html"},
+    "faq": {"fr": FAQ_PAGE["fr"]["slug"] + ".html", "en": "en/" + FAQ_PAGE["en"]["slug"] + ".html"},
+    "blog": {"fr": BLOG["fr"]["slug"] + "/index.html", "en": "en/" + BLOG["en"]["slug"] + "/index.html"},
+}
+for _t in TREATMENTS:
+    PATHS[_t["key"]] = {"fr": _t["fr"]["slug"] + ".html", "en": "en/" + _t["en"]["slug"] + ".html"}
+for _p in POSTS:
+    PATHS[_p["key"]] = {"fr": BLOG["fr"]["slug"] + "/" + _p["fr"]["slug"] + ".html",
+                        "en": "en/" + BLOG["en"]["slug"] + "/" + _p["en"]["slug"] + ".html"}
+
+# How a page is named when linked from inside a sentence
+LINK_LABEL = {
+    "fr": {"approche": "notre approche", "t-profonds": "massage en profondeur", "t-myofascial": "relâchement myofascial",
+           "t-prenatal": "massage prénatal", "t-nerveux": "massage pour le système nerveux", "t-thai": "massage thaï"},
+    "en": {"approche": "our approach", "t-profonds": "deep tissue massage", "t-myofascial": "myofascial release",
+           "t-prenatal": "prenatal massage", "t-nerveux": "nervous system massage", "t-thai": "Thai massage"},
+}
+for _p in POSTS:
+    LINK_LABEL["fr"][_p["key"]] = "« " + _p["fr"]["title"] + " »"
+    LINK_LABEL["en"][_p["key"]] = "“" + _p["en"]["title"] + "”"
 
 
-class Build:
+def clean_path(path):
+    path = path[:-len("index.html")] if path.endswith("index.html") else path[:-len(".html")]
+    return "/" + path
+
+
+def absolute(key, lang):
+    return SITE + clean_path(PATHS[key][lang])
+
+
+def price_txt(p, lang):
+    return f"{p} $" if lang == "fr" else f"${p}"
+
+
+class Site:
     def __init__(self, out, clean):
         self.out, self.clean = out, clean
+        self.files = {}
 
-    def link(self, frm, to):
-        if self.clean:
-            return "/" + to.replace("index.html", "")
-        return os.path.relpath(to, os.path.dirname(frm) or ".")
+    # ---------------------------------------------------------------- links
+    def url(self, frm, key, lang, anchor=""):
+        to = PATHS[key][lang]
+        href = clean_path(to) if self.clean else os.path.relpath(to, os.path.dirname(frm) or ".")
+        return href + anchor
 
     def asset(self, frm, p):
         return "/" + p if self.clean else os.path.relpath(p, os.path.dirname(frm) or ".")
 
-    # ------------------------------------------------------------ pieces
-    def head(self, frm, lang, title, desc, canonical=None, alternates=True):
+    def text(self, frm, lang, s, raw=False):
+        """Escape a paragraph and turn {link:KEY}, {BOOK_*}, {CALENDLY}... into real links."""
+        out = s if raw else E(s)
+        def repl(m):
+            key = m.group(1)
+            return f'<a href="{self.url(frm, key, lang)}">{E(LINK_LABEL[lang][key])}</a>'
+        out = re.sub(r"\{link:([a-z0-9-]+)\}", repl, out)
+        return (out.replace("{BOOK_MAUD}", BOOK["maud"]).replace("{BOOK_MAMOUN}", BOOK["mamoun"])
+                   .replace("{MAPS}", MAPS).replace("{CALENDLY}", CALENDLY).replace("{XFIT_MAPS}", XFIT_MAPS))
+
+    def blocks(self, frm, lang, sections, h="h2"):
+        out = []
+        for title, paras in sections:
+            if title:
+                out.append(f"<{h}>{E(title)}</{h}>")
+            for para in paras:
+                if isinstance(para, tuple) and para[0] == "ul":
+                    out.append("<ul>" + "".join(f"<li>{self.text(frm, lang, li)}</li>" for li in para[1]) + "</ul>")
+                else:
+                    out.append(f"<p>{self.text(frm, lang, para)}</p>")
+        return "\n".join(out)
+
+    # ---------------------------------------------------------------- shell
+    def head(self, frm, lang, key, title, desc, image="og.jpg", ld=None, noindex=False):
         a = lambda p: self.asset(frm, p)
-        robots = '' if self.clean else '<meta name="robots" content="noindex">\n'
-        alt = ""
-        if alternates:
-            alt = (f'<link rel="alternate" hreflang="fr" href="{SITE}/"><link rel="alternate" hreflang="en" href="{SITE}/en/">'
-                   f'<link rel="alternate" hreflang="x-default" href="{SITE}/">')
-        canon = f'<link rel="canonical" href="{canonical}">' if canonical else ""
+        robots = '<meta name="robots" content="noindex">\n' if (noindex or not self.clean) else ""
+        alts = canon = ""
+        if key:
+            canon = f'<link rel="canonical" href="{absolute(key, lang)}">\n'
+            alts = (f'<link rel="alternate" hreflang="fr" href="{absolute(key, "fr")}">'
+                    f'<link rel="alternate" hreflang="en" href="{absolute(key, "en")}">'
+                    f'<link rel="alternate" hreflang="x-default" href="{absolute(key, "fr")}">\n')
+        lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (ld or []))
         return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -46,161 +117,193 @@ class Build:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
-{robots}{canon}{alt}
-<meta property="og:type" content="website"><meta property="og:site_name" content="Brave Mind Body">
+{robots}{canon}{alts}<meta property="og:type" content="website"><meta property="og:site_name" content="Brave Mind Body">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
-<meta property="og:image" content="{SITE}/img/og.jpg"><meta property="og:locale" content="{"fr_CA" if lang == "fr" else "en_CA"}">
+<meta property="og:image" content="{SITE}/img/{image}"><meta property="og:locale" content="{"fr_CA" if lang == "fr" else "en_CA"}">
 <meta name="theme-color" content="#F6F0E6">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{a("style.css")}?v={CSSV}">
 <link rel="icon" type="image/png" href="{a("favicon.png")}"><link rel="apple-touch-icon" href="{a("img/icon-180.png")}">
+{lds}</head>
+<body>
 '''
 
-    def header(self, frm, lang, t, home=True):
-        other = "en" if lang == "fr" else "fr"
-        base = "" if home else self.link(frm, PAGES[lang])
-        nav = "".join(f'<a href="{base}#{i}">{E(l)}</a>' for i, l in t["nav"])
+    def header(self, frm, lang, key, current=None):
+        t = T[lang]; other = "en" if lang == "fr" else "fr"
+        items = []
+        for target, label in t["nav"]:
+            if target.startswith("#"):
+                href = target
+            elif "#" in target:
+                k, anc = target.split("#")
+                href = self.url(frm, k, lang, "#" + anc)
+            else:
+                href = self.url(frm, target, lang)
+            cur = ' aria-current="page"' if target == current else ""
+            items.append(f'<a href="{href}"{cur}>{E(label)}</a>')
+        switch = self.url(frm, key or "home", other)
         return f'''<a class="skip" href="#main">{E(t["skip"])}</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{base}#top"><img src="{self.asset(frm, "img/logo.png")}" alt="Brave Mind Body" width="88" height="44"></a>
-    <nav class="nav" id="nav" aria-label="{E(t["menu"])}">{nav}</nav>
+    <a class="brand" href="{self.url(frm, "home", lang)}"><img src="{self.asset(frm, "img/logo.png")}" alt="Brave Mind Body" width="88" height="44"></a>
+    <nav class="nav" id="nav" aria-label="{E(t["menu"])}">{"".join(items)}</nav>
     <div class="tools">
-      <a class="lang" href="{self.link(frm, PAGES[other])}" hreflang="{other}" lang="{other}" aria-label="{E(t["other_label"])}">{t["other"]}</a>
-      <a class="btn btn-dark" href="{base}#reserver">{E(t["book"])}</a>
+      <a class="lang" href="{switch}" hreflang="{other}" lang="{other}" aria-label="{E(t["other_label"])}">{t["other"]}</a>
+      <a class="btn btn-dark" href="{self.url(frm, "home", lang, "#reserver")}">{E(t["book"])}</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">{E(t["menu"])}</button>
     </div>
   </div>
 </header>
 '''
 
-    def footer(self, frm, lang, t):
-        other = "en" if lang == "fr" else "fr"
+    def footer(self, frm, lang, key):
+        t = T[lang]; other = "en" if lang == "fr" else "fr"
+        treat_links = "".join(f'<a href="{self.url(frm, tr["key"], lang)}">{E(tr[lang]["nav"])}</a>' for tr in TREATMENTS)
         return f'''<footer class="foot" id="contact">
   <div class="wrap">
     <div class="foot-grid">
       <div><img class="foot-logo" src="{self.asset(frm, "img/logo.png")}" alt="Brave Mind Body" width="176" height="88" loading="lazy"><p class="foot-p">{E(t["ft_p"])}</p></div>
-      <div><h2>Maud Verney</h2><p class="small">{E(t["maud"]["role"])}</p><a href="mailto:{EMAIL_MAUD}">{EMAIL_MAUD}</a><a href="{BOOK["maud"]}" target="_blank" rel="noopener">{E(t["book_online"])}</a></div>
-      <div><h2>Mamoun Bennani</h2><p class="small">{E(t["mamoun"]["role"])}</p><a href="mailto:{EMAIL_MAMOUN}">{EMAIL_MAMOUN}</a><a href="{SITE_MAMOUN[lang]}">mamounbennani.com</a></div>
+      <div><h2>Maud Verney</h2><p class="small">{E(t["maud"]["role"])}</p><a href="mailto:{EMAIL_MAUD}">{EMAIL_MAUD}</a><a href="{BOOK["maud"]}" {EXT}>{E(t["book_online"])}</a></div>
+      <div><h2>Mamoun Bennani</h2><p class="small">{E(t["mamoun"]["role"])}</p><a href="mailto:{EMAIL_MAMOUN}">{EMAIL_MAMOUN}</a><a href="{BOOK["mamoun"]}" {EXT}>{E(t["book_online"])}</a><a href="{SITE_MAMOUN[lang]}">mamounbennani.com</a></div>
       <div><h2>{E(t["ft_studio"])}</h2><span>Studio 101-A</span><span>{E(t["street"])}</span><span>Montréal (Québec)</span><a href="tel:{PHONE_TEL}">{PHONE}</a></div>
     </div>
-    <div class="foot-base"><span>© {datetime.date.today().year} Brave Mind Body · Montréal</span><a href="{self.link(frm, PAGES[other])}" lang="{other}" hreflang="{other}">{E(t["other_label"])}</a></div>
+    <nav class="foot-links" aria-label="{E(t["sv_h"])}"><a href="{self.url(frm, "soins", lang)}">{E(t["sv_h"])}</a>{treat_links}<a href="{self.url(frm, "approche", lang)}">{E(APPROACH[lang]["nav"])}</a><a href="{self.url(frm, "blog", lang)}">{E(BLOG[lang]["nav"])}</a><a href="{self.url(frm, "faq", lang)}">{E(FAQ_PAGE[lang]["nav"])}</a></nav>
+    <div class="foot-base"><span>© {datetime.date.today().year} Brave Mind Body · Montréal</span><a href="{self.url(frm, key or "home", other)}" lang="{other}" hreflang="{other}">{E(t["other_label"])}</a></div>
   </div>
 </footer>
-'''
-
-    SCRIPT = '''<script>
-{
+<div class="bookbar" aria-label="{E(t["book_bar"])}">
+  <span class="bb-label">{E(t["book_bar"])}</span>
+  <a class="btn btn-cream" href="{BOOK["maud"]}" {EXT}>Maud</a>
+  <a class="btn btn-light" href="{BOOK["mamoun"]}" {EXT}>Mamoun</a>
+</div>
+<script>
+{{
   const b = document.querySelector('.menu-btn'), n = document.getElementById('nav');
-  if (b && n) {
-    b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
-    n.addEventListener('click', e => { if (e.target.tagName === 'A') { n.classList.remove('open'); b.setAttribute('aria-expanded', false); } });
-  }
-  const hero = document.querySelector('.hero'), bar = document.querySelector('.bookbar'), foot = document.querySelector('.foot');
-  if (hero && bar && 'IntersectionObserver' in window) {
-    let pastHero = false, atFoot = false;
-    const set = () => bar.classList.toggle('show', pastHero && !atFoot);
-    new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; set(); }).observe(hero);
-    if (foot) new IntersectionObserver(([e]) => { atFoot = e.isIntersecting; set(); }).observe(foot);
-  }
-}
+  if (b && n) {{
+    b.addEventListener('click', () => {{ const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); }});
+    n.addEventListener('click', e => {{ if (e.target.tagName === 'A') {{ n.classList.remove('open'); b.setAttribute('aria-expanded', false); }} }});
+  }}
+  const first = document.querySelector('main section'), bar = document.querySelector('.bookbar'), foot = document.querySelector('.foot');
+  if (first && bar && 'IntersectionObserver' in window) {{
+    let past = false, atFoot = false;
+    const set = () => bar.classList.toggle('show', past && !atFoot);
+    new IntersectionObserver(([e]) => {{ past = !e.isIntersecting; set(); }}).observe(first);
+    if (foot) new IntersectionObserver(([e]) => {{ atFoot = e.isIntersecting; set(); }}).observe(foot);
+  }}
+}}
 </script>
+</body>
+</html>
 '''
 
-    # ------------------------------------------------------------ home page
-    def home(self, lang):
-        t = T[lang]; frm = PAGES[lang]
-        img = lambda f: self.asset(frm, "img/" + f)
-        ext = 'target="_blank" rel="noopener"'
-        canon = SITE + ("/" if lang == "fr" else "/en/")
+    def page(self, key, lang, title, desc, body, current=None, image="og.jpg", ld=None, noindex=False):
+        known = key in PATHS
+        frm = PATHS[key][lang] if known else key
+        self.files[frm] = (self.head(frm, lang, key if known else None, title, desc, image, ld, noindex)
+                           + self.header(frm, lang, key if known else None, current)
+                           + f'<main id="main">\n{body(frm)}\n</main>\n'
+                           + self.footer(frm, lang, key if known else None))
 
-        pillars = "".join(f'<div><h3>{E(h)}</h3><p>{E(p)}</p></div>' for h, p in t["pillars"])
-        photos = "".join(f'<img src="{img(f)}" alt="{E(a)}" loading="lazy" decoding="async">' for f, a in t["photos"])
+    def crumbs(self, frm, lang, trail):
+        t = T[lang]
+        parts = [f'<a href="{self.url(frm, "home", lang)}">{E(t["home"])}</a>']
+        for k, label in trail[:-1]:
+            parts.append(f'<a href="{self.url(frm, k, lang)}">{E(label)}</a>')
+        parts.append(f'<span aria-current="page">{E(trail[-1][1])}</span>')
+        sep = ' <span aria-hidden="true">/</span> '
+        label = "Fil d’Ariane" if lang == "fr" else "Breadcrumb"
+        return f'<nav class="crumbs" aria-label="{label}">{sep.join(parts)}</nav>'
 
-        def prices(rows):
-            return "".join(f'<div><dt>{E(d)}</dt><dd>{E(p)}</dd></div>' for d, p in rows)
+    def crumbs_ld(self, lang, trail):
+        items = [{"@type": "ListItem", "position": 1, "name": T[lang]["home"], "item": absolute("home", lang)}]
+        for i, (k, label) in enumerate(trail, start=2):
+            items.append({"@type": "ListItem", "position": i, "name": label, "item": absolute(k, lang)})
+        return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
 
-        def book_links(who):
-            if who == "both":
-                return (f'<a class="text-link" href="{BOOK["maud"]}" {ext}>{E(t["with_maud"])}</a>'
-                        f'<a class="text-link" href="{BOOK["mamoun"]}" {ext}>{E(t["with_mamoun"])}</a>')
-            return f'<a class="text-link" href="{BOOK[who]}" {ext}>{E(t["book_with"][who])}</a>'
+    # ---------------------------------------------------------------- pieces
+    def menu(self, lang, key, groups=None, extra=()):
+        t = T[lang]; out = []
+        for i, (fr_name, en_name, rows) in enumerate(MENU[key]):
+            if groups is not None and i not in groups:
+                continue
+            name = fr_name if lang == "fr" else en_name
+            chips = "".join(
+                f'<a class="chip" href="{book_service(key, sid)}" {EXT} aria-label="{E(t["book"])} : {E(name)}, {mins} min, {price_txt(price, lang)}">'
+                f'<span class="chip-d">{mins} min</span><span class="chip-p">{price_txt(price, lang)}</span></a>'
+                for mins, price, sid in rows)
+            out.append(f'<div class="svc-group"><p class="svc-name">{E(name)}</p><div class="chips">{chips}</div></div>')
+        for who, label, price in extra:
+            if who != key:
+                continue
+            out.append(f'<div class="svc-group"><div class="chips"><a class="chip chip-wide" href="{BOOK[who]}" {EXT}>'
+                       f'<span class="chip-d">{E(label[lang])}</span><span class="chip-p">{E(price[lang])}</span></a></div></div>')
+        if groups is None and key == "mamoun":
+            tr = t["training"]
+            chips = "".join(f'<a class="chip" href="{CALENDLY}" {EXT} aria-label="{E(tr["cta"])} : {E(tr["menu_name"])}, {E(a)} {E(b)}">'
+                            f'<span class="chip-d">{E(a)}</span><span class="chip-p">{E(b)}</span></a>' for a, b in tr["chips"])
+            out.append(f'<div class="svc-group"><p class="svc-name">{E(tr["menu_name"])}</p><div class="chips">{chips}</div>'
+                       f'<p class="small chip-note">{E(tr["chip_note"])} <a href="{CALENDLY}" {EXT}>{E(tr["cta"])}</a></p></div>')
+        return "".join(out)
 
-        cares = "".join(
-            f'<article class="care"><p class="who">{E(t["who"][w])}</p><h3>{E(n)}</h3><p class="care-p">{E(d)}</p>'
-            f'<div class="care-links">{book_links(w)}</div></article>'
-            for w, n, d in t["services"])
-        tr = t["training"]
-        cares += (f'<article class="care care-train"><p class="who">{E(tr["who"])}</p><h3>{E(tr["h"])}</h3><p class="care-p">{E(tr["p"])}</p>'
-                  f'<div class="care-links"><a class="text-link" href="{CALENDLY}" {ext}>{E(tr["cta"])}</a>'
-                  f'<a class="text-link" href="{TRAINING_PAGE[lang]}">{E(tr["more"])}</a></div></article>')
-
-        faq = "".join(f'<details><summary>{E(q)}</summary><div class="answer">{a}</div></details>'
-                      for q, a in t["faq"])
-        faq = (faq.replace("{BOOK_MAUD}", BOOK["maud"]).replace("{BOOK_MAMOUN}", BOOK["mamoun"]).replace("{MAPS}", MAPS)
-               .replace("{CALENDLY}", CALENDLY).replace("{XFIT_MAPS}", XFIT_MAPS))
-
-        facts = "".join(f'<dt>{E(k)}</dt><dd>{E(v)}</dd>' for k, v in t["facts"])
-
-        def menu(key):
-            first = "Maud" if key == "maud" else "Mamoun"
-            groups = []
-            for fr_name, en_name, rows in MENU[key]:
-                name = fr_name if lang == "fr" else en_name
-                chips = "".join(
-                    f'<a class="chip" href="{book_service(key, sid)}" {ext} aria-label="{E(t["book"])} : {E(name)}, {mins} min, {price_txt(price)}">'
-                    f'<span class="chip-d">{mins} min</span><span class="chip-p">{price_txt(price)}</span></a>'
-                    for mins, price, sid in rows)
-                groups.append(f'<div class="svc-group"><p class="svc-name">{E(name)}</p><div class="chips">{chips}</div></div>')
-            if key == "mamoun":
-                tr = t["training"]
-                chips = "".join(f'<a class="chip" href="{CALENDLY}" {ext} aria-label="{E(tr["cta"])} : {E(tr["menu_name"])}, {E(a)} {E(b)}">'
-                                f'<span class="chip-d">{E(a)}</span><span class="chip-p">{E(b)}</span></a>' for a, b in tr["chips"])
-                groups.append(f'<div class="svc-group"><p class="svc-name">{E(tr["menu_name"])}</p><div class="chips">{chips}</div>'
-                              f'<p class="small chip-note">{E(tr["chip_note"])} <a href="{CALENDLY}" {ext}>{E(tr["cta"])}</a></p></div>')
-            return "".join(groups)
-
-        def price_txt(p):
-            return f"{p} $" if lang == "fr" else f"${p}"
-
-        def person(key, name, portrait, site_link):
-            p = t[key]
-            first = "Maud" if key == "maud" else "Mamoun"
-            all_txt = f"Toutes les disponibilités de {first}" if lang == "fr" else f"All of {first}’s openings"
-            site = f'<a class="text-link" href="{site_link}">{E(t["his_site"])}</a>' if site_link else ""
-            return f'''<article class="person" id="{key}">
-        <img src="{img(portrait)}" alt="{E(p["alt"])}" loading="lazy" width="880" height="880">
+    def person(self, frm, lang, key):
+        t = T[lang]; p = t[key]
+        site = f'<a class="text-link" href="{SITE_MAMOUN[lang]}">{E(t["his_site"])}</a>' if key == "mamoun" else ""
+        return f'''<article class="person" id="{key}">
+        <img src="{self.asset(frm, "img/" + PORTRAIT[key])}" alt="{E(p["alt"])}" loading="lazy" width="880" height="880">
         <div class="person-body">
-          <h3>{name}</h3>
+          <h3>{FULLNAME[key]}</h3>
           <p class="role">{E(p["role"])}</p>
           <p class="desc">{E(p["desc"])}</p>
           <p class="small">{E(t["menu_label"])}</p>
-          <div class="menu">{menu(key)}</div>
-          <div class="btns"><a class="btn btn-dark" href="{BOOK[key]}" {ext}>{E(t["book_with"][key])}</a>{site}</div>
+          <div class="menu">{self.menu(lang, key)}</div>
+          <div class="btns"><a class="btn btn-dark" href="{BOOK[key]}" {EXT}>{E(t["book_with"][key])}</a>{site}</div>
         </div>
       </article>'''
 
-        ld = {
-            "@context": "https://schema.org", "@type": "HealthAndBeautyBusiness", "@id": SITE + "/#studio",
-            "name": "Brave Mind Body", "url": SITE + "/", "image": SITE + "/img/og.jpg", "logo": SITE + "/img/logo.png",
-            "description": t["desc"], "telephone": "+14388682805", "priceRange": "$$",
-            "address": {"@type": "PostalAddress", "streetAddress": "350 boulevard Saint-Joseph E, studio 101-A",
-                        "addressLocality": "Montréal", "addressRegion": "QC", "addressCountry": "CA"},
-            "areaServed": "Plateau-Mont-Royal, Montréal",
-            "employee": [
-                {"@type": "Person", "name": "Maud Verney", "jobTitle": "Massothérapeute (RMPQ)", "email": EMAIL_MAUD},
-                {"@type": "Person", "name": "Mamoun Bennani", "jobTitle": "Massothérapeute (RMPQ)", "url": "https://www.mamounbennani.com/"},
-            ],
-            "potentialAction": {"@type": "ReserveAction", "target": BOOK["studio"]},
-        }
+    def treatment_cards(self, frm, lang):
+        t = T[lang]; cards = []
+        for key, who, line in t["home_cards"]:
+            tr = TREAT[key][lang]
+            cards.append(f'<a class="care care-link" href="{self.url(frm, key, lang)}"><p class="who">{E(t["who"][who])}</p>'
+                         f'<h3>{E(tr["h1"])}</h3><p class="care-p">{E(line)}</p><span class="more">{E(t["more"])} <span aria-hidden="true">→</span></span></a>')
+        tr = t["training"]
+        cards.append(f'<a class="care care-link" href="{TRAINING_PAGE[lang]}"><p class="who">{E(tr["who"])}</p>'
+                     f'<h3>{E(tr["h"])}</h3><p class="care-p">{E(tr["p"])}</p><span class="more">{E(t["more"])} <span aria-hidden="true">→</span></span></a>')
+        return f'<div class="cares cares-6">{"".join(cards)}</div>'
 
-        return self.head(frm, lang, t["title"], t["desc"], canon) + f'''<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-</head>
-<body>
-{self.header(frm, lang, t)}
-<main id="main">
-<section class="hero" id="top">
+    def faq_list(self, frm, lang, items):
+        return "".join(f'<details><summary>{E(q)}</summary><div class="answer">{self.text(frm, lang, a, raw=True)}</div></details>' for q, a in items)
+
+    def faq_ld(self, lang, items):
+        strip = lambda s: re.sub(r"<[^>]+>", "", re.sub(r"\{[A-Z_]+\}|\{link:[a-z0-9-]+\}", "", s))
+        return {"@context": "https://schema.org", "@type": "FAQPage",
+                "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in items]}
+
+    def post_cards(self, frm, lang, posts):
+        b = BLOG[lang]
+        return "".join(
+            f'<a class="post-card" href="{self.url(frm, p["key"], lang)}"><img src="{self.asset(frm, "img/" + p["img"])}" alt="" loading="lazy">'
+            f'<div><h3>{E(p[lang]["title"])}</h3><p>{E(p[lang]["desc"])}</p><span class="more">{E(b["read"])} <span aria-hidden="true">→</span></span></div></a>'
+            for p in posts)
+
+    def cta(self, frm, lang, heading):
+        t = T[lang]
+        return f'''<section class="cta-band sec"><div class="wrap">
+  <h2 class="h2">{E(heading)}</h2>
+  <div class="btns"><a class="btn btn-cream" href="{BOOK["maud"]}" {EXT}>{E(t["book_with"]["maud"])}</a><a class="btn btn-light" href="{BOOK["mamoun"]}" {EXT}>{E(t["book_with"]["mamoun"])}</a></div>
+  <p class="small">{E(t["receipts"])}</p>
+</div></section>'''
+
+    # ---------------------------------------------------------------- pages
+    def home(self, lang):
+        t = T[lang]
+        def body(frm):
+            img = lambda f: self.asset(frm, "img/" + f)
+            pillars = "".join(f'<div><h3>{E(h)}</h3><p>{E(p)}</p></div>' for h, p in t["pillars"])
+            photos = "".join(f'<img src="{img(f)}" alt="{E(a)}" loading="lazy" decoding="async" width="800" height="1000">' for f, a in t["photos"])
+            facts = "".join(f'<dt>{E(k)}</dt><dd>{E(v)}</dd>' for k, v in t["facts"])
+            return f'''<section class="hero" id="top">
   <div class="hero-frame">
   <img class="hero-img" src="{img("hero-duo.jpg")}" alt="{E(t["hero_alt"])}" width="2010" height="1336" fetchpriority="high">
   <div class="wrap">
@@ -208,8 +311,8 @@ class Build:
       <p class="kicker">{E(t["kicker"])}</p>
       <h1>{E(t["h1"])}</h1>
       <div class="btns">
-        <a class="btn btn-cream" href="{BOOK["maud"]}" {ext}>{E(t["book_with"]["maud"])}</a>
-        <a class="btn btn-light" href="{BOOK["mamoun"]}" {ext}>{E(t["book_with"]["mamoun"])}</a>
+        <a class="btn btn-cream" href="{BOOK["maud"]}" {EXT}>{E(t["book_with"]["maud"])}</a>
+        <a class="btn btn-light" href="{BOOK["mamoun"]}" {EXT}>{E(t["book_with"]["mamoun"])}</a>
       </div>
       <p class="where">{E(t["where"])}</p>
     </div>
@@ -221,6 +324,7 @@ class Build:
   <div class="wrap">
     <img class="welcome-mark" src="{img("logo.png")}" alt="" width="120" height="60" loading="lazy">
     <p>{E(t["intro"])}</p>
+    <a class="text-link" href="{self.url(frm, "approche", lang)}">{E(t["ap_more"])}</a>
   </div>
 </section>
 
@@ -235,8 +339,8 @@ class Build:
   <div class="wrap">
     <div class="intro-block"><h2 class="h2">{E(t["pp_h"])}</h2><p class="lead">{E(t["pp_lead"])}</p></div>
     <div class="people">
-      {person("maud", "Maud Verney", "maud-portrait.jpg", None)}
-      {person("mamoun", "Mamoun Bennani", "mamoun-portrait.jpg", SITE_MAMOUN[lang])}
+      {self.person(frm, lang, "maud")}
+      {self.person(frm, lang, "mamoun")}
     </div>
     <p class="small note">{E(t["receipts"])}</p>
   </div>
@@ -247,7 +351,7 @@ class Build:
 <section class="services sec" id="soins">
   <div class="wrap">
     <div class="split"><h2 class="h2">{E(t["sv_h"])}</h2><p class="lead">{E(t["sv_lead"])}</p></div>
-    <div class="cares">{cares}</div>
+    {self.treatment_cards(frm, lang)}
   </div>
 </section>
 
@@ -258,15 +362,22 @@ class Build:
       <h2 class="h2">{E(t["st_h"])}</h2>
       <p class="lead">{E(t["st_lead"])}</p>
       <dl class="facts">{facts}</dl>
-      <div class="btns"><a class="btn btn-light" href="{MAPS}" {ext}>{E(t["directions"])}</a></div>
+      <div class="btns"><a class="btn btn-light" href="{MAPS}" {EXT}>{E(t["directions"])}</a></div>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="blogue">
+  <div class="wrap">
+    <div class="split"><h2 class="h2">{E(t["blog_h"])}</h2><p class="lead"><a class="text-link" href="{self.url(frm, "blog", lang)}">{E(t["blog_all"])}</a></p></div>
+    <div class="posts">{self.post_cards(frm, lang, POSTS[:3])}</div>
   </div>
 </section>
 
 <section class="sand sec" id="faq">
   <div class="wrap faq-wrap">
-    <div class="faq-side"><h2 class="h2">{E(t["faq_h"])}</h2><p class="lead">{E(t["faq_lead"])}</p></div>
-    <div class="faq">{faq}</div>
+    <div class="faq-side"><h2 class="h2">{E(t["faq_h"])}</h2><p class="lead">{E(t["faq_lead"])}</p><a class="text-link" href="{self.url(frm, "faq", lang)}">{E(t["all_q"])}</a></div>
+    <div class="faq">{self.faq_list(frm, lang, t["faq"][:4])}</div>
   </div>
 </section>
 
@@ -284,67 +395,196 @@ class Build:
       <a class="reach-line" href="mailto:{EMAIL_MAMOUN}"><span>Mamoun</span>{EMAIL_MAMOUN}</a>
     </div>
   </div>
-</section>
-</main>
+</section>'''
+        ld = {"@context": "https://schema.org", "@type": "HealthAndBeautyBusiness", "@id": SITE + "/#studio",
+              "name": "Brave Mind Body", "url": SITE + "/", "image": SITE + "/img/og.jpg", "logo": SITE + "/img/logo.png",
+              "description": t["desc"], "telephone": "+14388682805", "priceRange": "$$",
+              "address": {"@type": "PostalAddress", "streetAddress": "350 boulevard Saint-Joseph E, studio 101-A",
+                          "addressLocality": "Montréal", "addressRegion": "QC", "addressCountry": "CA"},
+              "areaServed": "Plateau-Mont-Royal, Montréal",
+              "employee": [{"@type": "Person", "name": "Maud Verney", "jobTitle": "Massothérapeute (RMPQ)"},
+                           {"@type": "Person", "name": "Mamoun Bennani", "jobTitle": "Massothérapeute (RMPQ)", "url": "https://www.mamounbennani.com/"}],
+              "potentialAction": {"@type": "ReserveAction", "target": BOOK["studio"]}}
+        self.page("home", lang, t["title"], t["desc"], body, ld=[ld])
 
-{self.footer(frm, lang, t)}
-<div class="bookbar" aria-label="{E(t["book_bar"])}">
-  <span class="bb-label">{E(t["book_bar"])}</span>
-  <a class="btn btn-cream" href="{BOOK["maud"]}" {ext}>Maud</a>
-  <a class="btn btn-light" href="{BOOK["mamoun"]}" {ext}>Mamoun</a>
-</div>
-{self.SCRIPT}</body>
-</html>
-'''
+    def soins(self, lang):
+        t = T[lang]; sp = t["soins_page"]
+        def body(frm):
+            return f'''<section class="page-head sec"><div class="wrap">
+  {self.crumbs(frm, lang, [("soins", sp["h1"])])}
+  <h1 class="h1">{E(sp["h1"])}</h1>
+  <p class="lead">{E(sp["lead"])}</p>
+</div></section>
+<section class="sec tight"><div class="wrap">{self.treatment_cards(frm, lang)}</div></section>
+<section class="sec" id="tarifs"><div class="wrap">
+  <div class="intro-block"><h2 class="h2">{E(t["pp_h"])}</h2><p class="lead">{E(t["pp_lead"])}</p></div>
+  <div class="people">{self.person(frm, lang, "maud")}{self.person(frm, lang, "mamoun")}</div>
+  <p class="small note">{E(t["receipts"])}</p>
+</div></section>'''
+        self.page("soins", lang, sp["title"], sp["desc"], body, current="soins",
+                  ld=[self.crumbs_ld(lang, [("soins", sp["h1"])])])
 
-    # ------------------------------------------------------------ 404
+    def treatment(self, tr, lang):
+        t = T[lang]; c = tr[lang]; key = tr["key"]; sp = t["soins_page"]
+        trail = [("soins", sp["h1"]), (key, c["h1"])]
+        who_txt = t["who"]["both"] if len(tr["who"]) > 1 else FULLNAME[tr["who"][0]]
+        def body(frm):
+            img = lambda f: self.asset(frm, "img/" + f)
+            boxes = []
+            for who in tr["who"]:
+                boxes.append(f'''<div class="book-who">
+          <div class="bw-head"><img src="{img(PORTRAIT[who])}" alt="" width="64" height="64" loading="lazy"><div><p class="bw-name">{FULLNAME[who]}</p><p class="small">{E(t[who]["role"])}</p></div></div>
+          <div class="menu">{self.menu(lang, who, tr["menu"].get(who, []), tr.get("extra", ()))}</div>
+          <a class="text-link" href="{BOOK[who]}" {EXT}>{E(t["book_with"][who])}</a>
+        </div>''')
+            related = "".join(f'<a href="{self.url(frm, o["key"], lang)}">{E(o[lang]["h1"])}</a>' for o in TREATMENTS if o["key"] != key)
+            return f'''<section class="page-hero sec"><div class="wrap">
+  <div class="ph-text">
+    {self.crumbs(frm, lang, trail)}
+    <h1 class="h1">{E(c["h1"])}</h1>
+    <p class="lead">{E(c["lead"])}</p>
+    <p class="who">{E(who_txt)}</p>
+  </div>
+  <img class="ph-img" src="{img(tr["img"])}" alt="{E(c["alt"])}" width="{tr["img_w"]}" height="{tr["img_h"]}">
+</div></section>
+
+<section class="sec tight"><div class="wrap article-grid">
+  <div class="prose">{self.blocks(frm, lang, c["sections"])}
+    <h2>{E(t["faq_short"])}</h2>
+    <div class="faq faq-inline">{self.faq_list(frm, lang, c["faq"])}</div>
+  </div>
+  <aside class="book-box" aria-label="{E(t["book_h"])}">
+    <h2>{E(t["book_h"])}</h2>
+    <p class="small">{E(t["book_note"])}</p>
+    {"".join(boxes)}
+    <p class="small">{E(t["receipts"])}</p>
+  </aside>
+</div></section>
+
+<section class="sand sec tight"><div class="wrap">
+  <h2 class="h3">{E(t["related"])}</h2>
+  <nav class="related" aria-label="{E(t["related"])}">{related}<a href="{self.url(frm, "soins", lang)}">{E(t["others"])} →</a></nav>
+</div></section>
+{self.cta(frm, lang, APPROACH[lang]["cta_h"])}'''
+        svc = {"@context": "https://schema.org", "@type": "Service", "name": c["h1"], "description": c["desc"],
+               "url": absolute(key, lang), "areaServed": "Montréal",
+               "provider": {"@type": "HealthAndBeautyBusiness", "@id": SITE + "/#studio", "name": "Brave Mind Body"}}
+        self.page(key, lang, c["title"], c["desc"], body, current="soins", image=tr["img"],
+                  ld=[svc, self.faq_ld(lang, c["faq"]), self.crumbs_ld(lang, trail)])
+
+    def approach(self, lang):
+        a = APPROACH[lang]
+        def body(frm):
+            return f'''<section class="page-hero sec"><div class="wrap">
+  <div class="ph-text">
+    {self.crumbs(frm, lang, [("approche", a["nav"])])}
+    <p class="kicker">{E(a["kicker"])}</p>
+    <h1 class="h1">{E(a["h1"])}</h1>
+    <p class="lead">{E(a["lead"])}</p>
+  </div>
+  <img class="ph-img ph-wide" src="{self.asset(frm, "img/hero-maud.jpg")}" alt="" width="1344" height="896">
+</div></section>
+<section class="sec tight"><div class="wrap"><div class="prose prose-center">{self.blocks(frm, lang, a["sections"])}</div></div></section>
+{self.cta(frm, lang, a["cta_h"])}'''
+        self.page("approche", lang, a["title"], a["desc"], body, current="approche", image="hero-maud.jpg",
+                  ld=[self.crumbs_ld(lang, [("approche", a["nav"])])])
+
+    def faq(self, lang):
+        f = FAQ_PAGE[lang]; t = T[lang]
+        def body(frm):
+            return f'''<section class="page-head sec"><div class="wrap">
+  {self.crumbs(frm, lang, [("faq", f["h1"])])}
+  <h1 class="h1">{E(f["h1"])}</h1>
+  <p class="lead">{E(f["lead"])}</p>
+</div></section>
+<section class="sec tight"><div class="wrap"><div class="faq faq-page">{self.faq_list(frm, lang, t["faq"])}</div></div></section>
+{self.cta(frm, lang, APPROACH[lang]["cta_h"])}'''
+        self.page("faq", lang, f["title"], f["desc"], body, current="faq",
+                  ld=[self.faq_ld(lang, t["faq"]), self.crumbs_ld(lang, [("faq", f["h1"])])])
+
+    def blog(self, lang):
+        b = BLOG[lang]
+        def body(frm):
+            return f'''<section class="page-head sec"><div class="wrap">
+  {self.crumbs(frm, lang, [("blog", b["h1"])])}
+  <h1 class="h1">{E(b["h1"])}</h1>
+  <p class="lead">{E(b["lead"])}</p>
+</div></section>
+<section class="sec tight"><div class="wrap"><div class="posts">{self.post_cards(frm, lang, POSTS)}</div></div></section>'''
+        self.page("blog", lang, b["title"], b["desc"], body, current="blog",
+                  ld=[self.crumbs_ld(lang, [("blog", b["h1"])])])
+
+    def post(self, p, lang):
+        b = BLOG[lang]; c = p[lang]; key = p["key"]
+        trail = [("blog", b["h1"]), (key, c["title"])]
+        d = datetime.date.fromisoformat(p["date"])
+        date_txt = f"{d.day} {MONTHS_FR[d.month - 1]} {d.year}" if lang == "fr" else f"{MONTHS_EN[d.month - 1]} {d.day}, {d.year}"
+        def body(frm):
+            others = [o for o in POSTS if o["key"] != key]
+            return f'''<article>
+<section class="page-head sec"><div class="wrap narrow">
+  {self.crumbs(frm, lang, trail)}
+  <h1 class="h1">{E(c["title"])}</h1>
+  <p class="lead">{E(c["lead"])}</p>
+  <p class="small">{E(b["by"])} · <time datetime="{p["date"]}">{date_txt}</time></p>
+</div></section>
+<section class="sec tight"><div class="wrap narrow">
+  <img class="post-img" src="{self.asset(frm, "img/" + p["img"])}" alt="" loading="lazy">
+  <div class="prose">{self.blocks(frm, lang, c["body"])}</div>
+</div></section>
+</article>
+<section class="sand sec tight"><div class="wrap"><h2 class="h3">{E(T[lang]["blog_all"])}</h2><div class="posts">{self.post_cards(frm, lang, others)}</div></div></section>
+{self.cta(frm, lang, APPROACH[lang]["cta_h"])}'''
+        ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": c["title"], "description": c["desc"],
+              "datePublished": p["date"], "inLanguage": lang, "url": absolute(key, lang), "image": SITE + "/img/" + p["img"],
+              "author": [{"@type": "Person", "name": "Maud Verney"}, {"@type": "Person", "name": "Mamoun Bennani"}],
+              "publisher": {"@type": "Organization", "name": "Brave Mind Body", "logo": {"@type": "ImageObject", "url": SITE + "/img/logo.png"}}}
+        self.page(key, lang, c["title"] + " · Brave Mind Body", c["desc"], body, current="blog", image=p["img"],
+                  ld=[ld, self.crumbs_ld(lang, trail)])
+
     def not_found(self):
-        frm = "404.html"; fr, en = T["fr"], T["en"]
-        home_fr = "/" if self.clean else "index.html"
-        home_en = "/en/" if self.clean else "en/index.html"
-        return self.head(frm, "fr", "Page introuvable · Brave Mind Body", fr["desc"], None, alternates=False) + f'''<meta name="robots" content="noindex">
-</head>
-<body>
-{self.header(frm, "fr", fr, home=False)}
-<main id="main" class="sec lost">
-  <div class="wrap">
+        fr = T["fr"]
+        def body(frm):
+            return f'''<section class="sec lost"><div class="wrap">
     <img src="{self.asset(frm, "img/logo.png")}" alt="" width="160" height="80">
     <h1 class="h2">Cette page n’existe plus.</h1>
-    <p class="lead">Le site de Brave a changé. Tout se trouve maintenant sur une seule page.</p>
-    <div class="btns"><a class="btn btn-dark" href="{home_fr}">Retour à l’accueil</a><a class="btn btn-line" href="{home_en}" lang="en">English site</a></div>
-  </div>
-</main>
-{self.footer(frm, "fr", fr)}
-{self.SCRIPT}</body>
-</html>
-'''
+    <p class="lead">Le site de Brave a changé. Vous trouverez tout à partir de l’accueil ou de nos soins.</p>
+    <div class="btns"><a class="btn btn-dark" href="{self.url(frm, "home", "fr")}">Retour à l’accueil</a><a class="btn btn-line" href="{self.url(frm, "soins", "fr")}">Nos soins</a><a class="btn btn-line" href="{self.url(frm, "home", "en")}" lang="en">English site</a></div>
+</div></section>'''
+        self.page("404.html", "fr", "Page introuvable · Brave Mind Body", fr["desc"], body, noindex=True)
 
-    # ------------------------------------------------------------ write
+    # ---------------------------------------------------------------- write
     def run(self):
+        for lang in LANGS:
+            self.home(lang); self.soins(lang); self.approach(lang); self.faq(lang); self.blog(lang)
+            for tr in TREATMENTS:
+                self.treatment(tr, lang)
+            for p in POSTS:
+                self.post(p, lang)
+        self.not_found()
+        if self.clean:
+            self.files["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n"
+            urls = "".join(
+                f'<url><loc>{absolute(k, l)}</loc><lastmod>{TODAY}</lastmod>'
+                f'<xhtml:link rel="alternate" hreflang="fr" href="{absolute(k, "fr")}"/><xhtml:link rel="alternate" hreflang="en" href="{absolute(k, "en")}"/></url>'
+                for k in PATHS for l in LANGS)
+            self.files["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                                         f'xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}</urlset>\n')
+        else:
+            self.files["robots.txt"] = "User-agent: *\nDisallow: /\n"
+            self.files[".nojekyll"] = ""
         if os.path.exists(self.out):
             shutil.rmtree(self.out)
         shutil.copytree("src", self.out)
-        files = {p: self.home(l) for l, p in PAGES.items()}
-        files["404.html"] = self.not_found()
-        if self.clean:
-            files["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n"
-            urls = "".join(
-                f'<url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod>'
-                f'<xhtml:link rel="alternate" hreflang="fr" href="{SITE}/"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}/en/"/></url>'
-                for u in ("/", "/en/"))
-            files["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-                                    f'xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}</urlset>\n')
-        else:
-            files["robots.txt"] = "User-agent: *\nDisallow: /\n"
-            files[".nojekyll"] = ""
-        for path, text in files.items():
+        for path, text in self.files.items():
             p = os.path.join(self.out, path)
             os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
             with open(p, "w", encoding="utf-8") as fh:
                 fh.write(text)
-        print("built", self.out, "(live)" if self.clean else "(preview)")
+        pages = len([f for f in self.files if f.endswith(".html")])
+        print(f"built {self.out}: {pages} pages", "(live)" if self.clean else "(preview)")
 
 
 if __name__ == "__main__":
-    Build("docs", clean=False).run()
-    Build("dist", clean=True).run()
+    Site("docs", clean=False).run()
+    Site("dist", clean=True).run()
