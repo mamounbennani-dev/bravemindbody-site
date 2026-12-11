@@ -263,3 +263,5 @@ p{margin:0}
 /* footer page links */
 .foot-links{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0 0 24px;margin-bottom:20px;font-size:14px;border-bottom:1px solid var(--wheat)}
 .foot-links a{color:var(--bark)}
+
+.book-box .chip{min-width:70px;padding:8px 10px}.book-box .chip-p{font-size:17px}

@@ -387,7 +387,7 @@ BLOG = {
 
 POSTS = [
 dict(
-  key="b-heure", date="2026-12-11", img="band-maud-hands.jpg",
+  key="b-heure", date="2026-12-11", img="post-maud-hands.jpg",
   fr=dict(
     slug="une-heure-par-mois",
     title="Une heure de massage par mois. Et les autres heures ?",
@@ -430,7 +430,7 @@ dict(
   ),
 ),
 dict(
-  key="b-inconfort", date="2026-12-11", img="band-mamoun-back.jpg",
+  key="b-inconfort", date="2026-12-11", img="post-maud-neck.jpg",
   fr=dict(
     slug="inconfort-ou-douleur",
     title="Inconfort ou douleur : faire la différence pendant un massage en profondeur",
