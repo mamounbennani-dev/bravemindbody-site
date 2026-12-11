@@ -12,12 +12,12 @@ for the booking links. A paragraph given as ("ul", [...]) becomes a bulleted lis
 TREATMENTS = [
 dict(
   key="t-profonds", who=["maud", "mamoun"], menu={"maud": [1, 0], "mamoun": [0]},
-  img="band-mamoun-back.jpg", img_w=800, img_h=1000,
+  img="band-mamoun-back.jpg", img_w=1040, img_h=1300,
   fr=dict(
     slug="massage-tissus-profonds-montreal",
     nav="Tissus profonds",
-    title="Massage en profondeur (deep tissue) dans le Plateau, Montréal · Brave",
-    desc="Massage des tissus profonds par Maud Verney et Mamoun Bennani, massothérapeutes RMPQ, près du métro Laurier. Pour les tensions qui reviennent. Reçus d’assurance.",
+    title="Massage en profondeur (deep tissue) dans le Plateau · Brave",
+    desc="Massage des tissus profonds par Maud Verney et Mamoun Bennani, massothérapeutes RMPQ, près du métro Laurier. Pour les tensions qui reviennent.",
     h1="Massage en profondeur",
     lead="Pour les tensions qui s’installent et qui reviennent. On prend le temps d’aller là où ça coince, à votre rythme, et on vous explique ce qu’on fait.",
     alt="Mamoun travaille en profondeur le haut du dos d’un client",
@@ -48,7 +48,7 @@ dict(
     slug="deep-tissue-massage-montreal",
     nav="Deep tissue",
     title="Deep tissue massage in the Plateau, Montréal · Brave",
-    desc="Deep tissue massage by Maud Verney and Mamoun Bennani, registered massage therapists (RMPQ), near Laurier metro. For tension that keeps coming back. Insurance receipts.",
+    desc="Deep tissue massage by Maud Verney and Mamoun Bennani, registered massage therapists, near Laurier metro. For tension that keeps coming back.",
     h1="Deep tissue massage",
     lead="For tension that settles in and keeps coming back. We take the time to go where it’s stuck, at your pace, and we explain what we’re doing.",
     alt="Mamoun doing deep work on a client’s upper back",
@@ -78,12 +78,12 @@ dict(
 ),
 dict(
   key="t-myofascial", who=["maud", "mamoun"], menu={"maud": [0], "mamoun": [0]},
-  img="band-maud-hands.jpg", img_w=800, img_h=1000,
+  img="band-maud-hands.jpg", img_w=1040, img_h=1300,
   fr=dict(
     slug="relachement-myofascial-montreal",
     nav="Relâchement myofascial",
     title="Relâchement myofascial et fasciathérapie à Montréal · Brave",
-    desc="Relâchement myofascial, travail des fascias et points gâchettes avec Maud Verney et Mamoun Bennani, massothérapeutes RMPQ, dans le Plateau-Mont-Royal. Ventouses avec Maud.",
+    desc="Relâchement myofascial, fascias et points gâchettes avec Maud Verney et Mamoun Bennani, massothérapeutes RMPQ, dans le Plateau. Ventouses avec Maud.",
     h1="Relâchement myofascial",
     lead="Un travail lent et précis sur les fascias, ces enveloppes qui relient tout le corps. Pour retrouver de l’espace là où tout semble collé.",
     alt="Les mains de Maud posées sur le ventre d’une cliente",
@@ -111,7 +111,7 @@ dict(
     slug="myofascial-release-montreal",
     nav="Myofascial release",
     title="Myofascial release and fascia work in Montréal · Brave",
-    desc="Myofascial release, fascia work and trigger points with Maud Verney and Mamoun Bennani, registered massage therapists (RMPQ), in the Plateau-Mont-Royal. Cupping with Maud.",
+    desc="Myofascial release, fascia and trigger point work with Maud Verney and Mamoun Bennani, registered massage therapists, in the Plateau. Cupping with Maud.",
     h1="Myofascial release",
     lead="Slow, precise work on the fascia, the layers that connect the whole body. To find space again where everything feels stuck together.",
     alt="Maud’s hands resting on a client’s abdomen",
@@ -142,8 +142,8 @@ dict(
   fr=dict(
     slug="massage-prenatal-montreal",
     nav="Massage prénatal",
-    title="Massage prénatal dans le Plateau, Montréal · Maud Verney · Brave",
-    desc="Massage prénatal avec Maud Verney, massothérapeute RMPQ, près du métro Laurier. Installation sur le côté avec coussins, séance adaptée à votre grossesse. Reçus d’assurance.",
+    title="Massage prénatal dans le Plateau, Montréal · Brave",
+    desc="Massage prénatal avec Maud Verney, massothérapeute RMPQ, près du métro Laurier. Sur le côté avec coussins, adapté à votre grossesse.",
     h1="Massage prénatal",
     lead="Un moment pour vous et pour ce corps qui change. Maud adapte la position, la pression et le rythme à votre grossesse.",
     alt="Portrait de Maud Verney, massothérapeute",
@@ -167,8 +167,8 @@ dict(
   en=dict(
     slug="prenatal-massage-montreal",
     nav="Prenatal massage",
-    title="Prenatal massage in the Plateau, Montréal · Maud Verney · Brave",
-    desc="Prenatal massage with Maud Verney, registered massage therapist (RMPQ), near Laurier metro. Side-lying with pillows, adapted to your pregnancy. Insurance receipts.",
+    title="Prenatal massage in the Plateau, Montréal · Brave",
+    desc="Prenatal massage with Maud Verney, registered massage therapist, near Laurier metro. Side-lying with pillows, adapted to your pregnancy.",
     h1="Prenatal massage",
     lead="A moment for you and for a body that is changing. Maud adapts the position, pressure and pace to your pregnancy.",
     alt="Portrait of Maud Verney, massage therapist",
@@ -192,12 +192,12 @@ dict(
 ),
 dict(
   key="t-thai", who=["mamoun"], menu={"mamoun": [1]},
-  img="band-mamoun-stretch.jpg", img_w=800, img_h=1000,
+  img="band-mamoun-stretch.jpg", img_w=1040, img_h=1300,
   fr=dict(
     slug="massage-thai-etirements-montreal",
     nav="Thaï et étirements",
-    title="Massage thaï et étirements assistés à Montréal · Mamoun Bennani · Brave",
-    desc="Massage thaï et étirements assistés avec Mamoun Bennani, massothérapeute RMPQ et entraîneur, près du métro Laurier. Vous restez habillé. Pour la mobilité et la souplesse.",
+    title="Massage thaï et étirements assistés à Montréal · Brave",
+    desc="Massage thaï et étirements assistés avec Mamoun Bennani, massothérapeute RMPQ et entraîneur, près du métro Laurier. Vous restez habillé.",
     h1="Massage thaï et étirements assistés",
     lead="Pressions, mobilisations et étirements guidés, tout habillé. Pour retrouver de l’amplitude et bouger plus librement.",
     alt="Mamoun guide un étirement de l’épaule",
@@ -220,8 +220,8 @@ dict(
   en=dict(
     slug="thai-massage-stretching-montreal",
     nav="Thai and stretching",
-    title="Thai massage and assisted stretching in Montréal · Mamoun Bennani · Brave",
-    desc="Thai massage and assisted stretching with Mamoun Bennani, registered massage therapist (RMPQ) and trainer, near Laurier metro. You stay dressed. For mobility and flexibility.",
+    title="Thai massage and assisted stretching in Montréal · Brave",
+    desc="Thai massage and assisted stretching with Mamoun Bennani, registered massage therapist and trainer, near Laurier metro. You stay dressed.",
     h1="Thai massage and assisted stretching",
     lead="Pressure, mobilization and guided stretches, fully clothed. To regain range and move more freely.",
     alt="Mamoun guiding a shoulder stretch",
@@ -245,12 +245,12 @@ dict(
 dict(
   key="t-nerveux", who=["maud"], menu={"maud": []},
   extra=[("maud", {"fr": "Système nerveux apaisé · 90 min", "en": "Settled nervous system · 90 min"}, {"fr": "170 $", "en": "$170"})],
-  img="band-maud-neck.jpg", img_w=800, img_h=1000,
+  img="band-maud-neck.jpg", img_w=1040, img_h=1300,
   fr=dict(
     slug="massage-systeme-nerveux-montreal",
     nav="Système nerveux",
-    title="Massage pour apaiser le système nerveux à Montréal · Maud Verney · Brave",
-    desc="Massage de 90 minutes avec Maud Verney pour apaiser le système nerveux : rythme lent, pressions enveloppantes, respiration. Dans le Plateau, près du métro Laurier.",
+    title="Massage pour apaiser le système nerveux · Montréal · Brave",
+    desc="Un massage de 90 minutes avec Maud Verney pour apaiser le système nerveux : rythme lent, pressions enveloppantes. Près du métro Laurier.",
     h1="Massage pour apaiser le système nerveux",
     lead="Quatre-vingt-dix minutes à un rythme lent, pour que le corps sorte du mode alerte. Avec Maud.",
     alt="Les mains de Maud travaillent la nuque d’une cliente",
@@ -272,7 +272,7 @@ dict(
   en=dict(
     slug="nervous-system-massage-montreal",
     nav="Nervous system",
-    title="Massage to settle the nervous system in Montréal · Maud Verney · Brave",
+    title="Massage to settle the nervous system · Montréal · Brave",
     desc="A 90-minute massage with Maud Verney to settle the nervous system: slow pace, enveloping pressure, breathing. In the Plateau, near Laurier metro.",
     h1="Massage to settle the nervous system",
     lead="Ninety minutes at a slow pace, so the body can come out of alert mode. With Maud.",
@@ -299,8 +299,8 @@ dict(
 APPROACH = {
 "fr": dict(
   slug="approche", nav="Approche",
-  title="Notre approche : le courage de faire ce qui compte · Brave Mind Body",
-  desc="Brave, c’est faire ce qui aide vraiment plutôt que ce qui est confortable. L’approche de Maud Verney et Mamoun Bennani, massothérapeutes dans le Plateau-Mont-Royal.",
+  title="Notre approche : le courage de faire ce qui compte · Brave",
+  desc="Brave, c’est faire ce qui aide vraiment plutôt que ce qui est confortable. L’approche de Maud Verney et Mamoun Bennani, massothérapeutes.",
   kicker="Notre approche",
   h1="Faire ce qui aide vraiment, même quand ce n’est pas le plus confortable.",
   lead="C’est de là que vient le nom. Brave, c’est le point de rencontre entre nos deux pratiques : le courage de faire ce qui compte, pour vous comme pour nous.",
@@ -328,8 +328,8 @@ APPROACH = {
 ),
 "en": dict(
   slug="approach", nav="Approach",
-  title="Our approach: the courage to do what matters · Brave Mind Body",
-  desc="Brave means doing what really helps rather than what feels comfortable. The approach of Maud Verney and Mamoun Bennani, massage therapists in the Plateau-Mont-Royal.",
+  title="Our approach: the courage to do what matters · Brave",
+  desc="Brave means doing what really helps rather than what feels comfortable. The approach of massage therapists Maud Verney and Mamoun Bennani.",
   kicker="Our approach",
   h1="Doing what really helps, even when it isn’t the most comfortable thing.",
   lead="That’s where the name comes from. Brave is where our two practices meet: the courage to do what matters, for you and for us.",
@@ -361,14 +361,14 @@ APPROACH = {
 FAQ_PAGE = {
 "fr": dict(
   slug="questions-frequentes", nav="Questions",
-  title="Questions fréquentes · Massothérapie dans le Plateau · Brave Mind Body",
+  title="Questions fréquentes · Massothérapie · Brave",
   desc="Reçus d’assurance, avec qui réserver, premier rendez-vous, durée, quoi porter, entraînement chez X-Fit, comment se rendre au studio près du métro Laurier.",
   h1="Questions fréquentes",
   lead="Les détails pratiques avant votre premier rendez-vous. Votre question n’est pas là ? Appelez-nous au 438 868-2805.",
 ),
 "en": dict(
   slug="faq", nav="Questions",
-  title="Questions · Massage therapy in the Plateau · Brave Mind Body",
+  title="Questions · Massage therapy in the Plateau · Brave",
   desc="Insurance receipts, who to book with, first appointment, length, what to wear, training at X-Fit, how to get to the studio near Laurier metro.",
   h1="Questions",
   lead="The practical details before your first appointment. Don’t see your question? Call us at 438 868-2805.",
@@ -434,6 +434,7 @@ dict(
   fr=dict(
     slug="inconfort-ou-douleur",
     title="Inconfort ou douleur : faire la différence pendant un massage en profondeur",
+    seo="Inconfort ou douleur pendant un massage en profondeur",
     desc="Pendant un massage en profondeur, un certain inconfort est normal. Voici comment le reconnaître, et quand dire que c’est trop.",
     lead="Un massage en profondeur peut être inconfortable, et c’est souvent là que ça bouge. Mais il y a une limite, et c’est vous qui la connaissez le mieux.",
     body=[
@@ -456,6 +457,7 @@ dict(
   en=dict(
     slug="discomfort-or-pain",
     title="Discomfort or pain: telling the difference during deep tissue massage",
+    seo="Discomfort or pain during deep tissue massage",
     desc="During deep tissue massage, some discomfort is normal. Here’s how to recognize it, and when to say it’s too much.",
     lead="Deep tissue massage can be uncomfortable, and that’s often where things shift. But there is a limit, and you know it best.",
     body=[

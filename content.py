@@ -25,9 +25,11 @@ CALENDLY = "https://calendly.com/mamounbennani/coaching-primaltraining"
 TRAINING_PAGE = {"fr": "https://www.mamounbennani.com/fr/entrainement-personnel", "en": "https://www.mamounbennani.com/personal-training"}
 XFIT_MAPS = "https://www.google.com/maps/search/?api=1&query=X-Fit+3863+boulevard+Saint-Laurent+Montreal+QC"
 
-def book_service(who, service_id):
-    """Link that opens GOrendezvous on one exact service (and length) of one practitioner."""
-    return BOOK[who] + "&includedServiceIds=" + str(service_id)
+def book(who, lang, service_id=None):
+    """Booking link in the visitor's language. who: "maud", "mamoun" or "studio" (first available with either).
+    With service_id, it opens GOrendezvous on that exact service (and length)."""
+    url = BOOK[who] + (f"&includedServiceIds={service_id}" if service_id else "")
+    return url + "&culture=" + lang
 
 # Each practitioner's services on GOrendezvous: (name FR, name EN, [(minutes, price, service id), ...])
 MENU = {
@@ -45,15 +47,32 @@ MENU = {
 T = {
 # =============================================================== FRANÇAIS
 "fr": dict(
-  title="Brave Mind Body · Massothérapie dans le Plateau-Mont-Royal, Montréal",
-  desc="Studio de massothérapie de Maud Verney et Mamoun Bennani, massothérapeutes membres RMPQ : massage en profondeur, relâchement myofascial, prénatal, thaï. Près du métro Laurier. Reçus d’assurance.",
+  title="Brave · Massothérapie dans le Plateau-Mont-Royal, Montréal",
+  desc="Studio de massothérapie de Maud Verney et Mamoun Bennani (RMPQ) : tissus profonds, myofascial, prénatal, thaï. Métro Laurier. Reçus d’assurance.",
   skip="Aller au contenu", menu="Menu", book="Réserver", other="EN", other_label="English",
   nav=[("approche", "Approche"), ("soins", "Soins"), ("home#reserver", "Maud et Mamoun"), ("blog", "Blogue"), ("faq", "Questions"), ("#contact", "Contact")],
+  first_free="Ou le premier rendez-vous libre, avec l’un ou l’autre",
+  why=[
+    ("Deux praticiens, un seul studio", "Choisissez la personne qui vous convient, ou prenez le premier rendez-vous libre : si l’un est complet, l’autre a peut-être une place."),
+    ("Une même exigence", "Avec Maud ou avec Mamoun, vous trouvez la même approche : en profondeur, franche, et tournée vers ce que vous faites entre les séances."),
+    ("On vous oriente", "Si votre besoin correspond mieux au toucher ou aux spécialités de l’autre, on vous le dira franchement."),
+  ],
+  ch=dict(
+    h="Vous hésitez ? Deux questions.",
+    q1="Qu’est-ce qui vous amène ?",
+    r=[("tension", "Des tensions qui reviennent (cou, épaules, dos)"), ("raideur", "De la raideur, un manque de mobilité"),
+       ("stress", "Du stress, un sommeil léger, de la fatigue"), ("grossesse", "Une grossesse"), ("sport", "Le sport ou un travail physique")],
+    q2="Vous préférez…",
+    p=[("doux", "Un toucher précis, entre douceur et profondeur"), ("ferme", "Une pression ferme et ciblée"),
+       ("habille", "Rester habillé pendant la séance"), ("egal", "Peu importe")],
+    go="Voir notre suggestion", result="Notre suggestion", with_="avec", see="Voir le soin", either="Maud ou Mamoun",
+    only_maud="Ce soin est offert par Maud.", first="Premier rendez-vous libre", pick="Choisissez une réponse à chaque question.",
+  ),
   home="Accueil", more="En savoir plus", all_q="Toutes les questions", blog_h="Du blogue", blog_all="Tous les articles",
   ap_more="Lire notre approche", book_h="Réserver", book_note="Chaque durée ouvre directement la réservation sur GOrendezvous.",
   related="Autres soins", faq_short="Questions sur ce soin", others="Voir tous nos soins",
-  soins_page=dict(slug="massotherapie", title="Nos soins de massothérapie dans le Plateau-Mont-Royal · Brave Mind Body",
-    desc="Massage en profondeur, relâchement myofascial, prénatal, système nerveux, thaï et étirements : les soins de Maud Verney et Mamoun Bennani, avec tarifs et réservation en ligne.",
+  soins_page=dict(slug="massotherapie", title="Nos soins de massothérapie · Plateau-Mont-Royal · Brave",
+    desc="Tissus profonds, myofascial, prénatal, système nerveux, thaï : les soins de Maud Verney et Mamoun Bennani, avec tarifs et réservation en ligne.",
     h1="Nos soins", lead="Chaque séance est faite sur mesure. Choisissez un soin pour en savoir plus, ou réservez directement avec Maud ou Mamoun plus bas."),
   kicker="Massothérapie dans le Plateau-Mont-Royal, à Montréal",
   h1="Rester là où le corps a quelque chose à dire.",
@@ -89,7 +108,7 @@ T = {
     alt="Portrait de Maud Verney, souriante, devant des plantes",
   ),
   mamoun=dict(
-    role="Massothérapeute (RMPQ) et entraîneur",
+    role="Massothérapeute (RMPQ) et entraîneur certifié (NSCA)",
     desc="Calme et posé, Mamoun travaille en profondeur et relie le massage au mouvement : ce que le corps répète, on le comprend, puis on le renforce pour sortir des vieux schémas.",
     tags="Tissus profonds · sportif · thaï et étirements assistés · points gâchettes · entraînement",
     prices=[("60 min", "115 $"), ("90 min", "160 $"), ("120 min", "210 $")],
@@ -170,15 +189,32 @@ T = {
 
 # =============================================================== ENGLISH
 "en": dict(
-  title="Brave Mind Body · Massage therapy in the Plateau-Mont-Royal, Montréal",
-  desc="Massage therapy studio of Maud Verney and Mamoun Bennani, registered massage therapists (RMPQ): deep tissue, myofascial release, prenatal, Thai. Near Laurier metro. Insurance receipts.",
+  title="Brave · Massage therapy in the Plateau-Mont-Royal, Montréal",
+  desc="Massage studio of Maud Verney and Mamoun Bennani (RMPQ): deep tissue, myofascial release, prenatal, Thai. Near Laurier metro. Insurance receipts.",
   skip="Skip to content", menu="Menu", book="Book", other="FR", other_label="Français",
   nav=[("approche", "Approach"), ("soins", "Treatments"), ("home#reserver", "Maud and Mamoun"), ("blog", "Blog"), ("faq", "Questions"), ("#contact", "Contact")],
+  first_free="Or the first available appointment, with either of us",
+  why=[
+    ("Two practitioners, one studio", "Choose the person who feels right, or take the first available appointment: if one of us is fully booked, the other may have a spot."),
+    ("The same standard", "With Maud or with Mamoun, you get the same approach: deep, frank, and focused on what you do between sessions."),
+    ("We point you the right way", "If your needs fit the other’s touch or specialties better, we’ll tell you frankly."),
+  ],
+  ch=dict(
+    h="Not sure? Two questions.",
+    q1="What brings you in?",
+    r=[("tension", "Tension that keeps coming back (neck, shoulders, back)"), ("raideur", "Stiffness, lack of mobility"),
+       ("stress", "Stress, light sleep, fatigue"), ("grossesse", "A pregnancy"), ("sport", "Sport or physical work")],
+    q2="You prefer…",
+    p=[("doux", "Precise touch, between gentleness and depth"), ("ferme", "Firm, targeted pressure"),
+       ("habille", "Staying dressed during the session"), ("egal", "No preference")],
+    go="See our suggestion", result="Our suggestion", with_="with", see="See the treatment", either="Maud or Mamoun",
+    only_maud="This treatment is offered by Maud.", first="First available appointment", pick="Choose one answer to each question.",
+  ),
   home="Home", more="Learn more", all_q="All questions", blog_h="From the blog", blog_all="All articles",
   ap_more="Read our approach", book_h="Book", book_note="Each length opens the booking directly on GOrendezvous.",
   related="Other treatments", faq_short="Questions about this treatment", others="See all treatments",
-  soins_page=dict(slug="massage-therapy", title="Massage therapy treatments in the Plateau-Mont-Royal · Brave Mind Body",
-    desc="Deep tissue, myofascial release, prenatal, nervous system, Thai and stretching: treatments by Maud Verney and Mamoun Bennani, with prices and online booking.",
+  soins_page=dict(slug="massage-therapy", title="Massage therapy treatments · Plateau-Mont-Royal · Brave",
+    desc="Deep tissue, myofascial, prenatal, nervous system, Thai: treatments by Maud Verney and Mamoun Bennani, with prices and online booking.",
     h1="Our treatments", lead="Every session is tailored to you. Choose a treatment to learn more, or book directly with Maud or Mamoun below."),
   kicker="Massage therapy in the Plateau-Mont-Royal, Montréal",
   h1="Staying where the body has something to say.",
@@ -214,7 +250,7 @@ T = {
     alt="Portrait of Maud Verney smiling in front of plants",
   ),
   mamoun=dict(
-    role="Registered massage therapist (RMPQ) and trainer",
+    role="Registered massage therapist (RMPQ) and certified trainer (NSCA)",
     desc="Calm and grounded, Mamoun works in depth and links massage to movement: what the body keeps repeating, we understand, then strengthen, to step out of old patterns.",
     tags="Deep tissue · sports · Thai and assisted stretching · trigger points · training",
     prices=[("60 min", "$115"), ("90 min", "$160"), ("120 min", "$210")],

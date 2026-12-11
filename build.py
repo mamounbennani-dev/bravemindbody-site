@@ -9,7 +9,7 @@ Words: content.py (home and shared) and pages.py (treatments, approach, question
 Styles: src/style.css. Photos: src/img/.
 """
 import os, re, shutil, html, hashlib, json, datetime
-from content import (T, BOOK, MENU, book_service, CALENDLY, TRAINING_PAGE, XFIT_MAPS, MAPS, SITE,
+from content import (T, BOOK, MENU, book, CALENDLY, TRAINING_PAGE, XFIT_MAPS, MAPS, SITE,
                      PHONE, PHONE_TEL, EMAIL_MAUD, EMAIL_MAMOUN, SITE_MAMOUN)
 from pages import TREATMENTS, APPROACH, FAQ_PAGE, BLOG, POSTS
 
@@ -84,7 +84,7 @@ class Site:
             key = m.group(1)
             return f'<a href="{self.url(frm, key, lang)}">{E(LINK_LABEL[lang][key])}</a>'
         out = re.sub(r"\{link:([a-z0-9-]+)\}", repl, out)
-        return (out.replace("{BOOK_MAUD}", BOOK["maud"]).replace("{BOOK_MAMOUN}", BOOK["mamoun"])
+        return (out.replace("{BOOK_MAUD}", book("maud", lang)).replace("{BOOK_MAMOUN}", book("mamoun", lang))
                    .replace("{MAPS}", MAPS).replace("{CALENDLY}", CALENDLY).replace("{XFIT_MAPS}", XFIT_MAPS))
 
     def blocks(self, frm, lang, sections, h="h2"):
@@ -164,8 +164,8 @@ class Site:
   <div class="wrap">
     <div class="foot-grid">
       <div><img class="foot-logo" src="{self.asset(frm, "img/logo.png")}" alt="Brave Mind Body" width="176" height="88" loading="lazy"><p class="foot-p">{E(t["ft_p"])}</p></div>
-      <div><h2>Maud Verney</h2><p class="small">{E(t["maud"]["role"])}</p><a href="mailto:{EMAIL_MAUD}">{EMAIL_MAUD}</a><a href="{BOOK["maud"]}" {EXT}>{E(t["book_online"])}</a></div>
-      <div><h2>Mamoun Bennani</h2><p class="small">{E(t["mamoun"]["role"])}</p><a href="mailto:{EMAIL_MAMOUN}">{EMAIL_MAMOUN}</a><a href="{BOOK["mamoun"]}" {EXT}>{E(t["book_online"])}</a><a href="{SITE_MAMOUN[lang]}">mamounbennani.com</a></div>
+      <div><h2>Maud Verney</h2><p class="small">{E(t["maud"]["role"])}</p><a href="mailto:{EMAIL_MAUD}">{EMAIL_MAUD}</a><a href="{book("maud", lang)}" {EXT}>{E(t["book_online"])}</a></div>
+      <div><h2>Mamoun Bennani</h2><p class="small">{E(t["mamoun"]["role"])}</p><a href="mailto:{EMAIL_MAMOUN}">{EMAIL_MAMOUN}</a><a href="{book("mamoun", lang)}" {EXT}>{E(t["book_online"])}</a><a href="{SITE_MAMOUN[lang]}">mamounbennani.com</a></div>
       <div><h2>{E(t["ft_studio"])}</h2><span>Studio 101-A</span><span>{E(t["street"])}</span><span>Montréal (Québec)</span><a href="tel:{PHONE_TEL}">{PHONE}</a></div>
     </div>
     <nav class="foot-links" aria-label="{E(t["sv_h"])}"><a href="{self.url(frm, "soins", lang)}">{E(t["sv_h"])}</a>{treat_links}<a href="{self.url(frm, "approche", lang)}">{E(APPROACH[lang]["nav"])}</a><a href="{self.url(frm, "blog", lang)}">{E(BLOG[lang]["nav"])}</a><a href="{self.url(frm, "faq", lang)}">{E(FAQ_PAGE[lang]["nav"])}</a></nav>
@@ -174,8 +174,8 @@ class Site:
 </footer>
 <div class="bookbar" aria-label="{E(t["book_bar"])}">
   <span class="bb-label">{E(t["book_bar"])}</span>
-  <a class="btn btn-cream" href="{BOOK["maud"]}" {EXT}>Maud</a>
-  <a class="btn btn-light" href="{BOOK["mamoun"]}" {EXT}>Mamoun</a>
+  <a class="btn btn-cream" href="{book("maud", lang)}" {EXT}>Maud</a>
+  <a class="btn btn-light" href="{book("mamoun", lang)}" {EXT}>Mamoun</a>
 </div>
 <script>
 {{
@@ -184,6 +184,25 @@ class Site:
     b.addEventListener('click', () => {{ const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); }});
     n.addEventListener('click', e => {{ if (e.target.tagName === 'A') {{ n.classList.remove('open'); b.setAttribute('aria-expanded', false); }} }});
   }}
+  document.querySelectorAll('form.chooser').forEach(f => {{
+    const d = JSON.parse(f.dataset.brave), out = f.querySelector('.ch-out');
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}})[c]);
+    f.addEventListener('submit', e => {{
+      e.preventDefault();
+      const r = (f.querySelector('input[name=r]:checked') || {{}}).value, p = (f.querySelector('input[name=p]:checked') || {{}}).value;
+      if (!r || !p) {{ out.innerHTML = '<p class="small">' + esc(d.l.pick) + '</p>'; return; }}
+      let t = {{tension: 't-profonds', raideur: 't-myofascial', stress: 't-nerveux', grossesse: 't-prenatal', sport: 't-profonds'}}[r];
+      let w = p === 'doux' ? 'maud' : (p === 'ferme' || p === 'habille') ? 'mamoun' : (r === 'sport' ? 'mamoun' : 'both');
+      if (p === 'habille' && r !== 'stress' && r !== 'grossesse') t = 't-thai';
+      let note = '';
+      if (r === 'stress' || r === 'grossesse') {{ if (w !== 'maud') note = d.l.only; w = 'maud'; }}
+      const btn = (who) => '<a class="btn btn-dark" target="_blank" rel="noopener" href="' + esc(d.b[who]) + '">' + esc(who === 'maud' ? d.l.bm : d.l.bn) + '</a>';
+      const books = w === 'both' ? btn('maud') + btn('mamoun') + '<a class="text-link" target="_blank" rel="noopener" href="' + esc(d.b.studio) + '">' + esc(d.l.first) + '</a>' : btn(w);
+      out.innerHTML = '<div class="ch-result"><p class="small">' + esc(d.l.result) + '</p><p class="ch-what"><a href="' + esc(d.t[t].url) + '">' + esc(d.t[t].name) + '</a> ' + esc(d.l.with) + ' ' + esc(d.w[w]) + '</p>'
+        + (note ? '<p class="small">' + esc(note) + '</p>' : '') + '<div class="btns">' + books + '<a class="text-link" href="' + esc(d.t[t].url) + '">' + esc(d.l.see) + '</a></div></div>';
+      out.querySelector('a').focus();
+    }});
+  }});
   const first = document.querySelector('main section'), bar = document.querySelector('.bookbar'), foot = document.querySelector('.foot');
   if (first && bar && 'IntersectionObserver' in window) {{
     let past = false, atFoot = false;
@@ -229,14 +248,14 @@ class Site:
                 continue
             name = fr_name if lang == "fr" else en_name
             chips = "".join(
-                f'<a class="chip" href="{book_service(key, sid)}" {EXT} aria-label="{E(t["book"])} : {E(name)}, {mins} min, {price_txt(price, lang)}">'
+                f'<a class="chip" href="{book(key, lang, sid)}" {EXT} aria-label="{E(t["book"])} : {E(name)}, {mins} min, {price_txt(price, lang)}">'
                 f'<span class="chip-d">{mins} min</span><span class="chip-p">{price_txt(price, lang)}</span></a>'
                 for mins, price, sid in rows)
             out.append(f'<div class="svc-group"><p class="svc-name">{E(name)}</p><div class="chips">{chips}</div></div>')
         for who, label, price in extra:
             if who != key:
                 continue
-            out.append(f'<div class="svc-group"><div class="chips"><a class="chip chip-wide" href="{BOOK[who]}" {EXT}>'
+            out.append(f'<div class="svc-group"><div class="chips"><a class="chip chip-wide" href="{book(who, lang)}" {EXT}>'
                        f'<span class="chip-d">{E(label[lang])}</span><span class="chip-p">{E(price[lang])}</span></a></div></div>')
         if groups is None and key == "mamoun":
             tr = t["training"]
@@ -257,7 +276,7 @@ class Site:
           <p class="desc">{E(p["desc"])}</p>
           <p class="small">{E(t["menu_label"])}</p>
           <div class="menu">{self.menu(lang, key)}</div>
-          <div class="btns"><a class="btn btn-dark" href="{BOOK[key]}" {EXT}>{E(t["book_with"][key])}</a>{site}</div>
+          <div class="btns"><a class="btn btn-dark" href="{book(key, lang)}" {EXT}>{E(t["book_with"][key])}</a>{site}</div>
         </div>
       </article>'''
 
@@ -272,6 +291,28 @@ class Site:
                      f'<h3>{E(tr["h"])}</h3><p class="care-p">{E(tr["p"])}</p><span class="more">{E(t["more"])} <span aria-hidden="true">→</span></span></a>')
         return f'<div class="cares cares-6">{"".join(cards)}</div>'
 
+    def chooser(self, frm, lang):
+        """Two questions that suggest a treatment and a practitioner. Brave's own tool: it helps people choose between Maud and Mamoun."""
+        c = T[lang]["ch"]; t = T[lang]
+        data = {
+            "t": {k: {"name": TREAT[k][lang]["h1"], "url": self.url(frm, k, lang)} for k in TREAT},
+            "b": {w: book(w, lang) for w in ("maud", "mamoun", "studio")},
+            "w": {"maud": "Maud", "mamoun": "Mamoun", "both": c["either"]},
+            "l": {"with": c["with_"], "see": c["see"], "result": c["result"], "only": c["only_maud"], "first": c["first"],
+                  "pick": c["pick"], "bm": t["book_with"]["maud"], "bn": t["book_with"]["mamoun"]},
+        }
+        q1 = "".join(f'<label class="opt"><input type="radio" name="r" value="{k}"><span>{E(v)}</span></label>' for k, v in c["r"])
+        q2 = "".join(f'<label class="opt"><input type="radio" name="p" value="{k}"><span>{E(v)}</span></label>' for k, v in c["p"])
+        return f'''<form class="chooser" data-brave='{E(json.dumps(data, ensure_ascii=False), quote=True)}'>
+      <h3>{E(c["h"])}</h3>
+      <div class="ch-grid">
+        <fieldset><legend>{E(c["q1"])}</legend>{q1}</fieldset>
+        <fieldset><legend>{E(c["q2"])}</legend>{q2}</fieldset>
+      </div>
+      <button class="btn btn-dark" type="submit">{E(c["go"])}</button>
+      <div class="ch-out" aria-live="polite"></div>
+    </form>'''
+
     def faq_list(self, frm, lang, items):
         return "".join(f'<details><summary>{E(q)}</summary><div class="answer">{self.text(frm, lang, a, raw=True)}</div></details>' for q, a in items)
 
@@ -283,7 +324,7 @@ class Site:
     def post_cards(self, frm, lang, posts):
         b = BLOG[lang]
         return "".join(
-            f'<a class="post-card" href="{self.url(frm, p["key"], lang)}"><img src="{self.asset(frm, "img/" + p["img"])}" alt="" loading="lazy">'
+            f'<a class="post-card" href="{self.url(frm, p["key"], lang)}"><img src="{self.asset(frm, "img/" + p["img"])}" alt="" loading="lazy" width="1340" height="893">'
             f'<div><h3>{E(p[lang]["title"])}</h3><p>{E(p[lang]["desc"])}</p><span class="more">{E(b["read"])} <span aria-hidden="true">→</span></span></div></a>'
             for p in posts)
 
@@ -291,7 +332,7 @@ class Site:
         t = T[lang]
         return f'''<section class="cta-band sec"><div class="wrap">
   <h2 class="h2">{E(heading)}</h2>
-  <div class="btns"><a class="btn btn-cream" href="{BOOK["maud"]}" {EXT}>{E(t["book_with"]["maud"])}</a><a class="btn btn-light" href="{BOOK["mamoun"]}" {EXT}>{E(t["book_with"]["mamoun"])}</a></div>
+  <div class="btns"><a class="btn btn-cream" href="{book("maud", lang)}" {EXT}>{E(t["book_with"]["maud"])}</a><a class="btn btn-light" href="{book("mamoun", lang)}" {EXT}>{E(t["book_with"]["mamoun"])}</a></div>
   <p class="small">{E(t["receipts"])}</p>
 </div></section>'''
 
@@ -311,9 +352,10 @@ class Site:
       <p class="kicker">{E(t["kicker"])}</p>
       <h1>{E(t["h1"])}</h1>
       <div class="btns">
-        <a class="btn btn-cream" href="{BOOK["maud"]}" {EXT}>{E(t["book_with"]["maud"])}</a>
-        <a class="btn btn-light" href="{BOOK["mamoun"]}" {EXT}>{E(t["book_with"]["mamoun"])}</a>
+        <a class="btn btn-cream" href="{book("maud", lang)}" {EXT}>{E(t["book_with"]["maud"])}</a>
+        <a class="btn btn-light" href="{book("mamoun", lang)}" {EXT}>{E(t["book_with"]["mamoun"])}</a>
       </div>
+      <a class="first-free" href="{book("studio", lang)}" {EXT}>{E(t["first_free"])} <span aria-hidden="true">→</span></a>
       <p class="where">{E(t["where"])}</p>
     </div>
   </div>
@@ -325,6 +367,7 @@ class Site:
     <img class="welcome-mark" src="{img("logo.png")}" alt="" width="120" height="60" loading="lazy">
     <p>{E(t["intro"])}</p>
     <a class="text-link" href="{self.url(frm, "approche", lang)}">{E(t["ap_more"])}</a>
+    <div class="why">{"".join(f'<div><h2>{E(h)}</h2><p>{E(p)}</p></div>' for h, p in t["why"])}</div>
   </div>
 </section>
 
@@ -338,6 +381,7 @@ class Site:
 <section class="sec" id="reserver">
   <div class="wrap">
     <div class="intro-block"><h2 class="h2">{E(t["pp_h"])}</h2><p class="lead">{E(t["pp_lead"])}</p></div>
+    {self.chooser(frm, lang)}
     <div class="people">
       {self.person(frm, lang, "maud")}
       {self.person(frm, lang, "mamoun")}
@@ -415,7 +459,7 @@ class Site:
   <h1 class="h1">{E(sp["h1"])}</h1>
   <p class="lead">{E(sp["lead"])}</p>
 </div></section>
-<section class="sec tight"><div class="wrap">{self.treatment_cards(frm, lang)}</div></section>
+<section class="sec tight"><div class="wrap">{self.treatment_cards(frm, lang)}{self.chooser(frm, lang)}</div></section>
 <section class="sec" id="tarifs"><div class="wrap">
   <div class="intro-block"><h2 class="h2">{E(t["pp_h"])}</h2><p class="lead">{E(t["pp_lead"])}</p></div>
   <div class="people">{self.person(frm, lang, "maud")}{self.person(frm, lang, "mamoun")}</div>
@@ -435,7 +479,7 @@ class Site:
                 boxes.append(f'''<div class="book-who">
           <div class="bw-head"><img src="{img(PORTRAIT[who])}" alt="" width="64" height="64" loading="lazy"><div><p class="bw-name">{FULLNAME[who]}</p><p class="small">{E(t[who]["role"])}</p></div></div>
           <div class="menu">{self.menu(lang, who, tr["menu"].get(who, []), tr.get("extra", ()))}</div>
-          <a class="text-link" href="{BOOK[who]}" {EXT}>{E(t["book_with"][who])}</a>
+          <a class="text-link" href="{book(who, lang)}" {EXT}>{E(t["book_with"][who])}</a>
         </div>''')
             related = "".join(f'<a href="{self.url(frm, o["key"], lang)}">{E(o[lang]["h1"])}</a>' for o in TREATMENTS if o["key"] != key)
             return f'''<section class="page-hero sec"><div class="wrap">
@@ -469,7 +513,7 @@ class Site:
         svc = {"@context": "https://schema.org", "@type": "Service", "name": c["h1"], "description": c["desc"],
                "url": absolute(key, lang), "areaServed": "Montréal",
                "provider": {"@type": "HealthAndBeautyBusiness", "@id": SITE + "/#studio", "name": "Brave Mind Body"}}
-        self.page(key, lang, c["title"], c["desc"], body, current="soins", image=tr["img"],
+        self.page(key, lang, c["title"], c["desc"], body, current="soins",
                   ld=[svc, self.faq_ld(lang, c["faq"]), self.crumbs_ld(lang, trail)])
 
     def approach(self, lang):
@@ -529,7 +573,7 @@ class Site:
   <p class="small">{E(b["by"])} · <time datetime="{p["date"]}">{date_txt}</time></p>
 </div></section>
 <section class="sec tight"><div class="wrap narrow">
-  <img class="post-img" src="{self.asset(frm, "img/" + p["img"])}" alt="" loading="lazy">
+  <img class="post-img" src="{self.asset(frm, "img/" + p["img"])}" alt="" width="1340" height="893">
   <div class="prose">{self.blocks(frm, lang, c["body"])}</div>
 </div></section>
 </article>
@@ -539,7 +583,8 @@ class Site:
               "datePublished": p["date"], "inLanguage": lang, "url": absolute(key, lang), "image": SITE + "/img/" + p["img"],
               "author": [{"@type": "Person", "name": "Maud Verney"}, {"@type": "Person", "name": "Mamoun Bennani"}],
               "publisher": {"@type": "Organization", "name": "Brave Mind Body", "logo": {"@type": "ImageObject", "url": SITE + "/img/logo.png"}}}
-        self.page(key, lang, c["title"] + " · Brave Mind Body", c["desc"], body, current="blog", image=p["img"],
+        seo = c.get("seo", c["title"])
+        self.page(key, lang, seo + (" · Brave" if len(seo) < 56 else ""), c["desc"], body, current="blog", image=p["img"],
                   ld=[ld, self.crumbs_ld(lang, trail)])
 
     def not_found(self):
@@ -576,6 +621,15 @@ class Site:
         if os.path.exists(self.out):
             shutil.rmtree(self.out)
         shutil.copytree("src", self.out)
+        nb = "\u202f"
+        for path in list(self.files):
+            if path.endswith(".html") and not path.startswith("en/"):
+                parts = re.split(r"(<script.*?</script>|<style.*?</style>|<[^>]+>)", self.files[path], flags=re.S)
+                for i, part in enumerate(parts):
+                    if part and not part.startswith("<"):
+                        part = re.sub(r" ([:;!?»])", nb + r"\1", part)
+                        parts[i] = re.sub(r"« ", "«" + nb, part)
+                self.files[path] = "".join(parts)
         for path, text in self.files.items():
             p = os.path.join(self.out, path)
             os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
