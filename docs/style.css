@@ -291,3 +291,5 @@ p{margin:0}
 .ch-what{font:400 24px/1.25 var(--serif)}
 .ch-what a{color:var(--ink)}
 .ch-result .btns{align-items:center}
+
+.first-free{text-wrap:balance;text-align:center;justify-content:center}
