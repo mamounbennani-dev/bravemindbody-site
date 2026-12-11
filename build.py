@@ -9,7 +9,7 @@ All the words are in content.py (French and English). Styles are in src/style.cs
 photos in src/img/.
 """
 import os, shutil, html, hashlib, json, datetime
-from content import T, BOOK, MENU, book_service, MAPS, SITE, PHONE, PHONE_TEL, EMAIL_MAUD, EMAIL_MAMOUN, SITE_MAMOUN
+from content import T, BOOK, MENU, book_service, CALENDLY, TRAINING_PAGE, XFIT_MAPS, MAPS, SITE, PHONE, PHONE_TEL, EMAIL_MAUD, EMAIL_MAMOUN, SITE_MAMOUN
 
 E = html.escape
 PAGES = {"fr": "index.html", "en": "en/index.html"}
@@ -131,10 +131,15 @@ class Build:
             f'<article class="care"><p class="who">{E(t["who"][w])}</p><h3>{E(n)}</h3><p class="care-p">{E(d)}</p>'
             f'<div class="care-links">{book_links(w)}</div></article>'
             for w, n, d in t["services"])
+        tr = t["training"]
+        cares += (f'<article class="care care-train"><p class="who">{E(tr["who"])}</p><h3>{E(tr["h"])}</h3><p class="care-p">{E(tr["p"])}</p>'
+                  f'<div class="care-links"><a class="text-link" href="{CALENDLY}" {ext}>{E(tr["cta"])}</a>'
+                  f'<a class="text-link" href="{TRAINING_PAGE[lang]}">{E(tr["more"])}</a></div></article>')
 
         faq = "".join(f'<details><summary>{E(q)}</summary><div class="answer">{a}</div></details>'
                       for q, a in t["faq"])
-        faq = faq.replace("{BOOK_MAUD}", BOOK["maud"]).replace("{BOOK_MAMOUN}", BOOK["mamoun"]).replace("{MAPS}", MAPS)
+        faq = (faq.replace("{BOOK_MAUD}", BOOK["maud"]).replace("{BOOK_MAMOUN}", BOOK["mamoun"]).replace("{MAPS}", MAPS)
+               .replace("{CALENDLY}", CALENDLY).replace("{XFIT_MAPS}", XFIT_MAPS))
 
         facts = "".join(f'<dt>{E(k)}</dt><dd>{E(v)}</dd>' for k, v in t["facts"])
 
@@ -148,6 +153,12 @@ class Build:
                     f'<span class="chip-d">{mins} min</span><span class="chip-p">{price_txt(price)}</span></a>'
                     for mins, price, sid in rows)
                 groups.append(f'<div class="svc-group"><p class="svc-name">{E(name)}</p><div class="chips">{chips}</div></div>')
+            if key == "mamoun":
+                tr = t["training"]
+                chips = "".join(f'<a class="chip" href="{CALENDLY}" {ext} aria-label="{E(tr["cta"])} : {E(tr["menu_name"])}, {E(a)} {E(b)}">'
+                                f'<span class="chip-d">{E(a)}</span><span class="chip-p">{E(b)}</span></a>' for a, b in tr["chips"])
+                groups.append(f'<div class="svc-group"><p class="svc-name">{E(tr["menu_name"])}</p><div class="chips">{chips}</div>'
+                              f'<p class="small chip-note">{E(tr["chip_note"])} <a href="{CALENDLY}" {ext}>{E(tr["cta"])}</a></p></div>')
             return "".join(groups)
 
         def price_txt(p):

@@ -20,6 +20,11 @@ BOOK = {
     "studio": "https://www.gorendezvous.com/bookingwidget/?companyId=126434",
 }
 
+# Personal training with Mamoun: starts with a free phone consultation (Calendly)
+CALENDLY = "https://calendly.com/mamounbennani/coaching-primaltraining"
+TRAINING_PAGE = {"fr": "https://www.mamounbennani.com/fr/entrainement-personnel", "en": "https://www.mamounbennani.com/personal-training"}
+XFIT_MAPS = "https://www.google.com/maps/search/?api=1&query=X-Fit+3863+boulevard+Saint-Laurent+Montreal+QC"
+
 def book_service(who, service_id):
     """Link that opens GOrendezvous on one exact service (and length) of one practitioner."""
     return BOOK[who] + "&includedServiceIds=" + str(service_id)
@@ -96,15 +101,23 @@ T = {
   services=[
     ("both", "Massage thérapeutique en profondeur", "Tissus profonds, fascias et points gâchettes, pour les tensions qui s’installent et reviennent."),
     ("maud", "Grossesse, détente et famille", "Massage prénatal, massage pour apaiser le système nerveux, ventouses, et massage pour enfants dès 6 ans."),
-    ("mamoun", "Étirements et mouvement", "Massage thaï, étirements assistés et entraînement, pour bouger plus librement."),
+    ("mamoun", "Étirements et mouvement", "Massage thaï et étirements assistés, pour retrouver de l’amplitude et bouger plus librement."),
   ],
+  training=dict(
+    who="Mamoun", h="Entraînement personnel",
+    p="Force, posture et mobilité, en privé chez X-Fit (3863, boul. Saint-Laurent), un gym calme et accessible en fauteuil roulant. Forfait de 4 séances avec programme à domicile dans votre appli. À 2 ou 3, sur demande.",
+    cta="Consultation gratuite", more="En savoir plus",
+    menu_name="Entraînement personnel (chez X-Fit)",
+    chips=[("4 × 60 min", "360 $"), ("À 2 ou 3", "Sur demande")],
+    chip_note="Commence par une consultation téléphonique gratuite.",
+  ),
 
   st_h="Le studio",
   st_lead="Une seule salle, calme et chaleureuse. Lumière douce, bois clair, rien de superflu : un endroit pour déposer ce que vous portez.",
   st_alt="La salle de soins du studio 101-A : table de massage, lampes chaudes, planches d’anatomie",
   street="350, boul. Saint-Joseph E",
   facts=[("Adresse", "Studio 101-A, 350, boul. Saint-Joseph E, Montréal"), ("Métro", "Laurier (ligne orange), à 4 minutes à pied"),
-         ("Stationnement", "Difficile dans le Plateau : le métro ou le vélo, c’est plus simple"), ("Accès", "Le studio n’est pas accessible en fauteuil roulant")],
+         ("Stationnement", "Difficile dans le Plateau : le métro ou le vélo, c’est plus simple"), ("Entraînement", "Chez X-Fit, 3863, boul. Saint-Laurent, studio 201 : accessible en fauteuil roulant (le studio de massage ne l’est pas)")],
   directions="Itinéraire",
 
   faq_h="Questions fréquentes",
@@ -120,6 +133,8 @@ T = {
      "60 minutes convient bien pour une ou deux zones, comme le cou et les épaules ou le bas du dos. 90 minutes laisse le temps de travailler tout le corps, ou des tensions installées depuis longtemps."),
     ("Qu’est-ce que je porte ?",
      "Pour le massage thérapeutique, vous vous dévêtez selon votre confort et vous restez couvert·e d’un drap : seule la zone travaillée est découverte. Pour le massage thaï et les étirements assistés, vous restez habillé·e : portez des vêtements amples."),
+    ("Où ont lieu les entraînements ?",
+     "Chez X-Fit, un gym privé au 3863, boulevard Saint-Laurent, studio 201. On n’y fait que de l’entraînement privé : c’est calme, sans foule ni attente. Le gym est accessible en fauteuil roulant, l’entraînement est donc ouvert à tous. On commence par une <a href=\"{CALENDLY}\" target=\"_blank\" rel=\"noopener\">consultation téléphonique gratuite</a>. <a href=\"{XFIT_MAPS}\" target=\"_blank\" rel=\"noopener\">Itinéraire vers X-Fit</a>"),
     ("Comment réserver ?",
      "En ligne, avec <a href=\"{BOOK_MAUD}\" target=\"_blank\" rel=\"noopener\">Maud</a> ou avec <a href=\"{BOOK_MAMOUN}\" target=\"_blank\" rel=\"noopener\">Mamoun</a> sur GOrendezvous. Vous pouvez aussi nous appeler au 438 868-2805."),
   ],
@@ -194,15 +209,23 @@ T = {
   services=[
     ("both", "Deep therapeutic massage", "Deep tissue, fascia and trigger points, for tension that settles in and keeps coming back."),
     ("maud", "Pregnancy, calm and family", "Prenatal massage, massage to settle the nervous system, cupping, and massage for children from age 6."),
-    ("mamoun", "Stretching and movement", "Thai massage, assisted stretching and training, to move more freely."),
+    ("mamoun", "Stretching and movement", "Thai massage and assisted stretching, to regain range and move more freely."),
   ],
+  training=dict(
+    who="Mamoun", h="Personal training",
+    p="Strength, posture and mobility, in private at X-Fit (3863 boulevard Saint-Laurent), a calm gym that is wheelchair accessible. 4-session package with a home program in your own app. In groups of 2 or 3 on request.",
+    cta="Free consultation", more="Learn more",
+    menu_name="Personal training (at X-Fit)",
+    chips=[("4 × 60 min", "$360"), ("2 or 3 people", "On request")],
+    chip_note="Starts with a free phone consultation.",
+  ),
 
   st_h="The studio",
   st_lead="One calm, warm room. Soft light, pale wood, nothing extra: a place to set down what you’re carrying.",
   st_alt="The treatment room at Studio 101-A: massage table, warm lamps, anatomy prints",
   street="350 boulevard Saint-Joseph E",
   facts=[("Address", "Studio 101-A, 350 boulevard Saint-Joseph E, Montréal"), ("Metro", "Laurier (orange line), a 4-minute walk"),
-         ("Parking", "Hard to find in the Plateau: the metro or a bike is easier"), ("Access", "The studio isn’t wheelchair accessible")],
+         ("Parking", "Hard to find in the Plateau: the metro or a bike is easier"), ("Training", "At X-Fit, 3863 boulevard Saint-Laurent, studio 201: wheelchair accessible (the massage studio isn’t)")],
   directions="Get directions",
 
   faq_h="Questions",
@@ -218,6 +241,8 @@ T = {
      "60 minutes works well for one or two areas, like the neck and shoulders or the lower back. 90 minutes gives time for the whole body, or for tension that has been building for a long time."),
     ("What should I wear?",
      "For therapeutic massage, you undress to your comfort level and stay covered with a sheet: only the area being worked on is uncovered. For Thai massage and assisted stretching, you stay dressed, so wear loose clothes."),
+    ("Where does training take place?",
+     "At X-Fit, a private gym at 3863 boulevard Saint-Laurent, studio 201. Only private training happens there, so it’s calm, with no crowds and no waiting. The gym is wheelchair accessible, so training is open to everyone. We start with a <a href=\"{CALENDLY}\" target=\"_blank\" rel=\"noopener\">free phone consultation</a>. <a href=\"{XFIT_MAPS}\" target=\"_blank\" rel=\"noopener\">Directions to X-Fit</a>"),
     ("How do I book?",
      "Online, with <a href=\"{BOOK_MAUD}\" target=\"_blank\" rel=\"noopener\">Maud</a> or with <a href=\"{BOOK_MAMOUN}\" target=\"_blank\" rel=\"noopener\">Mamoun</a> on GOrendezvous. You can also call us at 438 868-2805."),
   ],
