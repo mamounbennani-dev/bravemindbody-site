@@ -20,6 +20,23 @@ BOOK = {
     "studio": "https://www.gorendezvous.com/bookingwidget/?companyId=126434",
 }
 
+def book_service(who, service_id):
+    """Link that opens GOrendezvous on one exact service (and length) of one practitioner."""
+    return BOOK[who] + "&includedServiceIds=" + str(service_id)
+
+# Each practitioner's services on GOrendezvous: (name FR, name EN, [(minutes, price, service id), ...])
+MENU = {
+    "maud": [
+        ("Massage thérapeutique", "Therapeutic massage", [(30, 75, 783219), (60, 120, 783217), (75, 150, 783220), (90, 170, 783218)]),
+        ("Tissus profonds (deep tissue)", "Deep tissue", [(30, 75, 783223), (60, 120, 783221), (90, 170, 783222)]),
+        ("Massage prénatal", "Prenatal massage", [(60, 120, 783240), (90, 170, 783224)]),
+    ],
+    "mamoun": [
+        ("Massage thérapeutique (tissus profonds)", "Therapeutic massage (deep tissue)", [(60, 115, 782031), (90, 160, 782131), (120, 210, 782128)]),
+        ("Massage thaï et étirements assistés", "Thai massage and assisted stretching", [(60, 115, 782134), (90, 160, 782135)]),
+    ],
+}
+
 T = {
 # =============================================================== FRANÇAIS
 "fr": dict(
@@ -48,6 +65,9 @@ T = {
   with_maud="Avec Maud", with_mamoun="Avec Mamoun",
   book_online="Réserver en ligne",
   her_site="", his_site="Son site",
+  menu_label="Choisissez votre soin : chaque durée ouvre directement la réservation.",
+  all_slots="Toutes ses disponibilités",
+  book_bar="Réserver",
   receipts="Reçus d’assurance pour tous les massages. Réservation en ligne avec GOrendezvous, ou par téléphone au 438 868-2805.",
   maud=dict(
     role="Massothérapeute (RMPQ)",
@@ -143,6 +163,9 @@ T = {
   with_maud="With Maud", with_mamoun="With Mamoun",
   book_online="Book online",
   her_site="", his_site="His site",
+  menu_label="Choose your treatment: each length opens the booking directly.",
+  all_slots="All her availability",
+  book_bar="Book",
   receipts="Insurance receipts for all massages. Book online through GOrendezvous, or call 438 868-2805.",
   maud=dict(
     role="Registered massage therapist (RMPQ)",

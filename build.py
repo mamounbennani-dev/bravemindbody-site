@@ -9,7 +9,7 @@ All the words are in content.py (French and English). Styles are in src/style.cs
 photos in src/img/.
 """
 import os, shutil, html, hashlib, json, datetime
-from content import T, BOOK, MAPS, SITE, PHONE, PHONE_TEL, EMAIL_MAUD, EMAIL_MAMOUN, SITE_MAMOUN
+from content import T, BOOK, MENU, book_service, MAPS, SITE, PHONE, PHONE_TEL, EMAIL_MAUD, EMAIL_MAMOUN, SITE_MAMOUN
 
 E = html.escape
 PAGES = {"fr": "index.html", "en": "en/index.html"}
@@ -97,6 +97,13 @@ class Build:
     b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
     n.addEventListener('click', e => { if (e.target.tagName === 'A') { n.classList.remove('open'); b.setAttribute('aria-expanded', false); } });
   }
+  const hero = document.querySelector('.hero'), bar = document.querySelector('.bookbar'), foot = document.querySelector('.foot');
+  if (hero && bar && 'IntersectionObserver' in window) {
+    let pastHero = false, atFoot = false;
+    const set = () => bar.classList.toggle('show', pastHero && !atFoot);
+    new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; set(); }).observe(hero);
+    if (foot) new IntersectionObserver(([e]) => { atFoot = e.isIntersecting; set(); }).observe(foot);
+  }
 }
 </script>
 '''
@@ -131,18 +138,34 @@ class Build:
 
         facts = "".join(f'<dt>{E(k)}</dt><dd>{E(v)}</dd>' for k, v in t["facts"])
 
+        def menu(key):
+            first = "Maud" if key == "maud" else "Mamoun"
+            groups = []
+            for fr_name, en_name, rows in MENU[key]:
+                name = fr_name if lang == "fr" else en_name
+                chips = "".join(
+                    f'<a class="chip" href="{book_service(key, sid)}" {ext} aria-label="{E(t["book"])} : {E(name)}, {mins} min, {price_txt(price)}">'
+                    f'<span class="chip-d">{mins} min</span><span class="chip-p">{price_txt(price)}</span></a>'
+                    for mins, price, sid in rows)
+                groups.append(f'<div class="svc-group"><p class="svc-name">{E(name)}</p><div class="chips">{chips}</div></div>')
+            return "".join(groups)
+
+        def price_txt(p):
+            return f"{p} $" if lang == "fr" else f"${p}"
+
         def person(key, name, portrait, site_link):
             p = t[key]
-            site = f'<a class="text-link" href="{site_link}">{E(t["her_site"] if key == "maud" else t["his_site"])}</a>' if site_link else ""
+            first = "Maud" if key == "maud" else "Mamoun"
+            all_txt = f"Toutes les disponibilités de {first}" if lang == "fr" else f"All of {first}’s openings"
+            site = f'<a class="text-link" href="{site_link}">{E(t["his_site"])}</a>' if site_link else ""
             return f'''<article class="person" id="{key}">
-        <img src="{img(portrait)}" alt="{E(p["alt"])}" loading="lazy" width="600" height="726">
+        <img src="{img(portrait)}" alt="{E(p["alt"])}" loading="lazy" width="880" height="880">
         <div class="person-body">
           <h3>{name}</h3>
           <p class="role">{E(p["role"])}</p>
           <p class="desc">{E(p["desc"])}</p>
-          <p class="small">{E(p["tags"])}</p>
-          <dl class="prices">{prices(p["prices"])}</dl>
-          <p class="small">{E(p["price_note"])}</p>
+          <p class="small">{E(t["menu_label"])}</p>
+          <div class="menu">{menu(key)}</div>
           <div class="btns"><a class="btn btn-dark" href="{BOOK[key]}" {ext}>{E(t["book_with"][key])}</a>{site}</div>
         </div>
       </article>'''
@@ -167,6 +190,7 @@ class Build:
 {self.header(frm, lang, t)}
 <main id="main">
 <section class="hero" id="top">
+  <div class="hero-frame">
   <img class="hero-img" src="{img("hero-duo.jpg")}" alt="{E(t["hero_alt"])}" width="2010" height="1336" fetchpriority="high">
   <div class="wrap">
     <div class="hero-text">
@@ -178,6 +202,7 @@ class Build:
       </div>
       <p class="where">{E(t["where"])}</p>
     </div>
+  </div>
   </div>
 </section>
 
@@ -252,6 +277,10 @@ class Build:
 </main>
 
 {self.footer(frm, lang, t)}
+<div class="bookbar" aria-label="{E(t["book_bar"])}">
+  <a class="btn btn-cream" href="{BOOK["maud"]}" {ext}>{E(t["book_with"]["maud"])}</a>
+  <a class="btn btn-light" href="{BOOK["mamoun"]}" {ext}>{E(t["book_with"]["mamoun"])}</a>
+</div>
 {self.SCRIPT}</body>
 </html>
 '''
