@@ -184,6 +184,8 @@ p{margin:0}
 @media(max-width:760px){
   .bookbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom));background:rgba(43,36,29,.96);transform:translateY(110%);transition:transform .25s ease}
   .bookbar.show{transform:none}
-  .bookbar .btn{flex:1;font-size:14px;padding:0 10px}
+  .bookbar{align-items:center}
+  .bb-label{color:var(--linen);font:400 18px/1 var(--serif);padding-right:4px}
+  .bookbar .btn{flex:1;font-size:15px;padding:0 10px}
   .bookbar .btn-light{border-color:rgba(246,240,230,.7);color:var(--linen)}
 }

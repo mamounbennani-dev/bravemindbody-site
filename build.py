@@ -278,8 +278,9 @@ class Build:
 
 {self.footer(frm, lang, t)}
 <div class="bookbar" aria-label="{E(t["book_bar"])}">
-  <a class="btn btn-cream" href="{BOOK["maud"]}" {ext}>{E(t["book_with"]["maud"])}</a>
-  <a class="btn btn-light" href="{BOOK["mamoun"]}" {ext}>{E(t["book_with"]["mamoun"])}</a>
+  <span class="bb-label">{E(t["book_bar"])}</span>
+  <a class="btn btn-cream" href="{BOOK["maud"]}" {ext}>Maud</a>
+  <a class="btn btn-light" href="{BOOK["mamoun"]}" {ext}>Mamoun</a>
 </div>
 {self.SCRIPT}</body>
 </html>
