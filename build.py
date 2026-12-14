@@ -382,6 +382,7 @@ class Site:
     <div class="split"><h2 class="h2">{E(t["duo_intro"]["h"])}</h2><p class="lead">{E(t["duo_intro"]["p"])}</p></div>
     <div class="duo">{duo_col("maud")}{duo_col("mamoun")}</div>
     <ul class="trust">{"".join(f"<li>{E(x)}</li>" for x in t["trust"])}</ul>
+    <div class="home-chooser">{self.chooser(frm, lang)}</div>
   </div>
 </section>
 
