@@ -78,7 +78,7 @@ T = {
     ("On vous oriente", "Si votre besoin correspond mieux au toucher ou aux spécialités de l’autre, on vous le dira franchement."),
   ],
   ch=dict(
-    h="Vous hésitez ? Deux questions.",
+    h="Avec qui feriez-vous un bon match ?",
     q1="Qu’est-ce qui vous amène ?",
     r=[("tension", "Des tensions qui reviennent (cou, épaules, dos)"), ("raideur", "De la raideur, un manque de mobilité"),
        ("stress", "Du stress, un sommeil léger, de la fatigue"), ("grossesse", "Une grossesse"), ("sport", "Le sport ou un travail physique")],
@@ -242,7 +242,7 @@ T = {
     ("We point you the right way", "If your needs fit the other’s touch or specialties better, we’ll tell you frankly."),
   ],
   ch=dict(
-    h="Not sure? Two questions.",
+    h="Who would be your best match?",
     q1="What brings you in?",
     r=[("tension", "Tension that keeps coming back (neck, shoulders, back)"), ("raideur", "Stiffness, lack of mobility"),
        ("stress", "Stress, light sleep, fatigue"), ("grossesse", "A pregnancy"), ("sport", "Sport or physical work")],
