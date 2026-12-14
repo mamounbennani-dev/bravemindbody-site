@@ -152,7 +152,7 @@ dict(
         "Pendant la grossesse, le corps porte plus, différemment, et souvent sans répit. Beaucoup de femmes viennent pour le bas du dos, les hanches, les jambes lourdes, ou simplement pour un moment où elles n’ont rien à gérer.",
       ]),
       ("Comment se passe la séance", [
-        "Vous êtes installée sur le côté, bien soutenue par des coussins, et vous pouvez changer de position quand vous en avez besoin. La pression est adaptée : enveloppante, et plus profonde là où c’est confortable et utile.",
+        "Vous êtes installée sur le côté, bien soutenue par des coussins, et vous pouvez changer de position quand vous en avez besoin. La pression est adaptée : enveloppante, et plus profonde là où c’est confortable et utile. Le massage ne se fait pas habillée : vous vous dévêtez selon votre confort et restez couverte d’un drap.",
         "Avant de commencer, Maud vous demande à quel stade vous en êtes et s’il y a des particularités à connaître. Si votre grossesse est suivie de près ou considérée à risque, parlez-en d’abord à votre médecin ou à votre sage-femme.",
       ]),
       ("Avec Maud", [
@@ -177,7 +177,7 @@ dict(
         "During pregnancy, the body carries more, differently, and often without a break. Many women come for the lower back, the hips, heavy legs, or simply for a moment where they have nothing to manage.",
       ]),
       ("How a session works", [
-        "You lie on your side, well supported by pillows, and you can change position whenever you need to. The pressure is adapted: enveloping, and deeper where it’s comfortable and useful.",
+        "You lie on your side, well supported by pillows, and you can change position whenever you need to. The pressure is adapted: enveloping, and deeper where it’s comfortable and useful. The massage is not done clothed: you undress to your comfort level and stay covered by a sheet.",
         "Before starting, Maud asks how far along you are and whether there’s anything she should know. If your pregnancy is closely monitored or considered high-risk, talk to your doctor or midwife first.",
       ]),
       ("With Maud", [

@@ -195,7 +195,8 @@ class Site:
       let w = p === 'doux' ? 'maud' : (p === 'ferme' || p === 'habille') ? 'mamoun' : (r === 'sport' ? 'mamoun' : 'both');
       if (p === 'habille' && r !== 'stress' && r !== 'grossesse') t = 't-thai';
       let note = '';
-      if (r === 'stress' || r === 'grossesse') {{ if (w !== 'maud') note = d.l.only; w = 'maud'; }}
+      if (r === 'grossesse') {{ note = d.l.prenatal; w = 'maud'; }}
+      else if (r === 'stress') {{ note = p === 'habille' ? d.l.undressed : (w !== 'maud' ? d.l.only : ''); w = 'maud'; }}
       const btn = (who) => '<a class="btn btn-dark" target="_blank" rel="noopener" href="' + esc(d.b[who]) + '">' + esc(who === 'maud' ? d.l.bm : d.l.bn) + '</a>';
       const books = w === 'both' ? btn('maud') + btn('mamoun') + '<a class="text-link" target="_blank" rel="noopener" href="' + esc(d.b.studio) + '">' + esc(d.l.first) + '</a>' : btn(w);
       out.innerHTML = '<div class="ch-result"><p class="small">' + esc(d.l.result) + '</p><p class="ch-what"><a href="' + esc(d.t[t].url) + '">' + esc(d.t[t].name) + '</a> ' + esc(d.l.with) + ' ' + esc(d.w[w]) + '</p>'
@@ -298,7 +299,7 @@ class Site:
             "t": {k: {"name": TREAT[k][lang]["h1"], "url": self.url(frm, k, lang)} for k in TREAT},
             "b": {w: book(w, lang) for w in ("maud", "mamoun", "studio")},
             "w": {"maud": "Maud", "mamoun": "Mamoun", "both": c["either"]},
-            "l": {"with": c["with_"], "see": c["see"], "result": c["result"], "only": c["only_maud"], "first": c["first"],
+            "l": {"with": c["with_"], "see": c["see"], "result": c["result"], "only": c["only_maud"], "prenatal": c["prenatal_note"], "undressed": c["undressed_note"], "first": c["first"],
                   "pick": c["pick"], "bm": t["book_with"]["maud"], "bn": t["book_with"]["mamoun"]},
         }
         q1 = "".join(f'<label class="opt"><input type="radio" name="r" value="{k}"><span>{E(v)}</span></label>' for k, v in c["r"])
