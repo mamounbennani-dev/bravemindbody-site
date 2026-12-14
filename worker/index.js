@@ -5,8 +5,7 @@
 // 3. Serves the finished site from /dist.
 const OLD_PAGES = {
   "/services-9": "/massotherapie",
-  "/entrainement": "/massotherapie",
-  "/projects": "/#ateliers",
+  "/projects": "/#contact",
   "/contact": "/#contact",
   "/a-propos": "/approche",
   "/%C3%A0-propos": "/approche",
@@ -22,6 +21,7 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     const path = url.pathname.replace(/\/+$/, "") || "/";
+    if (path.toLowerCase() === "/entrainement") return Response.redirect("https://www.mamounbennani.com/fr/entrainement-personnel", 301);
     const to = OLD_PAGES[path] || OLD_PAGES[path.toLowerCase()];
     if (to) return Response.redirect(url.origin + to, 301);
     if (path.startsWith("/post/") || path.startsWith("/blog/")) return Response.redirect(url.origin + "/blogue/", 301);
