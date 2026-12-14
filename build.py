@@ -338,64 +338,57 @@ class Site:
 
     # ---------------------------------------------------------------- pages
     def home(self, lang):
-        t = T[lang]
+        t = T[lang]; h = t["hero2"]
         def body(frm):
             img = lambda f: self.asset(frm, "img/" + f)
-            pillars = "".join(f'<div><h3>{E(h)}</h3><p>{E(p)}</p></div>' for h, p in t["pillars"])
-            photos = "".join(f'<img src="{img(f)}" alt="{E(a)}" loading="lazy" decoding="async" width="800" height="1000">' for f, a in t["photos"])
             facts = "".join(f'<dt>{E(k)}</dt><dd>{E(v)}</dd>' for k, v in t["facts"])
-            return f'''<section class="hero" id="top">
-  <div class="hero-frame">
-  <img class="hero-img" src="{img("hero-duo.jpg")}" alt="{E(t["hero_alt"])}" width="2010" height="1336" fetchpriority="high">
-  <div class="wrap">
-    <div class="hero-text">
-      <p class="kicker">{E(t["kicker"])}</p>
-      <h1>{E(t["h1"])}</h1>
-      <div class="btns">
-        <a class="btn btn-cream" href="{book("maud", lang)}" {EXT}>{E(t["book_with"]["maud"])}</a>
-        <a class="btn btn-light" href="{book("mamoun", lang)}" {EXT}>{E(t["book_with"]["mamoun"])}</a>
+            rows = "".join(
+                f'<a class="soin" href="{self.url(frm, key, lang)}"><span class="soin-name">{E(TREAT[key][lang]["h1"])}</span>'
+                f'<span class="soin-line">{E(line)}</span><span class="soin-who">{E(t["who"][who])}</span><span class="soin-go" aria-hidden="true">→</span></a>'
+                for key, who, line in t["home_cards"])
+            def duo_col(key):
+                p = t[key]
+                return (f'<div class="duo-col"><h3>{FULLNAME[key]}</h3><p class="role">{E(p["role"])}</p><p class="desc">{E(p["short"])}</p>'
+                        f'<div class="btns"><a class="btn btn-dark btn-xl" href="{book(key, lang)}" {EXT}>{E(t["book_with"][key])}</a>'
+                        f'<a class="text-link" href="{self.url(frm, "soins", lang, "#" + key)}">{E(t["prices_link"])} →</a></div></div>')
+            return f'''<section class="hero2" id="top">
+  <div class="h2-panel">
+    <div class="h2-inner">
+      <p class="h2-place">{E(h["place"])}</p>
+      <h1><span class="h2-big">{E(h["h1"])}</span><span class="h2-sub">{E(h["sub"])}</span></h1>
+      <p class="h2-line">{E(h["line"])}</p>
+      <div class="h2-book">
+        <a class="btn btn-xl btn-cream" href="{book("maud", lang)}" {EXT}>{E(t["book_with"]["maud"])}</a>
+        <a class="btn btn-xl btn-clay" href="{book("mamoun", lang)}" {EXT}>{E(t["book_with"]["mamoun"])}</a>
       </div>
       <a class="first-free" href="{book("studio", lang)}" {EXT}>{E(t["first_free"])} <span aria-hidden="true">→</span></a>
-      <p class="where">{E(t["where"])}</p>
+      <p class="h2-note">{E(h["note"])}<br>{E(t["where"])}</p>
     </div>
   </div>
+  <img class="h2-img" src="{img("hero-hands.jpg")}" alt="{E(h["alt"])}" width="1300" height="1625" fetchpriority="high">
+</section>
+
+<section class="sec soins-home" id="soins">
+  <div class="wrap">
+    <div class="split"><h2 class="h2">{E(t["soins_h"])}</h2><p class="lead">{E(t["soins_lead"])}</p></div>
+    <nav class="soins" aria-label="{E(t["soins_h"])}">{rows}</nav>
+    <p class="small soins-more"><a href="{TRAINING_PAGE[lang]}">{E(t["training_line"])} →</a> · <a href="{self.url(frm, "soins", lang)}">{E(t["others"])} →</a></p>
   </div>
 </section>
 
-<section class="welcome sec">
+<section class="sand sec" id="reserver">
+  <div class="wrap">
+    <div class="split"><h2 class="h2">{E(t["pp_h"])}</h2><p class="lead">{E(t["pp_lead"])}</p></div>
+    <img class="duo-img" src="{img("hero-duo.jpg")}" alt="{E(t["duo_alt"])}" width="2010" height="1336" loading="lazy">
+    <div class="duo">{duo_col("maud")}{duo_col("mamoun")}</div>
+  </div>
+</section>
+
+<section class="sec statement">
   <div class="wrap">
     <img class="welcome-mark" src="{img("logo.png")}" alt="" width="120" height="60" loading="lazy">
     <p>{E(t["intro"])}</p>
     <a class="text-link" href="{self.url(frm, "approche", lang)}">{E(t["ap_more"])}</a>
-    <div class="why">{"".join(f'<div><h2>{E(h)}</h2><p>{E(p)}</p></div>' for h, p in t["why"])}</div>
-  </div>
-</section>
-
-<section class="sand sec" id="approche">
-  <div class="wrap">
-    <div class="split"><h2 class="h2">{E(t["ap_h"])}</h2><p class="lead">{E(t["ap_lead"])}</p></div>
-    <div class="pillars">{pillars}</div>
-  </div>
-</section>
-
-<section class="sec" id="reserver">
-  <div class="wrap">
-    <div class="intro-block"><h2 class="h2">{E(t["pp_h"])}</h2><p class="lead">{E(t["pp_lead"])}</p></div>
-    {self.chooser(frm, lang)}
-    <div class="people">
-      {self.person(frm, lang, "maud")}
-      {self.person(frm, lang, "mamoun")}
-    </div>
-    <p class="small note">{E(t["receipts"])}</p>
-  </div>
-</section>
-
-<section class="band" aria-label="{E(t["photos_label"])}"><div class="wrap photos">{photos}</div></section>
-
-<section class="services sec" id="soins">
-  <div class="wrap">
-    <div class="split"><h2 class="h2">{E(t["sv_h"])}</h2><p class="lead">{E(t["sv_lead"])}</p></div>
-    {self.treatment_cards(frm, lang)}
   </div>
 </section>
 
@@ -407,36 +400,6 @@ class Site:
       <p class="lead">{E(t["st_lead"])}</p>
       <dl class="facts">{facts}</dl>
       <div class="btns"><a class="btn btn-light" href="{MAPS}" {EXT}>{E(t["directions"])}</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="blogue">
-  <div class="wrap">
-    <div class="split"><h2 class="h2">{E(t["blog_h"])}</h2><p class="lead"><a class="text-link" href="{self.url(frm, "blog", lang)}">{E(t["blog_all"])}</a></p></div>
-    <div class="posts">{self.post_cards(frm, lang, POSTS[:3])}</div>
-  </div>
-</section>
-
-<section class="sand sec" id="faq">
-  <div class="wrap faq-wrap">
-    <div class="faq-side"><h2 class="h2">{E(t["faq_h"])}</h2><p class="lead">{E(t["faq_lead"])}</p><a class="text-link" href="{self.url(frm, "faq", lang)}">{E(t["all_q"])}</a></div>
-    <div class="faq">{self.faq_list(frm, lang, t["faq"][:4])}</div>
-  </div>
-</section>
-
-<section class="more sec" id="ateliers">
-  <div class="wrap">
-    <div class="workshop">
-      <img src="{img("workshop.jpg")}" alt="{E(t["ws_alt"])}" loading="lazy" width="1138" height="640">
-      <div><h2>{E(t["ws_h"])}</h2><p class="lead">{E(t["ws_p"])}</p><a class="text-link" href="mailto:{EMAIL_MAMOUN}?cc={EMAIL_MAUD}&amp;subject={E(t["ws_subject"])}">{E(t["ws_link"])}</a></div>
-    </div>
-    <div class="reach">
-      <h2>{E(t["ct_h"])}</h2>
-      <p class="lead">{E(t["ct_p"])}</p>
-      <a class="reach-line" href="tel:{PHONE_TEL}"><span>{E(t["ct_phone"])}</span>{PHONE}</a>
-      <a class="reach-line" href="mailto:{EMAIL_MAUD}"><span>Maud</span>{EMAIL_MAUD}</a>
-      <a class="reach-line" href="mailto:{EMAIL_MAMOUN}"><span>Mamoun</span>{EMAIL_MAMOUN}</a>
     </div>
   </div>
 </section>'''

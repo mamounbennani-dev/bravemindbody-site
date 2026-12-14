@@ -52,6 +52,14 @@ T = {
   skip="Aller au contenu", menu="Menu", book="Réserver", other="EN", other_label="English",
   nav=[("approche", "Approche"), ("soins", "Soins"), ("home#reserver", "Maud et Mamoun"), ("blog", "Blogue"), ("faq", "Questions"), ("#contact", "Contact")],
   first_free="Ou le premier rendez-vous libre, avec l’un ou l’autre",
+  hero2=dict(place="Plateau-Mont-Royal · Montréal", h1="Massothérapie", sub="thérapeutique, lente et en profondeur",
+    line="Ici, on vient à la rencontre de vos tensions, avec intention. Démêlez les nœuds et repartez détendus.",
+    note="Massothérapeutes membres RMPQ · 8 ans de pratique · reçus d’assurance",
+    alt="Deux mains travaillent en profondeur la nuque d’une cliente allongée"),
+  soins_h="Nos soins", soins_lead="Des massages thérapeutiques, lents et précis, adaptés à ce que votre corps exprime.",
+  training_line="Mamoun offre aussi l’entraînement personnel, chez X-Fit.",
+  duo_alt="Maud étire le bras d’une cliente ; Mamoun travaille l’épaule d’un client",
+  prices_link="Soins et tarifs",
   why=[
     ("Deux praticiens, un seul studio", "Choisissez la personne qui vous convient, ou prenez le premier rendez-vous libre : si l’un est complet, l’autre a peut-être une place."),
     ("Une même exigence", "Avec Maud ou avec Mamoun, vous trouvez la même approche : en profondeur, franche, et tournée vers ce que vous faites entre les séances."),
@@ -105,6 +113,7 @@ T = {
     tags="Thérapeutique · tissus profonds · relâchement myofascial · prénatal · système nerveux · ventouses · enfants",
     prices=[("30 min", "75 $"), ("60 min", "120 $"), ("75 min", "150 $"), ("90 min", "170 $")],
     price_note="Massage thérapeutique, tissus profonds ou prénatal.",
+    short="La précision du toucher, entre douceur et profondeur. Spécialiste du relâchement myofascial ; massage prénatal et ventouses.",
     alt="Portrait de Maud Verney, souriante, devant des plantes",
   ),
   mamoun=dict(
@@ -113,6 +122,7 @@ T = {
     tags="Tissus profonds · sportif · thaï et étirements assistés · points gâchettes · entraînement",
     prices=[("60 min", "115 $"), ("90 min", "160 $"), ("120 min", "210 $")],
     price_note="Massage thérapeutique, sportif ou thaï.",
+    short="Un travail ferme et en profondeur, relié au mouvement. Points gâchettes, massage thaï et étirements assistés.",
     alt="Portrait de Mamoun Bennani, souriant",
   ),
 
@@ -194,6 +204,14 @@ T = {
   skip="Skip to content", menu="Menu", book="Book", other="FR", other_label="Français",
   nav=[("approche", "Approach"), ("soins", "Treatments"), ("home#reserver", "Maud and Mamoun"), ("blog", "Blog"), ("faq", "Questions"), ("#contact", "Contact")],
   first_free="Or the first available appointment, with either of us",
+  hero2=dict(place="Plateau-Mont-Royal · Montréal", h1="Massage therapy", sub="therapeutic, slow and deep",
+    line="Here, we meet your tension with intention. Untangle the knots and leave relaxed.",
+    note="Registered massage therapists (RMPQ) · 8 years of practice · insurance receipts",
+    alt="Two hands doing deep work on a client’s neck"),
+  soins_h="Our treatments", soins_lead="Therapeutic massage, slow and precise, adapted to what your body is expressing.",
+  training_line="Mamoun also offers personal training, at X-Fit.",
+  duo_alt="Maud stretching a client’s arm; Mamoun working on a client’s shoulder",
+  prices_link="Treatments and prices",
   why=[
     ("Two practitioners, one studio", "Choose the person who feels right, or take the first available appointment: if one of us is fully booked, the other may have a spot."),
     ("The same standard", "With Maud or with Mamoun, you get the same approach: deep, frank, and focused on what you do between sessions."),
@@ -247,6 +265,7 @@ T = {
     tags="Therapeutic · deep tissue · myofascial release · prenatal · nervous system · cupping · children",
     prices=[("30 min", "$75"), ("60 min", "$120"), ("75 min", "$150"), ("90 min", "$170")],
     price_note="Therapeutic, deep tissue or prenatal massage.",
+    short="Precise touch, between gentleness and depth. A specialist in myofascial release; prenatal massage and cupping.",
     alt="Portrait of Maud Verney smiling in front of plants",
   ),
   mamoun=dict(
@@ -255,6 +274,7 @@ T = {
     tags="Deep tissue · sports · Thai and assisted stretching · trigger points · training",
     prices=[("60 min", "$115"), ("90 min", "$160"), ("120 min", "$210")],
     price_note="Therapeutic, sports or Thai massage.",
+    short="Firm, deep work connected to movement. Trigger points, Thai massage and assisted stretching.",
     alt="Portrait of Mamoun Bennani smiling",
   ),
 
