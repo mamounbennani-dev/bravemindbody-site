@@ -368,10 +368,26 @@ p{margin:0}
 .ch-intro{color:var(--bark);max-width:70ch;margin-top:-6px}
 
 /* hero: both faces */
-.h2-faces{position:relative;min-height:100%}
-.h2-faces img{position:absolute;left:0;width:50%;top:0;height:100%;object-fit:cover;object-position:50% 30%}
-.h2-faces img+img{left:50%}
-.hero2{height:min(70vh,640px);min-height:500px}
-@media (max-width:860px){.hero2{height:auto;min-height:0}.h2-faces{order:-1;display:grid;grid-template-columns:1fr 1fr}.h2-faces img{position:static;width:100%;height:auto;aspect-ratio:1/1}}
-.duo-face{aspect-ratio:4/3;object-position:50% 45%}
+.hero2{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:clamp(480px,66vh,600px)}
+.h2-faces{position:relative;background:#3A2D23;overflow:hidden}
+.h2-faces img{position:absolute;top:0;height:100%;width:calc(50% - 1.5px);object-fit:cover}
+.h2-faces .f-maud{left:0}.h2-faces .f-mamoun{right:0}
+.h2-faces .f-maud{object-position:57% 40%}
+.h2-faces .f-mamoun{object-position:46% 40%}
+@media (max-width:860px){.hero2{min-height:0;grid-template-columns:minmax(0,1fr)}.h2-faces{order:-1;display:grid;grid-template-columns:1fr 1fr;gap:3px}.h2-faces img{position:static;width:100%;aspect-ratio:4/5;height:auto}}
+.duo-face{aspect-ratio:1/1;object-fit:cover;object-position:50% 12%}
 strong,b{font-weight:600}
+
+/* Pourquoi Brave: left-aligned, two columns like the other sections */
+.why-brave{background:var(--card);border-bottom:1px solid var(--line)}
+.wb-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px;align-items:start}
+.wb-head{display:flex;flex-direction:column;gap:18px;position:sticky;top:110px}
+.wb-head .welcome-mark{width:88px}
+.wb-text{display:flex;flex-direction:column;gap:18px;max-width:62ch}
+.wb-text p{font-size:17px;line-height:1.7;color:var(--bark)}
+.wb-text p.wb-lead{font:400 clamp(21px,2vw,25px)/1.45 var(--serif);color:var(--ink)}
+.wb-text p.wb-close{font:500 clamp(24px,2.4vw,30px)/1.2 var(--serif);color:var(--accent);margin-top:6px}
+.wb-text .text-link{align-self:flex-start}
+@media (max-width:860px){.wb-grid{grid-template-columns:minmax(0,1fr)}.wb-head{position:static}}
+
+.hero2 .first-free{display:inline-flex;gap:6px;align-self:flex-start;justify-content:flex-start}

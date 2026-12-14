@@ -369,19 +369,23 @@ class Site:
     </div>
   </div>
   <div class="h2-faces">
-    <img src="{img(PORTRAIT["maud"])}" alt="{E(t["maud"]["alt"])}" width="880" height="880" fetchpriority="high">
-    <img src="{img(PORTRAIT["mamoun"])}" alt="{E(t["mamoun"]["alt"])}" width="880" height="880" fetchpriority="high">
+    <img class="f-maud" src="{img(PORTRAIT["maud"])}" alt="{E(t["maud"]["alt"])}" width="880" height="880" fetchpriority="high">
+    <img class="f-mamoun" src="{img(PORTRAIT["mamoun"])}" alt="{E(t["mamoun"]["alt"])}" width="880" height="880" fetchpriority="high">
   </div>
 </section>
 
-<section class="sec statement" id="bienvenue">
-  <div class="wrap">
-    <img class="welcome-mark" src="{img("logo.png")}" alt="" width="120" height="60" loading="lazy">
-    <h2 class="h2 st-title">{E(t["welcome"]["h"])}</h2>
-    <p class="st-first">{E(t["welcome"]["paras"][0])}</p>
-    {"".join(f'<p>{E(x)}</p>' for x in t["welcome"]["paras"][1:])}
-    <p class="st-close">{E(t["welcome"]["close"])}</p>
-    <a class="text-link" href="{self.url(frm, "approche", lang)}">{E(t["ap_more"])}</a>
+<section class="sec why-brave" id="bienvenue">
+  <div class="wrap wb-grid">
+    <div class="wb-head">
+      <img class="welcome-mark" src="{img("logo.png")}" alt="" width="120" height="60" loading="lazy">
+      <h2 class="h2">{E(t["welcome"]["h"])}</h2>
+    </div>
+    <div class="wb-text">
+      <p class="wb-lead">{E(t["welcome"]["paras"][0])}</p>
+      {"".join(f'<p>{E(x)}</p>' for x in t["welcome"]["paras"][1:])}
+      <p class="wb-close">{E(t["welcome"]["close"])}</p>
+      <a class="text-link" href="{self.url(frm, "approche", lang)}">{E(t["ap_more"])} →</a>
+    </div>
   </div>
 </section>
 
