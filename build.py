@@ -20,8 +20,8 @@ TODAY = datetime.date.today().isoformat()
 EXT = 'target="_blank" rel="noopener"'
 TREAT = {t["key"]: t for t in TREATMENTS}
 PORTRAIT = {"maud": "maud-portrait.jpg", "mamoun": "mamoun-portrait.jpg"}
-WORK = {"maud": "band-maud-neck.jpg", "mamoun": "band-mamoun-back.jpg"}
-WORK_ALT = {"fr": {"maud": "Maud travaille la nuque d’une cliente", "mamoun": "Mamoun travaille le dos d’un client en profondeur"}, "en": {"maud": "Maud working on a client’s neck", "mamoun": "Mamoun working deep into a client’s back"}}
+WORK = {"maud": "hero-maud.jpg", "mamoun": "band-mamoun-back.jpg"}
+WORK_ALT = {"fr": {"maud": "Maud masse le dos d’une cliente allongée", "mamoun": "Mamoun travaille le dos d’un client en profondeur"}, "en": {"maud": "Maud massaging a client’s back", "mamoun": "Mamoun working deep into a client’s back"}}
 FULLNAME = {"maud": "Maud Verney", "mamoun": "Mamoun Bennani"}
 MONTHS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -351,7 +351,7 @@ class Site:
                 for key, who, line in t["home_cards"])
             def duo_col(key):
                 p = t[key]
-                return (f'<div class="duo-col"><img class="duo-face" src="{img(WORK[key])}" alt="{E(WORK_ALT[lang][key])}" width="1040" height="1300" loading="lazy"><h3>{FULLNAME[key]}</h3><p class="role">{E(p["role"])}</p><p class="desc">{E(p["short"])}</p>'
+                return (f'<div class="duo-col"><img class="duo-face duo-{key}" src="{img(WORK[key])}" alt="{E(WORK_ALT[lang][key])}" width="1040" height="1040" loading="lazy"><h3>{FULLNAME[key]}</h3><p class="role">{E(p["role"])}</p><p class="desc">{E(p["short"])}</p>'
                         f'<div class="btns"><a class="btn btn-dark btn-xl" href="{book(key, lang)}" {EXT}>{E(t["book_with"][key])}</a>'
                         f'<a class="text-link" href="{self.url(frm, "soins", lang, "#" + key)}">{E(t["prices_link"])} →</a></div></div>')
             return f'''<section class="hero2" id="top">
