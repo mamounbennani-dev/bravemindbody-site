@@ -384,10 +384,14 @@ class Site:
   </div>
 </section>
 
-<section class="sec statement">
+<section class="sec statement" id="bienvenue">
   <div class="wrap">
     <img class="welcome-mark" src="{img("logo.png")}" alt="" width="120" height="60" loading="lazy">
-    <p>{E(t["intro"])}</p>
+    <h2 class="visually-hidden">{E(t["welcome"]["h"])}</h2>
+    <p class="st-first">{E(t["welcome"]["paras"][0])}</p>
+    {"".join(f'<p>{E(x)}</p>' for x in t["welcome"]["paras"][1:])}
+    <p class="st-close">{E(t["welcome"]["close"])}</p>
+    <div class="btns"><a class="btn btn-dark btn-xl" href="{book("maud", lang)}" {EXT}>{E(t["book_with"]["maud"])}</a><a class="btn btn-line btn-xl" href="{book("mamoun", lang)}" {EXT}>{E(t["book_with"]["mamoun"])}</a></div>
     <a class="text-link" href="{self.url(frm, "approche", lang)}">{E(t["ap_more"])}</a>
   </div>
 </section>
