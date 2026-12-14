@@ -165,8 +165,8 @@ T = {
     chip_note="Commence par une consultation téléphonique gratuite.",
   ),
 
-  st_h="Le studio",
-  st_lead="Une seule salle, calme et chaleureuse. Lumière douce, bois clair, rien de superflu : un endroit pour déposer ce que vous portez.",
+  st_h="Un cocon de paix",
+  st_lead="Notre studio, c’est aussi une part de notre offre. Un lieu chaleureux, paisible, réconfortant, mais surtout neutre. Pour que vous arriviez avec qui vous êtes, et que vous preniez place, comme si vous étiez chez vous. Aromathérapie, matelas chauffant, lumière douce, couvertures, tapis de sol : tout ce qu’il faut pour soutenir notre écoute bienveillante.",
   st_alt="La salle de soins du studio 101-A : table de massage, lampes chaudes, planches d’anatomie",
   street="350, boul. Saint-Joseph E",
   facts=[("Adresse", "Studio 101-A, 350, boul. Saint-Joseph E, Montréal"), ("Métro", "Laurier (ligne orange), à 4 minutes à pied"),
@@ -328,8 +328,8 @@ T = {
     chip_note="Starts with a free phone consultation.",
   ),
 
-  st_h="The studio",
-  st_lead="One calm, warm room. Soft light, pale wood, nothing extra: a place to set down what you’re carrying.",
+  st_h="A cocoon of calm",
+  st_lead="Our studio is part of what we offer. A warm, peaceful, comforting place, and above all a neutral one. So you can arrive as you are and settle in, as if you were at home. Aromatherapy, a heated table pad, soft light, blankets, floor mats: everything we need to support the care and attention we give you.",
   st_alt="The treatment room at Studio 101-A: massage table, warm lamps, anatomy prints",
   street="350 boulevard Saint-Joseph E",
   facts=[("Address", "Studio 101-A, 350 boulevard Saint-Joseph E, Montréal"), ("Metro", "Laurier (orange line), a 4-minute walk"),
