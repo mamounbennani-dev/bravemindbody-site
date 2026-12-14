@@ -20,6 +20,8 @@ TODAY = datetime.date.today().isoformat()
 EXT = 'target="_blank" rel="noopener"'
 TREAT = {t["key"]: t for t in TREATMENTS}
 PORTRAIT = {"maud": "maud-portrait.jpg", "mamoun": "mamoun-portrait.jpg"}
+WORK = {"maud": "band-maud-neck.jpg", "mamoun": "band-mamoun-back.jpg"}
+WORK_ALT = {"fr": {"maud": "Maud travaille la nuque d’une cliente", "mamoun": "Mamoun travaille le dos d’un client en profondeur"}, "en": {"maud": "Maud working on a client’s neck", "mamoun": "Mamoun working deep into a client’s back"}}
 FULLNAME = {"maud": "Maud Verney", "mamoun": "Mamoun Bennani"}
 MONTHS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -122,7 +124,7 @@ class Site:
 <meta property="og:image" content="{SITE}/img/{image}"><meta property="og:locale" content="{"fr_CA" if lang == "fr" else "en_CA"}">
 <meta name="theme-color" content="#F6F0E6">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{a("style.css")}?v={CSSV}">
 <link rel="icon" type="image/png" href="{a("favicon.png")}"><link rel="apple-touch-icon" href="{a("img/icon-180.png")}">
 {lds}</head>
@@ -349,7 +351,7 @@ class Site:
                 for key, who, line in t["home_cards"])
             def duo_col(key):
                 p = t[key]
-                return (f'<div class="duo-col"><img class="duo-face" src="{img(PORTRAIT[key])}" alt="{E(p["alt"])}" width="880" height="880" loading="lazy"><h3>{FULLNAME[key]}</h3><p class="role">{E(p["role"])}</p><p class="desc">{E(p["short"])}</p>'
+                return (f'<div class="duo-col"><img class="duo-face" src="{img(WORK[key])}" alt="{E(WORK_ALT[lang][key])}" width="1040" height="1300" loading="lazy"><h3>{FULLNAME[key]}</h3><p class="role">{E(p["role"])}</p><p class="desc">{E(p["short"])}</p>'
                         f'<div class="btns"><a class="btn btn-dark btn-xl" href="{book(key, lang)}" {EXT}>{E(t["book_with"][key])}</a>'
                         f'<a class="text-link" href="{self.url(frm, "soins", lang, "#" + key)}">{E(t["prices_link"])} →</a></div></div>')
             return f'''<section class="hero2" id="top">
@@ -366,7 +368,21 @@ class Site:
       <p class="h2-note">{E(h["note"])}<br>{E(t["where"])}</p>
     </div>
   </div>
-  <img class="h2-img" src="{img("hero-hands.jpg")}" alt="{E(h["alt"])}" width="1300" height="1625" fetchpriority="high">
+  <div class="h2-faces">
+    <img src="{img(PORTRAIT["maud"])}" alt="{E(t["maud"]["alt"])}" width="880" height="880" fetchpriority="high">
+    <img src="{img(PORTRAIT["mamoun"])}" alt="{E(t["mamoun"]["alt"])}" width="880" height="880" fetchpriority="high">
+  </div>
+</section>
+
+<section class="sec statement" id="bienvenue">
+  <div class="wrap">
+    <img class="welcome-mark" src="{img("logo.png")}" alt="" width="120" height="60" loading="lazy">
+    <h2 class="h2 st-title">{E(t["welcome"]["h"])}</h2>
+    <p class="st-first">{E(t["welcome"]["paras"][0])}</p>
+    {"".join(f'<p>{E(x)}</p>' for x in t["welcome"]["paras"][1:])}
+    <p class="st-close">{E(t["welcome"]["close"])}</p>
+    <a class="text-link" href="{self.url(frm, "approche", lang)}">{E(t["ap_more"])}</a>
+  </div>
 </section>
 
 <section class="sec soins-home" id="soins">
@@ -384,18 +400,6 @@ class Site:
     <div class="duo">{duo_col("maud")}{duo_col("mamoun")}</div>
     <ul class="trust">{"".join(f"<li>{E(x)}</li>" for x in t["trust"])}</ul>
     <div class="home-chooser">{self.chooser(frm, lang)}</div>
-  </div>
-</section>
-
-<section class="sec statement" id="bienvenue">
-  <div class="wrap">
-    <img class="welcome-mark" src="{img("logo.png")}" alt="" width="120" height="60" loading="lazy">
-    <h2 class="h2 st-title">{E(t["welcome"]["h"])}</h2>
-    <p class="st-first">{E(t["welcome"]["paras"][0])}</p>
-    {"".join(f'<p>{E(x)}</p>' for x in t["welcome"]["paras"][1:])}
-    <p class="st-close">{E(t["welcome"]["close"])}</p>
-    <div class="btns"><a class="btn btn-dark btn-xl" href="{book("maud", lang)}" {EXT}>{E(t["book_with"]["maud"])}</a><a class="btn btn-line btn-xl" href="{book("mamoun", lang)}" {EXT}>{E(t["book_with"]["mamoun"])}</a></div>
-    <a class="text-link" href="{self.url(frm, "approche", lang)}">{E(t["ap_more"])}</a>
   </div>
 </section>
 

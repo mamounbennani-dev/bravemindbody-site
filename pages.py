@@ -23,23 +23,23 @@ dict(
     alt="Mamoun travaille en profondeur le haut du dos d’un client",
     sections=[
       ("Pour qui", [
-        "Le massage des tissus profonds s’adresse aux personnes qui vivent avec des tensions qui ne partent pas : le cou et les épaules après des journées à l’ordinateur, le bas du dos qui se raidit, les hanches qui tirent, les jambes lourdes après l’entraînement.",
+        "Le massage des tissus profonds s’adresse aux personnes qui vivent avec des tensions qui ne partent pas. Le cou et les épaules après des journées à l’ordinateur, le bas du dos qui se raidit, les hanches qui tirent, les jambes lourdes après l’entraînement.",
         ("ul", ["Tensions chroniques au cou, aux épaules et au haut du dos", "Bas du dos et hanches raides", "Récupération après le sport ou un travail physique", "Sensation d’être « coincé » malgré les étirements"]),
       ]),
       ("Comment se passe la séance", [
-        "On commence par parler de ce qui se passe : où ça fait mal, depuis quand, ce qui aggrave ou soulage. Ensuite, on travaille de façon progressive : on réchauffe les tissus, puis on va plus en profondeur, lentement, en restant sur les zones qui en ont besoin.",
-        "La pression est ferme, mais jamais brusque. On communique pendant la séance : vous pouvez nous demander d’ajuster en tout temps, et on vous dit ce qu’on sent.",
+        "On commence par parler de ce qui se passe, où ça fait mal, depuis quand, ce qui aggrave ou soulage. Ensuite, on travaille de façon progressive. On réchauffe les tissus, puis on va plus en profondeur, lentement, en restant sur les zones qui en ont besoin.",
+        "La pression est ferme, mais jamais brusque. On communique pendant la séance. Vous pouvez nous demander d’ajuster en tout temps, et on vous dit ce qu’on sent.",
       ]),
       ("Inconfortable, pas douloureux", [
-        "Un massage en profondeur peut être inconfortable, et c’est souvent là que ça bouge. Mais il y a une différence entre un inconfort qui se respire et une douleur qui vous fait vous crisper. Si vous retenez votre souffle ou que vous serrez les dents, c’est trop : on ajuste. Nous en parlons dans {link:b-inconfort}.",
+        "Un massage en profondeur peut être inconfortable, et c’est souvent là que ça bouge. Mais il y a une différence entre un inconfort qui se respire et une douleur qui vous fait vous crisper. Si vous retenez votre souffle ou que vous serrez les dents, c’est trop, et on ajuste. Nous en parlons dans {link:b-inconfort}.",
         "Il est normal de sentir une légère sensibilité pendant un jour ou deux après la séance. Bouger doucement aide.",
       ]),
       ("Ce qui fait la différence", [
-        "Une séance peut relâcher beaucoup. Mais si les mêmes habitudes reviennent toute la semaine, la tension revient aussi. C’est pour ça qu’on vous propose une ou deux choses simples à faire entre les séances : une pause de posture, un mouvement, un exercice de renforcement. C’est ce que nous appelons {link:approche}.",
+        "Une séance peut relâcher beaucoup. Mais si les mêmes habitudes reviennent toute la semaine, la tension revient aussi. C’est pour ça qu’on vous propose une ou deux choses simples à faire entre les séances, comme une pause de posture, un mouvement ou un exercice de renforcement. C’est ce que nous appelons {link:approche}.",
       ]),
     ],
     faq=[
-      ("Est-ce que le massage en profondeur fait mal ?", "Il peut être inconfortable par moments, mais il ne devrait jamais être une douleur qui vous fait vous crisper. Vous gardez le contrôle : dites-nous d’ajuster, on le fait tout de suite."),
+      ("Est-ce que le massage en profondeur fait mal ?", "Il peut être inconfortable par moments, mais il ne devrait jamais être une douleur qui vous fait vous crisper. Vous gardez le contrôle. Dites-nous d’ajuster et on le fait tout de suite."),
       ("Combien de séances faut-il ?", "Ça dépend de depuis quand la tension est là et de ce que vous faites entre les séances. Pour une tension chronique, on suggère souvent quelques séances rapprochées (aux 2 à 4 semaines), puis un entretien. On en parle ensemble après la première séance."),
       ("60 ou 90 minutes ?", "60 minutes pour une ou deux zones, comme le cou et les épaules. 90 minutes pour travailler tout le corps ou des tensions installées depuis longtemps."),
     ],
@@ -54,23 +54,23 @@ dict(
     alt="Mamoun doing deep work on a client’s upper back",
     sections=[
       ("Who it’s for", [
-        "Deep tissue massage is for people living with tension that doesn’t go away: neck and shoulders after long days at a computer, a lower back that stiffens, tight hips, heavy legs after training.",
+        "Deep tissue massage is for people living with tension that doesn’t go away. Neck and shoulders after long days at a computer, a lower back that stiffens, tight hips, heavy legs after training.",
         ("ul", ["Chronic tension in the neck, shoulders and upper back", "Stiff lower back and hips", "Recovery after sport or physical work", "Feeling “stuck” despite stretching"]),
       ]),
       ("How a session works", [
-        "We start by talking about what’s going on: where it hurts, for how long, what makes it worse or better. Then we work progressively: we warm the tissue up, then go deeper, slowly, staying on the areas that need it.",
-        "The pressure is firm but never abrupt. We talk during the session: you can ask us to adjust at any time, and we tell you what we feel.",
+        "We start by talking about what’s going on. Where it hurts, for how long, what makes it worse or better. Then we work progressively. We warm the tissue up, then go deeper, slowly, staying on the areas that need it.",
+        "The pressure is firm but never abrupt. We talk during the session. You can ask us to adjust at any time, and we tell you what we feel.",
       ]),
       ("Uncomfortable, not painful", [
         "Deep tissue work can be uncomfortable, and that’s often where things shift. But there’s a difference between discomfort you can breathe through and pain that makes you tense up. If you’re holding your breath or clenching your jaw, it’s too much, and we adjust. We write about it in {link:b-inconfort}.",
         "It’s normal to feel a little tender for a day or two afterwards. Gentle movement helps.",
       ]),
       ("What makes the difference", [
-        "One session can release a lot. But if the same habits come back all week, so does the tension. That’s why we give you one or two simple things to do between sessions: a posture break, a movement, a strengthening exercise. It’s what we call {link:approche}.",
+        "One session can release a lot. But if the same habits come back all week, so does the tension. That’s why we give you one or two simple things to do between sessions. A posture break, a movement, a strengthening exercise. It’s what we call {link:approche}.",
       ]),
     ],
     faq=[
-      ("Does deep tissue massage hurt?", "It can be uncomfortable at times, but it should never be pain that makes you tense up. You stay in control: tell us to adjust and we do it right away."),
+      ("Does deep tissue massage hurt?", "It can be uncomfortable at times, but it should never be pain that makes you tense up. You stay in control. Tell us to adjust and we do it right away."),
       ("How many sessions will I need?", "It depends on how long the tension has been there and what you do between sessions. For chronic tension, we often suggest a few sessions close together (every 2 to 4 weeks), then maintenance. We talk about it together after the first session."),
       ("60 or 90 minutes?", "60 minutes for one or two areas, like the neck and shoulders. 90 minutes to work the whole body or tension that has been building for a long time."),
     ],
@@ -92,8 +92,8 @@ dict(
         "Les fascias sont des tissus conjonctifs qui enveloppent les muscles, les organes et les articulations, comme une toile continue d’un bout à l’autre du corps. Avec le stress, les blessures, l’immobilité ou les gestes répétitifs, cette toile peut perdre de sa souplesse. On le ressent comme une raideur diffuse, une zone « collée » ou une tension qui tire ailleurs que là où elle a commencé.",
       ]),
       ("Comment on travaille", [
-        "Le relâchement myofascial se fait avec peu ou pas d’huile, avec des pressions lentes et soutenues. On attend que le tissu cède au lieu de le forcer. C’est un travail d’écoute : le corps donne le rythme.",
-        "Maud est spécialiste de cette approche (fasciathérapie et tissus profonds) et peut l’accompagner de ventouses en silicone. Mamoun l’intègre à ses massages thérapeutiques, avec le travail des points gâchettes : ces nœuds sensibles qui envoient la douleur à distance.",
+        "Le relâchement myofascial se fait avec peu ou pas d’huile, avec des pressions lentes et soutenues. On attend que le tissu cède au lieu de le forcer. C’est un travail d’écoute, où le corps donne le rythme.",
+        "Maud est spécialiste de cette approche (fasciathérapie et tissus profonds) et peut l’accompagner de ventouses en silicone. Mamoun l’intègre à ses massages thérapeutiques, avec le travail des points gâchettes, ces nœuds sensibles qui envoient la douleur à distance.",
       ]),
       ("Pour qui", [
         ("ul", ["Raideur qui revient malgré les étirements", "Tensions liées au stress ou à une ancienne blessure", "Cicatrices et zones « collées »", "Douleur qui semble se déplacer"]),
@@ -103,7 +103,7 @@ dict(
       ]),
     ],
     faq=[
-      ("Quelle différence avec le massage en profondeur ?", "Le massage en profondeur travaille surtout le muscle, avec une pression ferme. Le relâchement myofascial est plus lent : on travaille les enveloppes autour des muscles et on attend que le tissu se relâche. Les deux se combinent souvent dans une même séance."),
+      ("Quelle différence avec le massage en profondeur ?", "Le massage en profondeur travaille surtout le muscle, avec une pression ferme. Le relâchement myofascial est plus lent. On travaille les enveloppes autour des muscles et on attend que le tissu se relâche. Les deux se combinent souvent dans une même séance."),
       ("Est-ce que je peux demander des ventouses ?", "Oui, avec Maud. Les ventouses en silicone créent une succion qui soulève les tissus au lieu de les comprimer. Elles peuvent laisser des marques rondes pendant quelques jours."),
     ],
   ),
@@ -120,8 +120,8 @@ dict(
         "Fascia is connective tissue that wraps the muscles, organs and joints, like a continuous web from one end of the body to the other. With stress, injuries, stillness or repetitive movements, this web can lose its flexibility. You feel it as a diffuse stiffness, an area that feels “glued”, or tension that pulls somewhere other than where it started.",
       ]),
       ("How we work", [
-        "Myofascial release uses little or no oil, with slow, sustained pressure. We wait for the tissue to let go instead of forcing it. It’s a listening kind of work: the body sets the pace.",
-        "Maud specializes in this approach (fascia therapy and deep tissue) and can add silicone cupping. Mamoun brings it into his therapeutic massage, together with trigger point work: those tender knots that send pain somewhere else.",
+        "Myofascial release uses little or no oil, with slow, sustained pressure. We wait for the tissue to let go instead of forcing it. It’s a listening kind of work. The body sets the pace.",
+        "Maud specializes in this approach (fascia therapy and deep tissue) and can add silicone cupping. Mamoun brings it into his therapeutic massage, together with trigger point work. Those tender knots that send pain somewhere else.",
       ]),
       ("Who it’s for", [
         ("ul", ["Stiffness that comes back despite stretching", "Tension linked to stress or an old injury", "Scars and areas that feel “glued”", "Pain that seems to move around"]),
@@ -131,7 +131,7 @@ dict(
       ]),
     ],
     faq=[
-      ("How is it different from deep tissue massage?", "Deep tissue mostly works the muscle, with firm pressure. Myofascial release is slower: we work the layers around the muscles and wait for the tissue to release. The two are often combined in the same session."),
+      ("How is it different from deep tissue massage?", "Deep tissue mostly works the muscle, with firm pressure. Myofascial release is slower. We work the layers around the muscles and wait for the tissue to release. The two are often combined in the same session."),
       ("Can I ask for cupping?", "Yes, with Maud. Silicone cups create suction that lifts the tissue instead of compressing it. They can leave round marks for a few days."),
     ],
   ),
@@ -152,7 +152,7 @@ dict(
         "Pendant la grossesse, le corps porte plus, différemment, et souvent sans répit. Beaucoup de femmes viennent pour le bas du dos, les hanches, les jambes lourdes, ou simplement pour un moment où elles n’ont rien à gérer.",
       ]),
       ("Comment se passe la séance", [
-        "Vous êtes installée sur le côté, bien soutenue par des coussins, et vous pouvez changer de position quand vous en avez besoin. La pression est adaptée : enveloppante, et plus profonde là où c’est confortable et utile. Le massage ne se fait pas habillée : vous vous dévêtez selon votre confort et restez couverte d’un drap.",
+        "Vous êtes installée sur le côté, bien soutenue par des coussins, et vous pouvez changer de position quand vous en avez besoin. La pression est enveloppante, et plus profonde là où c’est confortable et utile. Le massage ne se fait pas habillée. Vous vous dévêtez selon votre confort et restez couverte d’un drap.",
         "Avant de commencer, Maud vous demande à quel stade vous en êtes et s’il y a des particularités à connaître. Si votre grossesse est suivie de près ou considérée à risque, parlez-en d’abord à votre médecin ou à votre sage-femme.",
       ]),
       ("Avec Maud", [
@@ -177,7 +177,7 @@ dict(
         "During pregnancy, the body carries more, differently, and often without a break. Many women come for the lower back, the hips, heavy legs, or simply for a moment where they have nothing to manage.",
       ]),
       ("How a session works", [
-        "You lie on your side, well supported by pillows, and you can change position whenever you need to. The pressure is adapted: enveloping, and deeper where it’s comfortable and useful. The massage is not done clothed: you undress to your comfort level and stay covered by a sheet.",
+        "You lie on your side, well supported by pillows, and you can change position whenever you need to. The pressure is adapted. Enveloping, and deeper where it’s comfortable and useful. The massage is not done clothed. You undress to your comfort level and stay covered by a sheet.",
         "Before starting, Maud asks how far along you are and whether there’s anything she should know. If your pregnancy is closely monitored or considered high-risk, talk to your doctor or midwife first.",
       ]),
       ("With Maud", [
@@ -250,13 +250,13 @@ dict(
     slug="massage-systeme-nerveux-montreal",
     nav="Système nerveux",
     title="Massage pour apaiser le système nerveux · Montréal · Brave",
-    desc="Un massage pour apaiser le système nerveux avec Maud Verney ou Mamoun Bennani : rythme lent, pressions enveloppantes. Près du métro Laurier.",
+    desc="Un massage pour apaiser le système nerveux avec Maud Verney ou Mamoun Bennani, à un rythme lent et avec des pressions enveloppantes. Près du métro Laurier.",
     h1="Massage pour apaiser le système nerveux",
     lead="Un rythme lent, pour que le corps sorte du mode alerte. Avec Maud ou Mamoun.",
     alt="Les mains de Maud travaillent la nuque d’une cliente",
     sections=[
       ("Pour qui", [
-        "Pour les périodes où tout va trop vite : stress qui s’accumule, sommeil léger, mâchoire serrée, épaules remontées, impression de ne jamais vraiment décrocher.",
+        "Pour les périodes où tout va trop vite, avec du stress qui s’accumule, sommeil léger, mâchoire serrée, épaules remontées, impression de ne jamais vraiment décrocher.",
       ]),
       ("Comment se passe la séance", [
         "On travaille lentement, avec des pressions enveloppantes et constantes, en portant attention à la respiration. Le but n’est pas d’aller chercher chaque nœud, mais de donner au corps assez de sécurité pour qu’il relâche de lui-même. Les tensions profondes se laissent souvent travailler mieux une fois le système nerveux calmé.",
@@ -266,20 +266,20 @@ dict(
       ]),
     ],
     faq=[
-      ("Est-ce que c’est un massage de détente ?", "Il est profondément relaxant, mais il a un but précis : aider le corps à sortir du mode alerte. La pression est enveloppante, pas forcément légère."),
+      ("Est-ce que c’est un massage de détente ?", "Il est profondément relaxant, mais il a un but précis, aider le corps à sortir du mode alerte. La pression est enveloppante, pas forcément légère."),
     ],
   ),
   en=dict(
     slug="nervous-system-massage-montreal",
     nav="Nervous system",
     title="Massage to settle the nervous system · Montréal · Brave",
-    desc="A massage to settle the nervous system with Maud Verney or Mamoun Bennani: slow pace, enveloping pressure. In the Plateau, near Laurier metro.",
+    desc="A massage to settle the nervous system with Maud Verney or Mamoun Bennani. Slow pace, enveloping pressure. In the Plateau, near Laurier metro.",
     h1="Massage to settle the nervous system",
     lead="A slow pace, so the body can come out of alert mode. With Maud or Mamoun.",
     alt="Maud’s hands working on a client’s neck",
     sections=[
       ("Who it’s for", [
-        "For times when everything moves too fast: stress building up, light sleep, a clenched jaw, raised shoulders, the feeling of never really switching off.",
+        "For times when everything moves too fast. Stress building up, light sleep, a clenched jaw, raised shoulders, the feeling of never really switching off.",
       ]),
       ("How a session works", [
         "We work slowly, with enveloping, steady pressure, paying attention to your breathing. The goal isn’t to chase every knot, but to give the body enough safety to let go on its own. Deep tension often responds better once the nervous system has calmed down.",
@@ -289,7 +289,7 @@ dict(
       ]),
     ],
     faq=[
-      ("Is it a relaxation massage?", "It’s deeply relaxing, but it has a clear purpose: helping the body come out of alert mode. The pressure is enveloping, not necessarily light."),
+      ("Is it a relaxation massage?", "It’s deeply relaxing, but it has a clear purpose. Helping the body come out of alert mode. The pressure is enveloping, not necessarily light."),
     ],
   ),
 ),
@@ -299,58 +299,58 @@ dict(
 APPROACH = {
 "fr": dict(
   slug="approche", nav="Approche",
-  title="Notre approche : le courage de faire ce qui compte · Brave",
+  title="Notre approche, le courage de faire ce qui compte · Brave",
   desc="Brave, c’est faire ce qui aide vraiment plutôt que ce qui est confortable. L’approche de Maud Verney et Mamoun Bennani, massothérapeutes.",
   kicker="Notre approche",
   h1="Faire ce qui aide vraiment, même quand ce n’est pas le plus confortable.",
-  lead="C’est de là que vient le nom. Brave, c’est le point de rencontre entre nos deux pratiques : le courage de faire ce qui compte, pour vous comme pour nous.",
+  lead="C’est de là que vient le nom. Brave, c’est le point de rencontre entre nos deux pratiques. Le courage de faire ce qui compte, pour vous comme pour nous.",
   sections=[
     ("Le confort ne suffit pas", [
       "Un massage peut faire du bien pendant une heure. On aime que vous repartiez détendu, mais ce n’est pas notre but premier. Notre but, c’est que la tension ne soit pas de retour la semaine prochaine.",
       "Ça veut dire parfois rester sur une zone inconfortable, avec votre accord et à votre rythme, parce qu’on sait que c’est là que quelque chose peut changer.",
     ]),
     ("On vous dit les choses franchement", [
-      "Il nous arrive de dire à un client : « Si vous continuez à faire la même chose le reste de la semaine, vous allez revenir avec le même problème. » Ce n’est pas un reproche. C’est la réalité, et on préfère vous la dire plutôt que de vous laisser revenir sans que rien ne bouge.",
+      "Il nous arrive de dire à un client « Si vous continuez à faire la même chose le reste de la semaine, vous allez revenir avec le même problème. » Ce n’est pas un reproche. C’est la réalité, et on préfère vous la dire plutôt que de vous laisser revenir sans que rien ne bouge.",
       "Une séance, c’est une heure. Le reste du mois, ce sont des centaines d’heures assis, debout, stressé, en mouvement ou pas. Aussi bonne que soit la séance, elle ne peut pas tout régler seule.",
     ]),
     ("Vous faites partie du travail", [
-      "Notre approche est non directive : on ne vous impose rien, on vous accompagne. On vous explique ce qu’on fait, on pose beaucoup de questions, et vous repartez avec une ou deux choses à faire : une habitude de posture, un mouvement, un exercice de renforcement, une façon de respirer.",
+      "Notre approche est non directive. On ne vous impose rien, on vous accompagne. On vous explique ce qu’on fait, on pose beaucoup de questions, et vous repartez avec une ou deux choses à faire, comme une habitude de posture, un mouvement, un exercice de renforcement, une façon de respirer.",
       "C’est souvent là, entre les séances, que le vrai changement se fait. Nous en parlons dans {link:b-heure}.",
     ]),
     ("Ce que ça ne veut pas dire", [
-      "Être francs ne veut pas dire être durs. On respecte votre rythme, vos limites et votre consentement. « Inconfortable » ne veut jamais dire une douleur qui vous fait vous crisper : si c’est trop, on ajuste. Le courage, c’est aussi celui de dire « là, c’est assez ».",
+      "Être francs ne veut pas dire être durs. On respecte votre rythme, vos limites et votre consentement. « Inconfortable » ne veut jamais dire une douleur qui vous fait vous crisper. Si c’est trop, on ajuste. Le courage, c’est aussi celui de dire « là, c’est assez ».",
     ]),
     ("Deux praticiens, une même exigence", [
-      "Maud travaille avec douceur et profondeur, en écoutant le lien entre le physique et l’émotionnel. Mamoun relie le massage au mouvement et au renforcement. Nous n’avons pas le même toucher ni toujours les mêmes clients. Mais nous avons la même exigence : faire ce qui compte.",
+      "Maud travaille avec douceur et profondeur, en écoutant le lien entre le physique et l’émotionnel. Mamoun relie le massage au mouvement et au renforcement. Nous n’avons pas le même toucher ni toujours les mêmes clients. Mais nous avons la même exigence, faire ce qui compte.",
     ]),
   ],
   cta_h="Prêt à faire le travail avec nous ?",
 ),
 "en": dict(
   slug="approach", nav="Approach",
-  title="Our approach: the courage to do what matters · Brave",
+  title="Our approach, the courage to do what matters · Brave",
   desc="Brave means doing what really helps rather than what feels comfortable. The approach of massage therapists Maud Verney and Mamoun Bennani.",
   kicker="Our approach",
   h1="Doing what really helps, even when it isn’t the most comfortable thing.",
-  lead="That’s where the name comes from. Brave is where our two practices meet: the courage to do what matters, for you and for us.",
+  lead="That’s where the name comes from. Brave is where our two practices meet. The courage to do what matters, for you and for us.",
   sections=[
     ("Comfort isn’t enough", [
       "A massage can feel good for an hour. We love it when you leave relaxed, but that isn’t our first goal. Our goal is for the tension not to be back next week.",
       "Sometimes that means staying on an uncomfortable area, with your consent and at your pace, because we know that’s where something can change.",
     ]),
     ("We tell you things frankly", [
-      "Sometimes we tell a client: “If you keep doing the same thing the rest of the week, you’ll come back with the same problem.” It isn’t a reproach. It’s the reality, and we’d rather tell you than let you keep coming back with nothing changing.",
+      "Sometimes we tell a client, “If you keep doing the same thing the rest of the week, you’ll come back with the same problem.” It isn’t a reproach. It’s the reality, and we’d rather tell you than let you keep coming back with nothing changing.",
       "A session is one hour. The rest of the month is hundreds of hours sitting, standing, stressed, moving or not. However good the session, it can’t fix everything on its own.",
     ]),
     ("You’re part of the work", [
-      "Our approach is non-directive: we don’t impose anything, we go through it with you. We explain what we’re doing, ask a lot of questions, and you leave with one or two things to do: a posture habit, a movement, a strengthening exercise, a way of breathing.",
+      "Our approach is non-directive. We don’t impose anything, we go through it with you. We explain what we’re doing, ask a lot of questions, and you leave with one or two things to do. A posture habit, a movement, a strengthening exercise, a way of breathing.",
       "That’s often where the real change happens, between sessions. We write about it in {link:b-heure}.",
     ]),
     ("What it doesn’t mean", [
-      "Being frank doesn’t mean being harsh. We respect your pace, your limits and your consent. “Uncomfortable” never means pain that makes you tense up: if it’s too much, we adjust. Courage is also saying “that’s enough for now”.",
+      "Being frank doesn’t mean being harsh. We respect your pace, your limits and your consent. “Uncomfortable” never means pain that makes you tense up. If it’s too much, we adjust. Courage is also saying “that’s enough for now”.",
     ]),
     ("Two practitioners, the same standard", [
-      "Maud works with gentleness and depth, listening to the link between body and emotion. Mamoun connects massage to movement and strength. We don’t have the same touch or always the same clients. But we hold the same standard: doing what matters.",
+      "Maud works with gentleness and depth, listening to the link between body and emotion. Mamoun connects massage to movement and strength. We don’t have the same touch or always the same clients. But we hold the same standard. Doing what matters.",
     ]),
   ],
   cta_h="Ready to do the work with us?",
@@ -394,16 +394,16 @@ dict(
     desc="Pourquoi un massage seul ne règle pas une tension qui revient, et les gestes simples qui font la différence entre les séances.",
     lead="Une séance, c’est une heure. Le reste du mois, ce sont des centaines d’heures. Voici pourquoi on vous parle autant de ce qui se passe entre les deux.",
     body=[
-      ("", ["Il nous arrive souvent de voir quelqu’un arriver avec la même tension qu’il y a un mois, au même endroit. La séance l’avait soulagé. Puis la semaine a repris : les mêmes heures à l’ordinateur, la même façon de porter le stress dans les épaules, le même manque de mouvement. Et la tension est revenue."]),
+      ("", ["Il nous arrive souvent de voir quelqu’un arriver avec la même tension qu’il y a un mois, au même endroit. La séance l’avait soulagé. Puis la semaine a repris, avec les mêmes heures à l’ordinateur, la même façon de porter le stress dans les épaules, le même manque de mouvement. Et la tension est revenue."]),
       ("Le massage relâche, le quotidien recharge", [
-        "Un massage peut relâcher une tension, redonner de la mobilité, calmer le système nerveux. Mais si rien ne change dans ce qui l’a créée, le corps retourne là où il a l’habitude d’être. Ce n’est pas un échec du massage, c’est simplement comme ça que le corps fonctionne : il s’adapte à ce qu’on lui demande le plus souvent.",
+        "Un massage peut relâcher une tension, redonner de la mobilité, calmer le système nerveux. Mais si rien ne change dans ce qui l’a créée, le corps retourne là où il a l’habitude d’être. Ce n’est pas un échec du massage, c’est simplement comme ça que le corps fonctionne. Il s’adapte à ce qu’on lui demande le plus souvent.",
       ]),
       ("Ce qu’on vous propose entre les séances", [
-        "Pas un programme compliqué. Une ou deux choses à la fois, qui ciblent la raison de votre tension :",
+        "Pas un programme compliqué. Une ou deux choses à la fois, qui ciblent la raison de votre tension.",
         ("ul", ["Une pause de posture toutes les heures si vous travaillez assis", "Un mouvement simple pour garder la mobilité gagnée en séance", "Un exercice de renforcement, parce qu’un muscle faible se crispe pour compenser", "Une façon de respirer quand le stress monte"]),
       ]),
       ("Pourquoi on vous le dit franchement", [
-        "On pourrait se contenter de vous faire du bien une heure par mois. Mais on préfère vous dire la vérité : sans votre part du travail, on risque de revenir au même point. C’est ce qu’on appelle {link:approche} : faire ce qui aide vraiment, même quand c’est moins confortable à entendre.",
+        "On pourrait se contenter de vous faire du bien une heure par mois. Mais on préfère vous dire la vérité. Sans votre part du travail, on risque de revenir au même point. C’est ce qu’on appelle {link:approche}, faire ce qui aide vraiment, même quand c’est moins confortable à entendre.",
         "La bonne nouvelle, c’est que ces petites choses s’additionnent. Et que chaque séance va plus loin quand le corps n’a pas à repartir de zéro.",
       ]),
     ],
@@ -414,16 +414,16 @@ dict(
     desc="Why massage alone doesn’t fix tension that keeps coming back, and the simple things that make the difference between sessions.",
     lead="A session is one hour. The rest of the month is hundreds of hours. Here’s why we talk so much about what happens in between.",
     body=[
-      ("", ["We often see someone come in with the same tension as a month ago, in the same place. The session had helped. Then the week started again: the same hours at the computer, the same way of carrying stress in the shoulders, the same lack of movement. And the tension came back."]),
+      ("", ["We often see someone come in with the same tension as a month ago, in the same place. The session had helped. Then the week started again. The same hours at the computer, the same way of carrying stress in the shoulders, the same lack of movement. And the tension came back."]),
       ("Massage releases, daily life reloads", [
-        "A massage can release tension, restore mobility and calm the nervous system. But if nothing changes in what created it, the body goes back to where it usually is. That isn’t massage failing; it’s simply how the body works: it adapts to what we ask of it most often.",
+        "A massage can release tension, restore mobility and calm the nervous system. But if nothing changes in what created it, the body goes back to where it usually is. That isn’t massage failing; it’s simply how the body works. It adapts to what we ask of it most often.",
       ]),
       ("What we suggest between sessions", [
         "Not a complicated program. One or two things at a time, aimed at the reason for your tension:",
         ("ul", ["A posture break every hour if you work sitting down", "A simple movement to keep the mobility gained in the session", "A strengthening exercise, because a weak muscle tightens to compensate", "A way of breathing when stress rises"]),
       ]),
       ("Why we tell you frankly", [
-        "We could simply make you feel good for an hour a month. But we’d rather tell you the truth: without your part of the work, we’re likely to end up back where we started. That’s what we call {link:approche}: doing what really helps, even when it’s less comfortable to hear.",
+        "We could simply make you feel good for an hour a month. But we’d rather tell you the truth. Without your part of the work, we’re likely to end up back where we started. That’s what we call {link:approche}: doing what really helps, even when it’s less comfortable to hear.",
         "The good news is that these small things add up. And every session goes further when the body doesn’t have to start from zero.",
       ]),
     ],
@@ -433,20 +433,20 @@ dict(
   key="b-inconfort", date="2026-12-11", img="post-maud-neck.jpg",
   fr=dict(
     slug="inconfort-ou-douleur",
-    title="Inconfort ou douleur : faire la différence pendant un massage en profondeur",
+    title="Inconfort ou douleur, faire la différence pendant un massage en profondeur",
     seo="Inconfort ou douleur pendant un massage en profondeur",
     desc="Pendant un massage en profondeur, un certain inconfort est normal. Voici comment le reconnaître, et quand dire que c’est trop.",
     lead="Un massage en profondeur peut être inconfortable, et c’est souvent là que ça bouge. Mais il y a une limite, et c’est vous qui la connaissez le mieux.",
     body=[
       ("L’inconfort utile", [
-        "Quand on travaille une zone tendue depuis longtemps, la pression peut être intense. On sent que « ça touche quelque chose ». Cet inconfort se respire : vous pouvez rester détendu, souffler, et vous sentez souvent la zone céder petit à petit. C’est un bon signe.",
+        "Quand on travaille une zone tendue depuis longtemps, la pression peut être intense. On sent que « ça touche quelque chose ». Cet inconfort se respire. Vous pouvez rester détendu, souffler, et vous sentez souvent la zone céder petit à petit. C’est un bon signe.",
       ]),
       ("La douleur qui ne sert à rien", [
         "Si vous retenez votre souffle, serrez les dents, crispez les poings ou les épaules, c’est trop. Le corps se protège, et un muscle qui se protège ne relâche pas. Plus de pression ne veut pas dire plus de résultats.",
         ("ul", ["Vous arrêtez de respirer normalement", "Vous contractez d’autres parties du corps", "La douleur est vive, brûlante ou électrique", "Vous comptez les secondes pour que ça finisse"]),
       ]),
       ("Dites-le, toujours", [
-        "On préfère mille fois que vous disiez « c’est trop » plutôt que d’endurer en silence. Ajuster la pression n’est pas un échec : c’est ce qui permet d’aller plus loin. Le courage, ce n’est pas de tout endurer, c’est aussi de dire où est votre limite.",
+        "On préfère mille fois que vous disiez « c’est trop » plutôt que d’endurer en silence. Ajuster la pression n’est pas un échec, c’est ce qui permet d’aller plus loin. Le courage, ce n’est pas de tout endurer, c’est aussi de dire où est votre limite.",
       ]),
       ("Après la séance", [
         "Une légère sensibilité pendant un jour ou deux est normale, un peu comme après un entraînement. Bougez doucement. Si une douleur vive persiste, dites-le-nous à la prochaine séance, ou consultez un professionnel de la santé si elle vous inquiète.",
@@ -456,20 +456,20 @@ dict(
   ),
   en=dict(
     slug="discomfort-or-pain",
-    title="Discomfort or pain: telling the difference during deep tissue massage",
+    title="Discomfort or pain, telling the difference during deep tissue massage",
     seo="Discomfort or pain during deep tissue massage",
     desc="During deep tissue massage, some discomfort is normal. Here’s how to recognize it, and when to say it’s too much.",
     lead="Deep tissue massage can be uncomfortable, and that’s often where things shift. But there is a limit, and you know it best.",
     body=[
       ("Useful discomfort", [
-        "When we work on an area that has been tight for a long time, the pressure can feel intense. You feel that “it’s touching something”. This discomfort can be breathed through: you can stay relaxed, breathe out, and you often feel the area let go little by little. That’s a good sign.",
+        "When we work on an area that has been tight for a long time, the pressure can feel intense. You feel that “it’s touching something”. This discomfort can be breathed through. You can stay relaxed, breathe out, and you often feel the area let go little by little. That’s a good sign.",
       ]),
       ("Pain that doesn’t help", [
         "If you’re holding your breath, clenching your jaw, your fists or your shoulders, it’s too much. The body protects itself, and a muscle that is protecting itself doesn’t release. More pressure doesn’t mean more results.",
         ("ul", ["You stop breathing normally", "You tighten other parts of your body", "The pain is sharp, burning or electric", "You’re counting the seconds until it ends"]),
       ]),
       ("Always say it", [
-        "We would much rather hear “that’s too much” than have you endure it in silence. Adjusting the pressure isn’t a failure: it’s what lets us go further. Courage isn’t enduring everything; it’s also saying where your limit is.",
+        "We would much rather hear “that’s too much” than have you endure it in silence. Adjusting the pressure isn’t a failure. It’s what lets us go further. Courage isn’t enduring everything; it’s also saying where your limit is.",
       ]),
       ("After the session", [
         "Feeling a little tender for a day or two is normal, a bit like after a workout. Move gently. If sharp pain persists, tell us at your next session, or see a health professional if it worries you.",
@@ -482,12 +482,12 @@ dict(
   key="b-choisir", date="2026-12-11", img="hero-duo.jpg",
   fr=dict(
     slug="maud-ou-mamoun",
-    title="Maud ou Mamoun : avec qui réserver ?",
+    title="Maud ou Mamoun, avec qui réserver ?",
     desc="Deux massothérapeutes, une même approche. Comment choisir entre Maud Verney et Mamoun Bennani au studio Brave, dans le Plateau-Mont-Royal.",
     lead="On partage le même studio et la même façon de travailler. Mais on n’a pas le même toucher. Voici comment choisir.",
     body=[
       ("Ce qui ne change pas", [
-        "Avec l’un comme avec l’autre, vous trouverez la même approche : on vous écoute, on vous explique ce qu’on fait, on travaille en profondeur sans forcer, et on vous parle franchement de ce qui peut faire une différence entre les séances. Nous sommes tous les deux massothérapeutes membres du RMPQ, avec reçus d’assurance.",
+        "Avec l’un comme avec l’autre, vous trouverez la même approche. On vous écoute, on vous explique ce qu’on fait, on travaille en profondeur sans forcer, et on vous parle franchement de ce qui peut faire une différence entre les séances. Nous sommes tous les deux massothérapeutes membres du RMPQ, avec reçus d’assurance.",
       ]),
       ("Réservez avec Maud si…", [
         ("ul", ["Vous cherchez un toucher précis, entre douceur et profondeur", "Vous êtes enceinte ({link:t-prenatal})", "Vous voulez travailler les fascias ou essayer les ventouses ({link:t-myofascial})", "Vous avez besoin d’apaiser votre système nerveux ({link:t-nerveux})", "Vous préférez être traitée par une femme"]),
@@ -502,12 +502,12 @@ dict(
   ),
   en=dict(
     slug="maud-or-mamoun",
-    title="Maud or Mamoun: who should you book with?",
+    title="Maud or Mamoun, who should you book with?",
     desc="Two massage therapists, one approach. How to choose between Maud Verney and Mamoun Bennani at the Brave studio in the Plateau-Mont-Royal.",
     lead="We share the same studio and the same way of working. But we don’t have the same touch. Here’s how to choose.",
     body=[
       ("What stays the same", [
-        "With either of us, you’ll find the same approach: we listen, we explain what we’re doing, we work in depth without forcing, and we talk frankly about what can make a difference between sessions. We’re both registered massage therapists with the RMPQ, with insurance receipts.",
+        "With either of us, you’ll find the same approach. We listen, we explain what we’re doing, we work in depth without forcing, and we talk frankly about what can make a difference between sessions. We’re both registered massage therapists with the RMPQ, with insurance receipts.",
       ]),
       ("Book with Maud if…", [
         ("ul", ["You’re looking for precise touch, between gentleness and depth", "You’re pregnant ({link:t-prenatal})", "You want fascia work or to try cupping ({link:t-myofascial})", "You need to settle your nervous system ({link:t-nerveux})", "You prefer to be treated by a woman"]),
