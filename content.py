@@ -130,11 +130,11 @@ T = {
   ),
   mamoun=dict(
     role="Massothérapeute (RMPQ) et entraîneur certifié (NSCA)",
-    desc="Calme et posé, Mamoun travaille en profondeur et relie le massage au mouvement : ce que le corps répète, on le comprend, puis on le renforce pour sortir des vieux schémas.",
-    tags="Tissus profonds · sportif · système nerveux · thaï et étirements assistés · points gâchettes · entraînement",
+    desc="Calme, posé… et un brin nerd. Mamoun lit, teste et décortique tout ce qui touche au corps : anatomie, fascias, biomécanique, entraînement fonctionnel, santé holistique. Entraîneur certifié (NSCA) et formé en ELDOA, il relie le massage au mouvement : ce que le corps répète, on le comprend, puis on le renforce pour sortir des vieux schémas.",
+    tags="Tissus profonds · sportif · système nerveux · thaï et étirements assistés · points gâchettes · entraînement fonctionnel · santé holistique",
     prices=[("60 min", "115 $"), ("90 min", "160 $"), ("120 min", "210 $")],
     price_note="Massage thérapeutique, sportif ou thaï.",
-    short="Un travail ferme et en profondeur, relié au mouvement. Points gâchettes, massage thaï et étirements assistés.",
+    short="Un travail ferme et en profondeur, nourri par une curiosité de nerd pour le corps : entraînement fonctionnel, santé holistique, points gâchettes, thaï et étirements assistés.",
     alt="Portrait de Mamoun Bennani, souriant",
   ),
 
@@ -294,11 +294,11 @@ T = {
   ),
   mamoun=dict(
     role="Registered massage therapist (RMPQ) and certified trainer (NSCA)",
-    desc="Calm and grounded, Mamoun works in depth and links massage to movement: what the body keeps repeating, we understand, then strengthen, to step out of old patterns.",
-    tags="Deep tissue · sports · nervous system · Thai and assisted stretching · trigger points · training",
+    desc="Calm, grounded… and a bit of a nerd. Mamoun reads, tests and takes apart everything about the body: anatomy, fascia, biomechanics, functional training, holistic health. A certified trainer (NSCA) trained in ELDOA, he links massage to movement: what the body keeps repeating, we understand, then strengthen, to step out of old patterns.",
+    tags="Deep tissue · sports · nervous system · Thai and assisted stretching · trigger points · functional training · holistic health",
     prices=[("60 min", "$115"), ("90 min", "$160"), ("120 min", "$210")],
     price_note="Therapeutic, sports or Thai massage.",
-    short="Firm, deep work connected to movement. Trigger points, Thai massage and assisted stretching.",
+    short="Firm, deep work fuelled by a nerd’s curiosity about the body: functional training, holistic health, trigger points, Thai massage and assisted stretching.",
     alt="Portrait of Mamoun Bennani smiling",
   ),
 
