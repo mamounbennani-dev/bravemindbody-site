@@ -390,5 +390,5 @@ strong,b{font-weight:600}
 .wb-text .text-link{align-self:flex-start}
 @media (max-width:860px){.wb-grid{grid-template-columns:minmax(0,1fr)}.wb-head{position:static}}
 
-.hero2 .first-free{display:inline-flex;gap:6px;align-self:flex-start;justify-content:flex-start}
+.hero2 .first-free{display:inline-block;align-self:flex-start;min-height:0;padding:8px 0;text-wrap:pretty}
 .duo-face.duo-maud{object-position:22% 40%}.duo-face.duo-mamoun{object-position:50% 12%}
