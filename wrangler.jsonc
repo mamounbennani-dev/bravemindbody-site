@@ -14,7 +14,9 @@
   // Live since 14 Dec 2026 (bravemindbody.com moved off Wix to Cloudflare):
   "routes": [
     { "pattern": "www.bravemindbody.com", "custom_domain": true },
-    { "pattern": "bravemindbody.com", "custom_domain": true }
+    { "pattern": "bravemindbody.com", "custom_domain": true },
+    { "pattern": "en.bravemindbody.com", "custom_domain": true },
+    { "pattern": "fr.bravemindbody.com", "custom_domain": true }
   ],
   "workers_dev": true
 }

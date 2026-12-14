@@ -16,6 +16,9 @@ const OLD_PAGES = {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // Old Wix language subdomains
+    if (url.hostname === "en.bravemindbody.com") return Response.redirect("https://www.bravemindbody.com/en/", 301);
+    if (url.hostname === "fr.bravemindbody.com") return Response.redirect("https://www.bravemindbody.com/", 301);
     if (url.hostname === "bravemindbody.com") {
       url.hostname = "www.bravemindbody.com";
       return Response.redirect(url.toString(), 301);
