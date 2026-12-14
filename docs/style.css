@@ -317,7 +317,7 @@ p{margin:0}
 
 .soins-home .split{margin-bottom:32px}
 .soins{border-top:1px solid var(--line)}
-.soin{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto 28px;gap:8px 28px;align-items:baseline;padding:24px 8px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:background .15s,padding .15s}
+.soin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 120px 24px;gap:8px 28px;align-items:baseline;padding:24px 8px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:background .15s,padding .15s}
 .soin:hover{background:var(--card);padding-left:16px;color:var(--ink)}
 .soin-name{font:300 clamp(24px,2.4vw,30px)/1.2 var(--serif)}
 .soin-line{color:var(--bark);font-size:16px}
