@@ -57,7 +57,7 @@ T = {
     note="Massothérapeutes membres RMPQ · 8 ans de pratique · reçus d’assurance",
     alt="Deux mains travaillent en profondeur la nuque d’une cliente allongée"),
   welcome=dict(
-    h="Bienvenue chez Brave",
+    h="Pourquoi « Brave » ?",
     paras=["Bienvenue chez Brave, votre studio de massage thérapeutique créé par Maud Verney et Mamoun Bennani, massothérapeutes. Notre nom a vu le jour au fil de nos bientôt 8 années de pratique.",
            "Cela prend du courage de changer. C’est parfois inconfortable d’évoluer, de faire face à ce qui nous tend, à ce qui nous bloque. Mais le courage, c’est d’avancer malgré la peur, avec authenticité.",
            "Ce qui est beau dans tout ça, c’est qu’on vous accompagne. Vous n’êtes plus seul pour retrouver le chemin vers le confort et la détente, encore et encore."],
@@ -220,7 +220,7 @@ T = {
     note="Registered massage therapists (RMPQ) · 8 years of practice · insurance receipts",
     alt="Two hands doing deep work on a client’s neck"),
   welcome=dict(
-    h="Welcome to Brave",
+    h="Why “Brave”?",
     paras=["Welcome to Brave, a therapeutic massage studio created by Maud Verney and Mamoun Bennani, massage therapists. Our name took shape over nearly 8 years of practice.",
            "It takes courage to change. Growing can be uncomfortable: facing what tightens us, what holds us back. But courage means moving forward despite fear, with authenticity.",
            "The beautiful part is that we’re with you. You’re no longer alone in finding your way back to comfort and ease, again and again."],

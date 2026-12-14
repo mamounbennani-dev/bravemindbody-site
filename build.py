@@ -388,7 +388,7 @@ class Site:
 <section class="sec statement" id="bienvenue">
   <div class="wrap">
     <img class="welcome-mark" src="{img("logo.png")}" alt="" width="120" height="60" loading="lazy">
-    <h2 class="visually-hidden">{E(t["welcome"]["h"])}</h2>
+    <h2 class="h2 st-title">{E(t["welcome"]["h"])}</h2>
     <p class="st-first">{E(t["welcome"]["paras"][0])}</p>
     {"".join(f'<p>{E(x)}</p>' for x in t["welcome"]["paras"][1:])}
     <p class="st-close">{E(t["welcome"]["close"])}</p>
