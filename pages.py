@@ -243,26 +243,26 @@ dict(
   ),
 ),
 dict(
-  key="t-nerveux", who=["maud"], menu={"maud": []},
+  key="t-nerveux", who=["maud", "mamoun"], menu={"maud": [], "mamoun": [0]},
   extra=[("maud", {"fr": "Système nerveux apaisé · 90 min", "en": "Settled nervous system · 90 min"}, {"fr": "170 $", "en": "$170"})],
   img="band-maud-neck.jpg", img_w=1040, img_h=1300,
   fr=dict(
     slug="massage-systeme-nerveux-montreal",
     nav="Système nerveux",
     title="Massage pour apaiser le système nerveux · Montréal · Brave",
-    desc="Un massage de 90 minutes avec Maud Verney pour apaiser le système nerveux : rythme lent, pressions enveloppantes. Près du métro Laurier.",
+    desc="Un massage pour apaiser le système nerveux avec Maud Verney ou Mamoun Bennani : rythme lent, pressions enveloppantes. Près du métro Laurier.",
     h1="Massage pour apaiser le système nerveux",
-    lead="Quatre-vingt-dix minutes à un rythme lent, pour que le corps sorte du mode alerte. Avec Maud.",
+    lead="Un rythme lent, pour que le corps sorte du mode alerte. Avec Maud ou Mamoun.",
     alt="Les mains de Maud travaillent la nuque d’une cliente",
     sections=[
       ("Pour qui", [
         "Pour les périodes où tout va trop vite : stress qui s’accumule, sommeil léger, mâchoire serrée, épaules remontées, impression de ne jamais vraiment décrocher.",
       ]),
       ("Comment se passe la séance", [
-        "Maud travaille lentement, avec des pressions enveloppantes et constantes, en portant attention à la respiration. Le but n’est pas d’aller chercher chaque nœud, mais de donner au corps assez de sécurité pour qu’il relâche de lui-même. Les tensions profondes se laissent souvent travailler mieux une fois le système nerveux calmé.",
+        "On travaille lentement, avec des pressions enveloppantes et constantes, en portant attention à la respiration. Le but n’est pas d’aller chercher chaque nœud, mais de donner au corps assez de sécurité pour qu’il relâche de lui-même. Les tensions profondes se laissent souvent travailler mieux une fois le système nerveux calmé.",
       ]),
       ("Faire ce qui aide vraiment", [
-        "Un massage peut faire beaucoup pour vous aider à souffler. Mais il ne remplace pas ce qui se passe le reste de la semaine. Maud vous propose des pistes simples, comme la respiration ou des pauses, pour garder cet état plus longtemps. Si vous traversez une période difficile, en parler à un professionnel de la santé peut aussi faire partie du chemin.",
+        "Un massage peut faire beaucoup pour vous aider à souffler. Mais il ne remplace pas ce qui se passe le reste de la semaine. On vous propose des pistes simples, comme la respiration ou des pauses, pour garder cet état plus longtemps. Si vous traversez une période difficile, en parler à un professionnel de la santé peut aussi faire partie du chemin.",
       ]),
     ],
     faq=[
@@ -273,19 +273,19 @@ dict(
     slug="nervous-system-massage-montreal",
     nav="Nervous system",
     title="Massage to settle the nervous system · Montréal · Brave",
-    desc="A 90-minute massage with Maud Verney to settle the nervous system: slow pace, enveloping pressure, breathing. In the Plateau, near Laurier metro.",
+    desc="A massage to settle the nervous system with Maud Verney or Mamoun Bennani: slow pace, enveloping pressure. In the Plateau, near Laurier metro.",
     h1="Massage to settle the nervous system",
-    lead="Ninety minutes at a slow pace, so the body can come out of alert mode. With Maud.",
+    lead="A slow pace, so the body can come out of alert mode. With Maud or Mamoun.",
     alt="Maud’s hands working on a client’s neck",
     sections=[
       ("Who it’s for", [
         "For times when everything moves too fast: stress building up, light sleep, a clenched jaw, raised shoulders, the feeling of never really switching off.",
       ]),
       ("How a session works", [
-        "Maud works slowly, with enveloping, steady pressure, paying attention to your breathing. The goal isn’t to chase every knot, but to give the body enough safety to let go on its own. Deep tension often responds better once the nervous system has calmed down.",
+        "We work slowly, with enveloping, steady pressure, paying attention to your breathing. The goal isn’t to chase every knot, but to give the body enough safety to let go on its own. Deep tension often responds better once the nervous system has calmed down.",
       ]),
       ("Doing what really helps", [
-        "A massage can do a lot to help you breathe again. But it doesn’t replace what happens the rest of the week. Maud suggests simple things, like breathing or breaks, to help you keep that state longer. If you’re going through a hard time, talking to a health professional can also be part of the way forward.",
+        "A massage can do a lot to help you breathe again. But it doesn’t replace what happens the rest of the week. We suggest simple things, like breathing or breaks, to help you keep that state longer. If you’re going through a hard time, talking to a health professional can also be part of the way forward.",
       ]),
     ],
     faq=[

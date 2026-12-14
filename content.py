@@ -131,7 +131,7 @@ T = {
   mamoun=dict(
     role="Massothérapeute (RMPQ) et entraîneur certifié (NSCA)",
     desc="Calme et posé, Mamoun travaille en profondeur et relie le massage au mouvement : ce que le corps répète, on le comprend, puis on le renforce pour sortir des vieux schémas.",
-    tags="Tissus profonds · sportif · thaï et étirements assistés · points gâchettes · entraînement",
+    tags="Tissus profonds · sportif · système nerveux · thaï et étirements assistés · points gâchettes · entraînement",
     prices=[("60 min", "115 $"), ("90 min", "160 $"), ("120 min", "210 $")],
     price_note="Massage thérapeutique, sportif ou thaï.",
     short="Un travail ferme et en profondeur, relié au mouvement. Points gâchettes, massage thaï et étirements assistés.",
@@ -148,13 +148,13 @@ T = {
     ("t-profonds", "both", "Tissus profonds, fascias et points gâchettes, pour les tensions qui s’installent et reviennent."),
     ("t-myofascial", "both", "Un travail lent sur les fascias pour retrouver de l’espace là où tout semble collé. Ventouses avec Maud."),
     ("t-prenatal", "maud", "Installée sur le côté, bien soutenue : une séance adaptée à votre grossesse."),
-    ("t-nerveux", "maud", "Quatre-vingt-dix minutes à un rythme lent pour sortir du mode alerte."),
+    ("t-nerveux", "both", "Un rythme lent et des pressions enveloppantes pour sortir du mode alerte."),
     ("t-thai", "mamoun", "Pressions, mobilisations et étirements guidés, tout habillé."),
   ],
   who={"both": "Maud et Mamoun", "maud": "Maud", "mamoun": "Mamoun"},
   services=[
     ("both", "Massage thérapeutique en profondeur", "Tissus profonds, fascias et points gâchettes, pour les tensions qui s’installent et reviennent."),
-    ("maud", "Grossesse, détente et famille", "Massage prénatal, massage pour apaiser le système nerveux, ventouses, et massage pour enfants dès 6 ans."),
+    ("maud", "Grossesse, détente et famille", "Massage prénatal, ventouses, et massage pour enfants dès 6 ans."),
     ("mamoun", "Étirements et mouvement", "Massage thaï et étirements assistés, pour retrouver de l’amplitude et bouger plus librement."),
   ],
   training=dict(
@@ -295,7 +295,7 @@ T = {
   mamoun=dict(
     role="Registered massage therapist (RMPQ) and certified trainer (NSCA)",
     desc="Calm and grounded, Mamoun works in depth and links massage to movement: what the body keeps repeating, we understand, then strengthen, to step out of old patterns.",
-    tags="Deep tissue · sports · Thai and assisted stretching · trigger points · training",
+    tags="Deep tissue · sports · nervous system · Thai and assisted stretching · trigger points · training",
     prices=[("60 min", "$115"), ("90 min", "$160"), ("120 min", "$210")],
     price_note="Therapeutic, sports or Thai massage.",
     short="Firm, deep work connected to movement. Trigger points, Thai massage and assisted stretching.",
@@ -312,13 +312,13 @@ T = {
     ("t-profonds", "both", "Deep tissue, fascia and trigger points, for tension that settles in and keeps coming back."),
     ("t-myofascial", "both", "Slow work on the fascia to find space where everything feels stuck. Cupping with Maud."),
     ("t-prenatal", "maud", "Side-lying and well supported: a session adapted to your pregnancy."),
-    ("t-nerveux", "maud", "Ninety minutes at a slow pace to come out of alert mode."),
+    ("t-nerveux", "both", "A slow pace and enveloping pressure to come out of alert mode."),
     ("t-thai", "mamoun", "Pressure, mobilization and guided stretches, fully clothed."),
   ],
   who={"both": "Maud and Mamoun", "maud": "Maud", "mamoun": "Mamoun"},
   services=[
     ("both", "Deep therapeutic massage", "Deep tissue, fascia and trigger points, for tension that settles in and keeps coming back."),
-    ("maud", "Pregnancy, calm and family", "Prenatal massage, massage to settle the nervous system, cupping, and massage for children from age 6."),
+    ("maud", "Pregnancy, calm and family", "Prenatal massage, cupping, and massage for children from age 6."),
     ("mamoun", "Stretching and movement", "Thai massage and assisted stretching, to regain range and move more freely."),
   ],
   training=dict(
