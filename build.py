@@ -497,9 +497,11 @@ class Site:
   <img class="ph-img ph-wide" src="{self.asset(frm, "img/hero-maud.jpg")}" alt="" width="1344" height="896">
 </div></section>
 <section class="sec tight"><div class="wrap"><div class="prose prose-center">{self.blocks(frm, lang, a["sections"])}</div></div></section>
-<section class="sand sec" id="comment"><div class="wrap">
-  <h2 class="h2" style="margin-bottom:40px">{"Comment nous travaillons" if lang == "fr" else "How we work"}</h2>
-  <div class="pillars">{"".join(f'<div><h3>{E(h)}</h3><p>{E(p)}</p></div>' for h, p in T[lang]["pillars"])}</div>
+<section class="sand sec" id="equipe"><div class="wrap">
+  <h2 class="h2" style="margin-bottom:40px">{"Qui nous sommes" if lang == "fr" else "Who we are"}</h2>
+  <div class="team">{"".join(f'''<article class="member"><img src="{self.asset(frm, "img/" + PORTRAIT[k])}" alt="{E(T[lang][k]["alt"])}" width="880" height="880" loading="lazy">
+    <div><h3>{FULLNAME[k]}</h3><p class="role">{E(T[lang][k]["role"])}</p><p class="desc">{E(T[lang][k]["desc"])}</p>
+    <div class="btns"><a class="btn btn-dark" href="{book(k, lang)}" {EXT}>{E(T[lang]["book_with"][k])}</a><a class="text-link" href="{self.url(frm, "soins", lang, "#" + k)}">{E(T[lang]["prices_link"])} →</a></div></div></article>''' for k in ("maud", "mamoun"))}</div>
 </div></section>
 {self.cta(frm, lang, a["cta_h"])}'''
         self.page("approche", lang, a["title"], a["desc"], body, current="approche", image="hero-maud.jpg",
