@@ -110,7 +110,7 @@ T = {
   ],
 
   pp_h="Choisissez la personne qui vous convient",
-  pp_lead="Certaines personnes aiment un toucher plus enveloppant, d’autres plus direct ; certaines ont simplement une préférence pour l’un ou pour l’autre. L’approche reste la même, le choix vous appartient.",
+  pp_lead="Certaines personnes aiment un toucher plus enveloppant, d’autres plus direct ; certaines ont simplement une préférence pour une personnalité. Ça ne s’explique pas toujours, mais c’est un fondement essentiel : vous voulez vous sentir bien avec votre massothérapeute. La relation de confiance se façonne un massage à la fois. Découvrez-nous selon vos critères.",
   book_with={"maud": "Réserver avec Maud", "mamoun": "Réserver avec Mamoun"},
   with_maud="Avec Maud", with_mamoun="Avec Mamoun",
   book_online="Réserver en ligne",
@@ -274,7 +274,7 @@ T = {
   ],
 
   pp_h="Choose the person who feels right",
-  pp_lead="Some people like a more enveloping touch, others a more direct one; some simply prefer one of us. The approach stays the same, and the choice is yours.",
+  pp_lead="Some people like a more enveloping touch, others a more direct one; some simply prefer one personality. It can’t always be explained, but it’s essential: you want to feel good with your massage therapist. Trust is built one massage at a time. Get to know us by your own criteria.",
   book_with={"maud": "Book with Maud", "mamoun": "Book with Mamoun"},
   with_maud="With Maud", with_mamoun="With Mamoun",
   book_online="Book online",

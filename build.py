@@ -305,6 +305,7 @@ class Site:
         q2 = "".join(f'<label class="opt"><input type="radio" name="p" value="{k}"><span>{E(v)}</span></label>' for k, v in c["p"])
         return f'''<form class="chooser" data-brave='{E(json.dumps(data, ensure_ascii=False), quote=True)}'>
       <h3>{E(c["h"])}</h3>
+      <p class="ch-intro">{E(t["pp_lead"])}</p>
       <div class="ch-grid">
         <fieldset><legend>{E(c["q1"])}</legend>{q1}</fieldset>
         <fieldset><legend>{E(c["q2"])}</legend>{q2}</fieldset>

@@ -364,3 +364,5 @@ p{margin:0}
 .trust li::before{content:"✓";color:var(--accent);margin-right:8px}
 
 .home-chooser{margin-top:44px}.home-chooser .chooser{background:var(--card);margin:0}
+
+.ch-intro{color:var(--bark);max-width:70ch;margin-top:-6px}
