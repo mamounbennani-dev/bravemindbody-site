@@ -348,7 +348,7 @@ class Site:
                 for key, who, line in t["home_cards"])
             def duo_col(key):
                 p = t[key]
-                return (f'<div class="duo-col"><h3>{FULLNAME[key]}</h3><p class="role">{E(p["role"])}</p><p class="desc">{E(p["short"])}</p>'
+                return (f'<div class="duo-col"><img class="duo-face" src="{img(PORTRAIT[key])}" alt="{E(p["alt"])}" width="880" height="880" loading="lazy"><h3>{FULLNAME[key]}</h3><p class="role">{E(p["role"])}</p><p class="desc">{E(p["short"])}</p>'
                         f'<div class="btns"><a class="btn btn-dark btn-xl" href="{book(key, lang)}" {EXT}>{E(t["book_with"][key])}</a>'
                         f'<a class="text-link" href="{self.url(frm, "soins", lang, "#" + key)}">{E(t["prices_link"])} →</a></div></div>')
             return f'''<section class="hero2" id="top">
@@ -380,8 +380,8 @@ class Site:
 <section class="sand sec" id="reserver">
   <div class="wrap">
     <div class="split"><h2 class="h2">{E(t["duo_intro"]["h"])}</h2><p class="lead">{E(t["duo_intro"]["p"])}</p></div>
-    <img class="duo-img" src="{img("hero-duo.jpg")}" alt="{E(t["duo_alt"])}" width="2010" height="1336" loading="lazy">
     <div class="duo">{duo_col("maud")}{duo_col("mamoun")}</div>
+    <ul class="trust">{"".join(f"<li>{E(x)}</li>" for x in t["trust"])}</ul>
   </div>
 </section>
 
