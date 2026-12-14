@@ -370,15 +370,16 @@ class Site:
 
 <section class="sec soins-home" id="soins">
   <div class="wrap">
-    <div class="split"><h2 class="h2">{E(t["soins_h"])}</h2><p class="lead">{E(t["soins_lead"])}</p></div>
-    <nav class="soins" aria-label="{E(t["soins_h"])}">{rows}</nav>
+    <div class="split"><h2 class="h2">{E(t["expertise"]["h"])}</h2><p class="lead">{E(t["expertise"]["p"])}</p></div>
+    <p class="list-label">{E(t["soins_label"])}</p>
+    <nav class="soins" aria-label="{E(t["soins_label"])}">{rows}</nav>
     <p class="small soins-more"><a href="{TRAINING_PAGE[lang]}">{E(t["training_line"])} →</a> · <a href="{self.url(frm, "soins", lang)}">{E(t["others"])} →</a></p>
   </div>
 </section>
 
 <section class="sand sec" id="reserver">
   <div class="wrap">
-    <div class="split"><h2 class="h2">{E(t["pp_h"])}</h2><p class="lead">{E(t["pp_lead"])}</p></div>
+    <div class="split"><h2 class="h2">{E(t["duo_intro"]["h"])}</h2><p class="lead">{E(t["duo_intro"]["p"])}</p></div>
     <img class="duo-img" src="{img("hero-duo.jpg")}" alt="{E(t["duo_alt"])}" width="2010" height="1336" loading="lazy">
     <div class="duo">{duo_col("maud")}{duo_col("mamoun")}</div>
   </div>

@@ -343,3 +343,6 @@ p{margin:0}
 .statement p.st-first{font-size:clamp(24px,2.6vw,32px);line-height:1.35;color:var(--ink);text-wrap:balance}
 .statement p.st-close{font:300 italic clamp(28px,3vw,38px)/1.2 var(--serif);color:var(--accent);margin-top:8px}
 .statement .btns{justify-content:center}
+.soins-home .split{align-items:start}
+.soins-home .lead{font-size:18px;line-height:1.65}
+.list-label{font-size:13px;letter-spacing:.04em;color:var(--accent);margin:8px 0 10px}
