@@ -381,7 +381,7 @@ strong,b{font-weight:600}
 /* Pourquoi Brave: left-aligned, two columns like the other sections */
 .why-brave{background:var(--card);border-bottom:1px solid var(--line)}
 .wb-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px;align-items:start}
-.wb-head{display:flex;flex-direction:column;gap:18px;position:sticky;top:110px}
+.wb-head{display:flex;flex-direction:column;gap:18px}
 .wb-head .welcome-mark{width:88px}
 .wb-text{display:flex;flex-direction:column;gap:18px;max-width:62ch}
 .wb-text p{font-size:17px;line-height:1.7;color:var(--bark)}
