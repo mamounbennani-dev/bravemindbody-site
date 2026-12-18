@@ -479,7 +479,7 @@ dict(
   ),
 ),
 dict(
-  key="b-choisir", date="2026-12-11", img="hero-duo.jpg",
+  key="b-choisir", date="2026-12-11", img="post-duo.jpg",
   fr=dict(
     slug="maud-ou-mamoun",
     title="Maud ou Mamoun, avec qui réserver ?",

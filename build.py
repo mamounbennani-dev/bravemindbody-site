@@ -409,7 +409,7 @@ class Site:
 
 <section class="forest studio sec" id="studio">
   <div class="wrap">
-    <img src="{img("studio-room.jpg")}" alt="{E(t["st_alt"])}" loading="lazy" width="1400" height="1050">
+    <img src="{img("studio-hands.jpg")}" alt="{E(t["st_alt"])}" loading="lazy" width="1400" height="1050">
     <div class="txt">
       <h2 class="h2">{E(t["st_h"])}</h2>
       <p class="lead">{E(t["st_lead"])}</p>
