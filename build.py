@@ -10,7 +10,7 @@ Styles: src/style.css. Photos: src/img/.
 """
 import os, re, shutil, html, hashlib, json, datetime
 from content import (T, BOOK, MENU, book, CALENDLY, TRAINING_PAGE, XFIT_MAPS, MAPS, SITE,
-                     PHONE, PHONE_TEL, EMAIL_MAUD, EMAIL_MAMOUN, SITE_MAMOUN)
+                     PHONE, PHONE_TEL, EMAIL_MAUD, EMAIL_MAMOUN, SITE_MAMOUN, SITE_MAUD)
 from pages import TREATMENTS, APPROACH, FAQ_PAGE, BLOG, POSTS
 
 E = html.escape
@@ -166,7 +166,7 @@ class Site:
   <div class="wrap">
     <div class="foot-grid">
       <div><img class="foot-logo" src="{self.asset(frm, "img/logo.png")}" alt="Brave Mind Body" width="176" height="88" loading="lazy"><p class="foot-p">{E(t["ft_p"])}</p></div>
-      <div><h2>Maud Verney</h2><p class="small">{E(t["maud"]["role"])}</p><a href="mailto:{EMAIL_MAUD}">{EMAIL_MAUD}</a><a href="{book("maud", lang)}" {EXT}>{E(t["book_online"])}</a></div>
+      <div><h2>Maud Verney</h2><p class="small">{E(t["maud"]["role"])}</p><a href="mailto:{EMAIL_MAUD}">{EMAIL_MAUD}</a><a href="{book("maud", lang)}" {EXT}>{E(t["book_online"])}</a><a href="{SITE_MAUD[lang]}">{E(t["her_site"])}</a></div>
       <div><h2>Mamoun Bennani</h2><p class="small">{E(t["mamoun"]["role"])}</p><a href="mailto:{EMAIL_MAMOUN}">{EMAIL_MAMOUN}</a><a href="{book("mamoun", lang)}" {EXT}>{E(t["book_online"])}</a><a href="{SITE_MAMOUN[lang]}">mamounbennani.com</a></div>
       <div><h2>{E(t["ft_studio"])}</h2><span>Studio 101-A</span><span>{E(t["street"])}</span><span>Montréal (Québec)</span><a href="tel:{PHONE_TEL}">{PHONE}</a></div>
     </div>
@@ -269,7 +269,7 @@ class Site:
 
     def person(self, frm, lang, key):
         t = T[lang]; p = t[key]
-        site = f'<a class="text-link" href="{SITE_MAMOUN[lang]}">{E(t["his_site"])}</a>' if key == "mamoun" else ""
+        site = f'<a class="text-link" href="{SITE_MAMOUN[lang]}">{E(t["his_site"])}</a>' if key == "mamoun" else f'<a class="text-link" href="{SITE_MAUD[lang]}">{E(t["her_site"])}</a>'
         return f'''<article class="person" id="{key}">
         <img src="{self.asset(frm, "img/" + PORTRAIT[key])}" alt="{E(p["alt"])}" loading="lazy" width="880" height="880">
         <div class="person-body">

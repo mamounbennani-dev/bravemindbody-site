@@ -11,6 +11,7 @@ PHONE_TEL = "+14388682805"
 EMAIL_MAUD = "maud.kcl.verney@gmail.com"
 EMAIL_MAMOUN = "mamounbennani@gmail.com"
 SITE_MAMOUN = {"fr": "https://www.mamounbennani.com/fr/", "en": "https://www.mamounbennani.com/"}
+SITE_MAUD = {"fr": "https://mamounbennani-dev.github.io/maud-site/", "en": "https://mamounbennani-dev.github.io/maud-site/en/"}
 MAPS = "https://www.google.com/maps/search/?api=1&query=350+boulevard+Saint-Joseph+E+Montr%C3%A9al+QC"
 
 # GOrendezvous (online booking) — one link per practitioner, plus the whole studio
@@ -114,7 +115,7 @@ T = {
   book_with={"maud": "Réserver avec Maud", "mamoun": "Réserver avec Mamoun"},
   with_maud="Avec Maud", with_mamoun="Avec Mamoun",
   book_online="Réserver en ligne",
-  her_site="", his_site="Son site",
+  her_site="Son site", his_site="Son site",
   menu_label="Choisissez votre soin. Chaque durée ouvre directement la réservation.",
   all_slots="Toutes ses disponibilités",
   book_bar="Réserver",
@@ -278,7 +279,7 @@ T = {
   book_with={"maud": "Book with Maud", "mamoun": "Book with Mamoun"},
   with_maud="With Maud", with_mamoun="With Mamoun",
   book_online="Book online",
-  her_site="", his_site="His site",
+  her_site="Her site", his_site="His site",
   menu_label="Choose your treatment. Each length opens the booking directly.",
   all_slots="All her availability",
   book_bar="Book",
