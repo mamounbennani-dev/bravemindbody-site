@@ -12,7 +12,7 @@ for the booking links. A paragraph given as ("ul", [...]) becomes a bulleted lis
 TREATMENTS = [
 dict(
   key="t-profonds", who=["maud", "mamoun"], menu={"maud": [1, 0], "mamoun": [0]},
-  img="band-mamoun-back-v2.jpg", img_w=1040, img_h=1300,
+  img="page-profond.jpg", img_w=1040, img_h=1300,
   fr=dict(
     slug="massage-tissus-profonds-montreal",
     nav="Tissus profonds",
@@ -20,7 +20,7 @@ dict(
     desc="Massage des tissus profonds par Maud Verney et Mamoun Bennani, massothérapeutes RMPQ, près du métro Laurier. Pour les tensions qui reviennent.",
     h1="Massage en profondeur",
     lead="Pour les tensions qui s’installent et qui reviennent. On prend le temps d’aller là où ça coince, à votre rythme, et on vous explique ce qu’on fait.",
-    alt="Mamoun travaille en profondeur le haut du dos d’un client",
+    alt="Les deux mains de Mamoun travaillent le haut du dos d’un client",
     sections=[
       ("Pour qui", [
         "Le massage des tissus profonds s’adresse aux personnes qui vivent avec des tensions qui ne partent pas. Le cou et les épaules après des journées à l’ordinateur, le bas du dos qui se raidit, les hanches qui tirent, les jambes lourdes après l’entraînement.",
@@ -51,7 +51,7 @@ dict(
     desc="Deep tissue massage by Maud Verney and Mamoun Bennani, registered massage therapists, near Laurier metro. For tension that keeps coming back.",
     h1="Deep tissue massage",
     lead="For tension that settles in and keeps coming back. We take the time to go where it’s stuck, at your pace, and we explain what we’re doing.",
-    alt="Mamoun doing deep work on a client’s upper back",
+    alt="Mamoun’s hands working deep into a client’s upper back",
     sections=[
       ("Who it’s for", [
         "Deep tissue massage is for people living with tension that doesn’t go away. Neck and shoulders after long days at a computer, a lower back that stiffens, tight hips, heavy legs after training.",
@@ -78,7 +78,7 @@ dict(
 ),
 dict(
   key="t-myofascial", who=["maud", "mamoun"], menu={"maud": [0], "mamoun": [0]},
-  img="band-maud-hands-v2.jpg", img_w=1040, img_h=1300,
+  img="page-myo.jpg", img_w=1040, img_h=1300,
   fr=dict(
     slug="relachement-myofascial-montreal",
     nav="Relâchement myofascial",
@@ -86,7 +86,7 @@ dict(
     desc="Relâchement myofascial, fascias et points gâchettes avec Maud Verney et Mamoun Bennani, massothérapeutes RMPQ, dans le Plateau. Ventouses avec Maud.",
     h1="Relâchement myofascial",
     lead="Un travail lent et précis sur les fascias, ces enveloppes qui relient tout le corps. Pour retrouver de l’espace là où tout semble collé.",
-    alt="Les mains de Maud posées sur le ventre d’une cliente",
+    alt="Maud pose des ventouses sur le dos d’une cliente",
     sections=[
       ("Les fascias, c’est quoi ?", [
         "Les fascias sont des tissus conjonctifs qui enveloppent les muscles, les organes et les articulations, comme une toile continue d’un bout à l’autre du corps. Avec le stress, les blessures, l’immobilité ou les gestes répétitifs, cette toile peut perdre de sa souplesse. On le ressent comme une raideur diffuse, une zone « collée » ou une tension qui tire ailleurs que là où elle a commencé.",
@@ -114,7 +114,7 @@ dict(
     desc="Myofascial release, fascia and trigger point work with Maud Verney and Mamoun Bennani, registered massage therapists, in the Plateau. Cupping with Maud.",
     h1="Myofascial release",
     lead="Slow, precise work on the fascia, the layers that connect the whole body. To find space again where everything feels stuck together.",
-    alt="Maud’s hands resting on a client’s abdomen",
+    alt="Maud placing cups on a client’s back",
     sections=[
       ("What is fascia?", [
         "Fascia is connective tissue that wraps the muscles, organs and joints, like a continuous web from one end of the body to the other. With stress, injuries, stillness or repetitive movements, this web can lose its flexibility. You feel it as a diffuse stiffness, an area that feels “glued”, or tension that pulls somewhere other than where it started.",
@@ -245,7 +245,7 @@ dict(
 dict(
   key="t-nerveux", who=["maud", "mamoun"], menu={"maud": [], "mamoun": [0]},
   extra=[("maud", {"fr": "Système nerveux apaisé · 90 min", "en": "Settled nervous system · 90 min"}, {"fr": "170 $", "en": "$170"})],
-  img="band-maud-neck-v2.jpg", img_w=1040, img_h=1300,
+  img="page-nerveux.jpg", img_w=1040, img_h=1300,
   fr=dict(
     slug="massage-systeme-nerveux-montreal",
     nav="Système nerveux",
@@ -387,7 +387,7 @@ BLOG = {
 
 POSTS = [
 dict(
-  key="b-heure", date="2026-12-11", img="post-maud-hands-v2.jpg",
+  key="b-heure", date="2026-12-11", img="post-maud-hands-v3.jpg",
   fr=dict(
     slug="une-heure-par-mois",
     title="Une heure de massage par mois. Et les autres heures ?",

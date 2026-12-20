@@ -20,8 +20,8 @@ TODAY = datetime.date.today().isoformat()
 EXT = 'target="_blank" rel="noopener"'
 TREAT = {t["key"]: t for t in TREATMENTS}
 PORTRAIT = {"maud": "maud-portrait-v3.jpg", "mamoun": "mamoun-portrait-v2.jpg"}
-WORK = {"maud": "hero-maud-v2.jpg", "mamoun": "band-mamoun-back-v2.jpg"}
-WORK_ALT = {"fr": {"maud": "Maud masse le dos d’une cliente allongée", "mamoun": "Mamoun travaille le dos d’un client en profondeur"}, "en": {"maud": "Maud massaging a client’s back", "mamoun": "Mamoun working deep into a client’s back"}}
+WORK = {"maud": "work-maud.jpg", "mamoun": "work-mamoun.jpg"}
+WORK_ALT = {"fr": {"maud": "Maud travaille le dos d’une cliente avec l’avant-bras", "mamoun": "Mamoun masse le dos d’un client dans la lumière chaude du studio"}, "en": {"maud": "Maud working on a client’s back with her forearm", "mamoun": "Mamoun giving a back massage in the warm light of the studio"}}
 FULLNAME = {"maud": "Maud Verney", "mamoun": "Mamoun Bennani"}
 MONTHS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
