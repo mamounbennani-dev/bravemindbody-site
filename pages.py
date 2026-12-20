@@ -12,7 +12,7 @@ for the booking links. A paragraph given as ("ul", [...]) becomes a bulleted lis
 TREATMENTS = [
 dict(
   key="t-profonds", who=["maud", "mamoun"], menu={"maud": [1, 0], "mamoun": [0]},
-  img="band-mamoun-back.jpg", img_w=1040, img_h=1300,
+  img="band-mamoun-back-v2.jpg", img_w=1040, img_h=1300,
   fr=dict(
     slug="massage-tissus-profonds-montreal",
     nav="Tissus profonds",
@@ -78,7 +78,7 @@ dict(
 ),
 dict(
   key="t-myofascial", who=["maud", "mamoun"], menu={"maud": [0], "mamoun": [0]},
-  img="band-maud-hands.jpg", img_w=1040, img_h=1300,
+  img="band-maud-hands-v2.jpg", img_w=1040, img_h=1300,
   fr=dict(
     slug="relachement-myofascial-montreal",
     nav="Relâchement myofascial",
@@ -138,7 +138,7 @@ dict(
 ),
 dict(
   key="t-prenatal", who=["maud"], menu={"maud": [2]},
-  img="maud-portrait.jpg", img_w=880, img_h=880,
+  img="maud-portrait-v2.jpg", img_w=880, img_h=880,
   fr=dict(
     slug="massage-prenatal-montreal",
     nav="Massage prénatal",
@@ -192,7 +192,7 @@ dict(
 ),
 dict(
   key="t-thai", who=["mamoun"], menu={"mamoun": [1]},
-  img="band-mamoun-stretch.jpg", img_w=1040, img_h=1300,
+  img="band-mamoun-stretch-v2.jpg", img_w=1040, img_h=1300,
   fr=dict(
     slug="massage-thai-etirements-montreal",
     nav="Thaï et étirements",
@@ -245,7 +245,7 @@ dict(
 dict(
   key="t-nerveux", who=["maud", "mamoun"], menu={"maud": [], "mamoun": [0]},
   extra=[("maud", {"fr": "Système nerveux apaisé · 90 min", "en": "Settled nervous system · 90 min"}, {"fr": "170 $", "en": "$170"})],
-  img="band-maud-neck.jpg", img_w=1040, img_h=1300,
+  img="band-maud-neck-v2.jpg", img_w=1040, img_h=1300,
   fr=dict(
     slug="massage-systeme-nerveux-montreal",
     nav="Système nerveux",
@@ -387,7 +387,7 @@ BLOG = {
 
 POSTS = [
 dict(
-  key="b-heure", date="2026-12-11", img="post-maud-hands.jpg",
+  key="b-heure", date="2026-12-11", img="post-maud-hands-v2.jpg",
   fr=dict(
     slug="une-heure-par-mois",
     title="Une heure de massage par mois. Et les autres heures ?",
@@ -430,7 +430,7 @@ dict(
   ),
 ),
 dict(
-  key="b-inconfort", date="2026-12-11", img="post-maud-neck.jpg",
+  key="b-inconfort", date="2026-12-11", img="post-maud-neck-v2.jpg",
   fr=dict(
     slug="inconfort-ou-douleur",
     title="Inconfort ou douleur, faire la différence pendant un massage en profondeur",

@@ -19,8 +19,8 @@ CSSV = hashlib.sha1(open("src/style.css", "rb").read()).hexdigest()[:8]
 TODAY = datetime.date.today().isoformat()
 EXT = 'target="_blank" rel="noopener"'
 TREAT = {t["key"]: t for t in TREATMENTS}
-PORTRAIT = {"maud": "maud-portrait.jpg", "mamoun": "mamoun-portrait.jpg"}
-WORK = {"maud": "hero-maud.jpg", "mamoun": "band-mamoun-back.jpg"}
+PORTRAIT = {"maud": "maud-portrait-v2.jpg", "mamoun": "mamoun-portrait-v2.jpg"}
+WORK = {"maud": "hero-maud-v2.jpg", "mamoun": "band-mamoun-back-v2.jpg"}
 WORK_ALT = {"fr": {"maud": "Maud masse le dos d’une cliente allongée", "mamoun": "Mamoun travaille le dos d’un client en profondeur"}, "en": {"maud": "Maud massaging a client’s back", "mamoun": "Mamoun working deep into a client’s back"}}
 FULLNAME = {"maud": "Maud Verney", "mamoun": "Mamoun Bennani"}
 MONTHS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
@@ -409,7 +409,7 @@ class Site:
 
 <section class="forest studio sec" id="studio">
   <div class="wrap">
-    <img src="{img("studio-hands.jpg")}" alt="{E(t["st_alt"])}" loading="lazy" width="1400" height="1050">
+    <img src="{img("studio-hands-v2.jpg")}" alt="{E(t["st_alt"])}" loading="lazy" width="1400" height="1050">
     <div class="txt">
       <h2 class="h2">{E(t["st_h"])}</h2>
       <p class="lead">{E(t["st_lead"])}</p>
@@ -504,7 +504,7 @@ class Site:
     <h1 class="h1">{E(a["h1"])}</h1>
     <p class="lead">{E(a["lead"])}</p>
   </div>
-  <img class="ph-img ph-wide" src="{self.asset(frm, "img/hero-maud.jpg")}" alt="" width="1344" height="896">
+  <img class="ph-img ph-wide" src="{self.asset(frm, "img/hero-maud-v2.jpg")}" alt="" width="1344" height="896">
 </div></section>
 <section class="sec tight"><div class="wrap"><div class="prose prose-center">{self.blocks(frm, lang, a["sections"])}</div></div></section>
 <section class="sand sec" id="equipe"><div class="wrap">
@@ -514,7 +514,7 @@ class Site:
     <div class="btns"><a class="btn btn-dark" href="{book(k, lang)}" {EXT}>{E(T[lang]["book_with"][k])}</a><a class="text-link" href="{self.url(frm, "soins", lang, "#" + k)}">{E(T[lang]["prices_link"])} →</a></div></div></article>''' for k in ("maud", "mamoun"))}</div>
 </div></section>
 {self.cta(frm, lang, a["cta_h"])}'''
-        self.page("approche", lang, a["title"], a["desc"], body, current="approche", image="hero-maud.jpg",
+        self.page("approche", lang, a["title"], a["desc"], body, current="approche", image="hero-maud-v2.jpg",
                   ld=[self.crumbs_ld(lang, [("approche", a["nav"])])])
 
     def faq(self, lang):

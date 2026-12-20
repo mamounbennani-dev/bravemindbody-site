@@ -140,8 +140,8 @@ T = {
   ),
 
   photos_label="Au studio",
-  photos=[("band-maud-neck.jpg", "Les mains de Maud travaillent la nuque d’une cliente"), ("band-mamoun-back.jpg", "Mamoun travaille le dos d’un client en profondeur"),
-          ("band-maud-hands.jpg", "Les mains de Maud posées sur le ventre d’une cliente"), ("band-mamoun-stretch.jpg", "Mamoun guide un étirement de l’épaule")],
+  photos=[("band-maud-neck-v2.jpg", "Les mains de Maud travaillent la nuque d’une cliente"), ("band-mamoun-back-v2.jpg", "Mamoun travaille le dos d’un client en profondeur"),
+          ("band-maud-hands-v2.jpg", "La main de Maud relâche l’épaule d’un client"), ("band-mamoun-stretch-v2.jpg", "Mamoun guide un étirement de l’épaule")],
 
   sv_h="Les soins",
   sv_lead="Chaque séance est faite sur mesure. Reçus d’assurance pour tous les massages.",
@@ -169,7 +169,7 @@ T = {
 
   st_h="Un cocon de paix",
   st_lead="Notre studio, c’est aussi une part de notre offre. Un lieu chaleureux, paisible, réconfortant, mais surtout neutre. Pour que vous arriviez avec qui vous êtes, et que vous preniez place, comme si vous étiez chez vous. Aromathérapie, matelas chauffant, lumière douce, couvertures, tapis de sol. Tout ce qu’il faut pour soutenir notre écoute bienveillante.",
-  st_alt="Les mains de Maud posées sur le dos d’une cliente pendant un massage",
+  st_alt="Des mains relâchent les muscles autour de l’omoplate pendant un massage",
   street="350, boul. Saint-Joseph E",
   facts=[("Adresse", "Studio 101-A, 350, boul. Saint-Joseph E, Montréal"), ("Métro", "Laurier (ligne orange), à 4 minutes à pied"),
          ("Stationnement", "Difficile dans le Plateau, le métro ou le vélo sont plus simples"), ("Entraînement", "Chez X-Fit, 3863, boul. Saint-Laurent, studio 201, accessible en fauteuil roulant (le studio de massage ne l’est pas)")],
@@ -304,8 +304,8 @@ T = {
   ),
 
   photos_label="At the studio",
-  photos=[("band-maud-neck.jpg", "Maud’s hands working on a client’s neck"), ("band-mamoun-back.jpg", "Mamoun doing deep work on a client’s back"),
-          ("band-maud-hands.jpg", "Maud’s hands resting on a client’s abdomen"), ("band-mamoun-stretch.jpg", "Mamoun guiding a shoulder stretch")],
+  photos=[("band-maud-neck-v2.jpg", "Maud’s hands working on a client’s neck"), ("band-mamoun-back-v2.jpg", "Mamoun doing deep work on a client’s back"),
+          ("band-maud-hands-v2.jpg", "Maud’s hand releasing a client’s shoulder"), ("band-mamoun-stretch-v2.jpg", "Mamoun guiding a shoulder stretch")],
 
   sv_h="Treatments",
   sv_lead="Every session is tailored to you. Insurance receipts for all massages.",
@@ -333,7 +333,7 @@ T = {
 
   st_h="A cocoon of calm",
   st_lead="Our studio is part of what we offer. A warm, peaceful, comforting place, and above all a neutral one. So you can arrive as you are and settle in, as if you were at home. Aromatherapy, a heated table pad, soft light, blankets, floor mats. Everything we need to support the care and attention we give you.",
-  st_alt="Maud’s hands resting on a client’s back during a massage",
+  st_alt="Hands releasing the muscles around the shoulder blade during a massage",
   street="350 boulevard Saint-Joseph E",
   facts=[("Address", "Studio 101-A, 350 boulevard Saint-Joseph E, Montréal"), ("Metro", "Laurier (orange line), a 4-minute walk"),
          ("Parking", "Hard to find in the Plateau. The metro or a bike is easier"), ("Training", "At X-Fit, 3863 boulevard Saint-Laurent, studio 201: wheelchair accessible (the massage studio isn’t)")],
