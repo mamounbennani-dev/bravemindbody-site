@@ -369,8 +369,8 @@ class Site:
     </div>
   </div>
   <div class="h2-faces">
-    <img class="f-maud" src="{img(PORTRAIT["maud"])}" alt="{E(t["maud"]["alt"])}" width="880" height="880" fetchpriority="high">
-    <img class="f-mamoun" src="{img(PORTRAIT["mamoun"])}" alt="{E(t["mamoun"]["alt"])}" width="880" height="880" fetchpriority="high">
+    <img class="f-maud" src="{img("hero-face-maud.jpg")}" alt="{E(t["maud"]["alt"])}" width="900" height="1500" fetchpriority="high">
+    <img class="f-mamoun" src="{img("hero-face-mamoun.jpg")}" alt="{E(t["mamoun"]["alt"])}" width="900" height="1500" fetchpriority="high">
   </div>
 </section>
 
