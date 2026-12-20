@@ -127,7 +127,7 @@ T = {
     prices=[("30 min", "75 $"), ("60 min", "120 $"), ("75 min", "150 $"), ("90 min", "170 $")],
     price_note="Massage thérapeutique, tissus profonds ou prénatal.",
     short="La précision du toucher, entre douceur et profondeur. Spécialiste du relâchement myofascial, elle offre aussi le massage prénatal et les ventouses.",
-    alt="Portrait de Maud Verney, souriante, devant des plantes",
+    alt="Portrait de Maud Verney, souriante, au studio",
   ),
   mamoun=dict(
     role="Massothérapeute (RMPQ) et entraîneur certifié (NSCA)",
@@ -291,7 +291,7 @@ T = {
     prices=[("30 min", "$75"), ("60 min", "$120"), ("75 min", "$150"), ("90 min", "$170")],
     price_note="Therapeutic, deep tissue or prenatal massage.",
     short="Precise touch, between gentleness and depth. A specialist in myofascial release; prenatal massage and cupping.",
-    alt="Portrait of Maud Verney smiling in front of plants",
+    alt="Portrait of Maud Verney smiling in the studio",
   ),
   mamoun=dict(
     role="Registered massage therapist (RMPQ) and certified trainer (NSCA)",
