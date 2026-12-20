@@ -138,7 +138,7 @@ dict(
 ),
 dict(
   key="t-prenatal", who=["maud"], menu={"maud": [2]},
-  img="maud-portrait-v2.jpg", img_w=880, img_h=880,
+  img="maud-portrait-v3.jpg", img_w=880, img_h=880,
   fr=dict(
     slug="massage-prenatal-montreal",
     nav="Massage prénatal",

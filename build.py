@@ -19,7 +19,7 @@ CSSV = hashlib.sha1(open("src/style.css", "rb").read()).hexdigest()[:8]
 TODAY = datetime.date.today().isoformat()
 EXT = 'target="_blank" rel="noopener"'
 TREAT = {t["key"]: t for t in TREATMENTS}
-PORTRAIT = {"maud": "maud-portrait-v2.jpg", "mamoun": "mamoun-portrait-v2.jpg"}
+PORTRAIT = {"maud": "maud-portrait-v3.jpg", "mamoun": "mamoun-portrait-v2.jpg"}
 WORK = {"maud": "hero-maud-v2.jpg", "mamoun": "band-mamoun-back-v2.jpg"}
 WORK_ALT = {"fr": {"maud": "Maud masse le dos d’une cliente allongée", "mamoun": "Mamoun travaille le dos d’un client en profondeur"}, "en": {"maud": "Maud massaging a client’s back", "mamoun": "Mamoun working deep into a client’s back"}}
 FULLNAME = {"maud": "Maud Verney", "mamoun": "Mamoun Bennani"}
