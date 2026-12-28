@@ -77,6 +77,16 @@
 </div>
 <script>
 {
+  // counts clicks on booking and contact links (no cookies, no personal data)
+  const kind = (a) => { const h = a.getAttribute('href') || '';
+    if (/gorendezvous/i.test(h)) return /4127156/.test(h) ? 'book_maud' : /150102/.test(h) ? 'book_mamoun' : 'book_studio';
+    if (/^tel:/i.test(h)) return 'call'; if (/^mailto:/i.test(h)) return 'email';
+    if (/google\.[a-z.]+\/maps|maps\.app|maps\.google/i.test(h)) return 'directions';
+    if (/mamounbennani\.com.*(entrainement|personal-training)/i.test(h)) return 'training';
+    if (/mamounbennani\.com/i.test(h)) return 'mamoun_site'; return ''; };
+  const sendEv = (k) => { try { const body = JSON.stringify({k, p: location.pathname}); if (navigator.sendBeacon) navigator.sendBeacon('/__e', new Blob([body], {type: 'application/json'})); else fetch('/__e', {method: 'POST', body, keepalive: true, headers: {'content-type': 'application/json'}}); } catch (e) {} };
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a) { const k = kind(a); if (k) sendEv(k); } }, true);
+  document.addEventListener('submit', e => { const f = e.target; if (f && f.matches) sendEv(f.matches('form.chooser') ? 'chooser' : 'contact_form'); }, true);
   const b = document.querySelector('.menu-btn'), n = document.getElementById('nav');
   if (b && n) {
     b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); });

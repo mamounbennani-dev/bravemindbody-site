@@ -13,8 +13,46 @@ const OLD_PAGES = {
   "/general-9": "/blogue/",
 };
 
+// 4. Counts visits and booking clicks (no cookies, no personal data) and sends them to
+//    Mamoun's coach area, where they show at app.mamounbennani.com/coach/stats?site=brave.
+const STATS_URL = "https://app.mamounbennani.com/__site", STATS_KEY = "bv-7Qm2xK9pLr4tWz6N";
+const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|curl|wget|python|headless|lighthouse|pingdom|uptime|monitor/i;
+const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto" });
+async function visitorId(request, day) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(day + "|" + (request.headers.get("cf-connecting-ip") || "") + "|" + (request.headers.get("user-agent") || "") + "|brave-site"));
+  return [...new Uint8Array(buf)].slice(0, 8).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+function source(request, url) {
+  const utm = url.searchParams.get("utm_source"); if (utm) return utm.toLowerCase().slice(0, 40);
+  const ref = request.headers.get("referer") || ""; if (!ref) return "direct";
+  try {
+    const h = new URL(ref).hostname.replace(/^www\./, "");
+    if (h.endsWith("bravemindbody.com")) return "internal";
+    if (/google\./.test(h)) return "google"; if (/instagram/.test(h)) return "instagram"; if (/facebook|fb\./.test(h)) return "facebook";
+    if (/bing\./.test(h)) return "bing"; if (/mamounbennani/.test(h)) return "mamounbennani.com"; if (/gorendezvous/.test(h)) return "gorendezvous";
+    return h.slice(0, 40);
+  } catch { return "other"; }
+}
+function isPageView(request, url) {
+  if (request.method !== "GET" || !/text\/html/.test(request.headers.get("accept") || "") || BOT.test(request.headers.get("user-agent") || "")) return false;
+  return !/\.[a-z0-9]{2,5}$/i.test(url.pathname) || url.pathname.endsWith(".html");
+}
+async function send(body) {
+  try { await fetch(STATS_URL, { method: "POST", headers: { "content-type": "application/json", "x-key": STATS_KEY }, body: JSON.stringify(body) }); } catch (e) {}
+}
+async function logVisit(request, url) {
+  const day = today(), cf = request.cf || {}, ua = request.headers.get("user-agent") || "";
+  const path = url.pathname.replace(/\.html$/, "").replace(/\/+$/, "") || "/";
+  await send({ t: "v", day, path, src: source(request, url), country: cf.country || "", city: cf.city || "", device: /mobile|iphone|android/i.test(ua) ? "mobile" : /ipad|tablet/i.test(ua) ? "tablet" : "desktop", lang: path.startsWith("/en") ? "en" : "fr", vid: await visitorId(request, day) });
+}
+async function logEvent(request) {
+  if (BOT.test(request.headers.get("user-agent") || "")) return;
+  const b = await request.json().catch(() => ({})), kind = String(b.k || "").replace(/[^a-z_]/g, "").slice(0, 30); if (!kind) return;
+  const day = today(); await send({ t: "e", day, kind, path: String(b.p || "").slice(0, 120), vid: await visitorId(request, day) });
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     // Old Wix language subdomains
     if (url.hostname === "en.bravemindbody.com") return Response.redirect("https://www.bravemindbody.com/en/", 301);
@@ -28,6 +66,8 @@ export default {
     const to = OLD_PAGES[path] || OLD_PAGES[path.toLowerCase()];
     if (to) return Response.redirect(url.origin + to, 301);
     if (path.startsWith("/post/") || path.startsWith("/blog/")) return Response.redirect(url.origin + "/blogue/", 301);
+    if (url.pathname === "/__e" && request.method === "POST") { ctx.waitUntil(logEvent(request)); return new Response(null, { status: 204 }); }
+    if (isPageView(request, url)) ctx.waitUntil(logVisit(request, url));
     return env.ASSETS.fetch(request);
   },
 };
