@@ -522,3 +522,212 @@ dict(
   ),
 ),
 ]
+
+
+# ------------------------------------------------------------------ pages by problem
+# People search by what they feel ("mal de dos"), not by technique. One page per problem,
+# written for the Brave studio (both therapists), in French first.
+CONDITIONS = [
+dict(key="c-dos", who=["maud", "mamoun"], menu={"maud": [0, 1], "mamoun": [0]},
+     img="band-mamoun-back-v2.jpg", img_w=1040, img_h=1300,
+     fr=dict(slug="massotherapie-mal-de-dos-montreal", nav="Mal de dos",
+        title="Massothérapie pour le mal de dos, Plateau-Mont-Royal | Brave",
+        desc="Mal de dos qui revient ? Massothérapie en profondeur avec Maud Verney et Mamoun Bennani (RMPQ), dans le Plateau-Mont-Royal à Montréal. Reçus d’assurance.",
+        h1="Massothérapie pour le mal de dos",
+        lead="Le bas du dos qui se bloque, le milieu du dos qui brûle en fin de journée, une raideur qui ne part plus le matin. On prend le temps de trouver d’où ça vient, puis on travaille en profondeur, lentement.",
+        alt="Mamoun travaille le dos d’un client allongé",
+        sections=[
+          ("Ce que l’on voit souvent", [
+            "La plupart des maux de dos qu’on reçoit au studio ne viennent pas d’un seul endroit. Le bas du dos travaille souvent pour des hanches raides, des fessiers qui ne font plus leur part, ou une respiration qui se fait toute dans le haut du corps.",
+            ("ul", ["Bas du dos raide ou qui « barre » après être resté assis",
+                    "Tension entre les omoplates en fin de journée",
+                    "Dos qui tire après le sport, le jardinage ou un déménagement",
+                    "Douleur qui revient par vagues depuis des mois"])]),
+          ("Comment on travaille", [
+            "On commence par vous écouter. Depuis quand, ce qui aggrave, ce qui soulage, ce que vous faites de vos journées. Puis on regarde comment vous bougez.",
+            "Ensuite on travaille les tissus en profondeur, couche après couche, autour du dos mais aussi aux hanches, aux fessiers et parfois aux jambes. On reste là où c’est tendu, à votre rythme. La pression se règle avec vous, en tout temps."]),
+          ("Entre les séances", [
+            "Le dos change surtout dans la semaine, pas sur la table. Vous repartez avec une ou deux choses simples, un mouvement pour les hanches, une pause dans la journée, parfois un exercice de renforcement. C’est ce que nous appelons {link:approche}.",
+            "Si la douleur descend dans une jambe, s’accompagne d’engourdissements ou est apparue après une chute, consultez d’abord un médecin. On travaille volontiers en complément."]),
+        ],
+        faq=[
+          ("Combien de séances pour un mal de dos ?", "Pour un dos qui fait mal depuis longtemps, on propose souvent deux ou trois séances à deux ou trois semaines d’intervalle, puis on espace. On fait le point ensemble après la première."),
+          ("Massage en profondeur ou plus doux ?", "Ça dépend de votre dos et de votre système nerveux du moment. Un dos très irrité répond parfois mieux à un travail plus enveloppant au début. On ajuste à chaque séance."),
+          ("Est-ce couvert par mon assurance ?", "Nous sommes tous les deux membres de la RMPQ et remettons un reçu après chaque massage. La couverture dépend de votre régime, alors vérifiez le montant prévu pour la massothérapie."),
+        ]),
+     en=dict(slug="massage-back-pain-montreal", nav="Back pain",
+        title="Massage therapy for back pain, Plateau-Mont-Royal | Brave",
+        desc="Back pain that keeps coming back? Deep, slow massage therapy with Maud Verney and Mamoun Bennani (RMPQ) in the Plateau-Mont-Royal, Montréal. Insurance receipts.",
+        h1="Massage therapy for back pain",
+        lead="A lower back that locks up, a mid back that burns by the end of the day, stiffness that won’t leave in the morning. We take the time to find where it comes from, then work deep and slowly.",
+        alt="Mamoun working on a client’s back",
+        sections=[
+          ("What we often see", [
+            "Most back pain we see in the studio doesn’t come from one spot. The lower back often works for stiff hips, glutes that no longer do their share, or breathing that happens only in the upper body.",
+            ("ul", ["A stiff lower back that seizes after sitting",
+                    "Tension between the shoulder blades at the end of the day",
+                    "A back that pulls after sport, gardening or a move",
+                    "Pain that comes back in waves for months"])]),
+          ("How we work", [
+            "We start by listening. How long, what makes it worse, what helps, what your days look like. Then we look at how you move.",
+            "Then we work the tissue in depth, layer by layer, around the back but also the hips, glutes and sometimes the legs. We stay where it’s tight, at your pace. You set the pressure with us, at any time."]),
+          ("Between sessions", [
+            "A back changes mostly during the week, not on the table. You leave with one or two simple things, a hip movement, a break in your day, sometimes a strengthening exercise. It’s what we call {link:approche}.",
+            "If the pain travels down a leg, comes with numbness or started after a fall, see a doctor first. We’re happy to work alongside them."]),
+        ],
+        faq=[
+          ("How many sessions for back pain?", "For a back that has hurt for a long time, we often suggest two or three sessions two or three weeks apart, then spacing them out. We’ll talk it over after the first one."),
+          ("Deep or gentler massage?", "It depends on your back and on your nervous system that day. A very irritated back sometimes responds better to more enveloping work at first. We adjust every session."),
+          ("Is it covered by my insurance?", "We’re both members of the RMPQ and give a receipt after every massage. Coverage depends on your plan, so check the amount set for massage therapy."),
+        ])),
+dict(key="c-nuque", who=["maud", "mamoun"], menu={"maud": [0, 1], "mamoun": [0]},
+     img="band-maud-neck-v2.jpg", img_w=1040, img_h=1300,
+     fr=dict(slug="massotherapie-nuque-epaules-montreal", nav="Nuque et épaules",
+        title="Massage nuque et épaules, Plateau-Mont-Royal, Montréal | Brave",
+        desc="Nuque raide, épaules remontées, tensions du travail à l’ordinateur. Massothérapie avec Maud Verney et Mamoun Bennani (RMPQ) dans le Plateau. Reçus d’assurance.",
+        h1="Nuque et épaules tendues",
+        lead="Les épaules qui remontent vers les oreilles, la nuque qui craque quand vous tournez la tête, une barre entre les omoplates après une journée à l’écran. C’est ce qu’on traite le plus souvent au studio.",
+        alt="Les mains de Maud travaillent la nuque d’une cliente",
+        sections=[
+          ("D’où ça vient", [
+            "La tête pèse lourd quand elle avance vers l’écran. Les muscles du cou et du haut du dos la retiennent toute la journée, souvent sans qu’on s’en rende compte. Ajoutez le stress, une respiration courte et la mâchoire serrée, et la tension s’installe.",
+            ("ul", ["Travail de bureau ou à l’ordinateur portable",
+                    "Téléphone tenu longtemps, tête penchée",
+                    "Stress qui se loge dans les épaules",
+                    "Sommeil sur le ventre ou oreiller inadapté"])]),
+          ("Ce qu’on fait pendant la séance", [
+            "On travaille lentement la nuque, les trapèzes, le haut du dos, l’avant des épaules et la poitrine, qui tire souvent les épaules vers l’avant. Le relâchement myofascial et le travail des points gâchettes aident là où ça coince depuis longtemps.",
+            "On vérifie aussi la mâchoire et la respiration. Quand le souffle descend dans le ventre, les épaules peuvent enfin redescendre."]),
+          ("Pour que ça tienne", [
+            "Un bon massage relâche beaucoup, mais votre poste de travail reste le même lundi matin. On vous montre un ou deux gestes à faire dans la journée, sans matériel, et on regarde ensemble ce qui peut changer dans vos habitudes. C’est ce que nous appelons {link:approche}."]),
+        ],
+        faq=[
+          ("60 minutes, c’est assez pour la nuque et les épaules ?", "Oui, 60 minutes suffisent pour bien travailler la nuque, les épaules et le haut du dos. Choisissez 90 minutes si d’autres zones demandent aussi de l’attention."),
+          ("Vous travaillez aussi les maux de tête ?", "Souvent, oui. Beaucoup de maux de tête de tension viennent de la nuque et de la mâchoire. Voyez notre page sur {link:c-tete}."),
+          ("Est-ce que ça peut faire mal ?", "Certaines zones sont sensibles, c’est normal. Mais vous gardez le contrôle de la pression, et on ajuste dès que vous le demandez."),
+        ]),
+     en=dict(slug="massage-neck-shoulders-montreal", nav="Neck and shoulders",
+        title="Neck and shoulder massage, Plateau-Mont-Royal, Montréal | Brave",
+        desc="Stiff neck, raised shoulders, tension from computer work. Massage therapy with Maud Verney and Mamoun Bennani (RMPQ) in the Plateau. Insurance receipts.",
+        h1="Neck and shoulder tension",
+        lead="Shoulders creeping up to your ears, a neck that cracks when you turn your head, a bar between the shoulder blades after a day at the screen. It’s what we treat most often in the studio.",
+        alt="Maud’s hands working on a client’s neck",
+        sections=[
+          ("Where it comes from", [
+            "The head gets heavy as it moves toward the screen. The neck and upper back muscles hold it all day, often without you noticing. Add stress, short breathing and a clenched jaw, and tension sets in.",
+            ("ul", ["Office or laptop work",
+                    "Long phone use with the head tilted down",
+                    "Stress that settles in the shoulders",
+                    "Sleeping on your stomach or the wrong pillow"])]),
+          ("What we do in the session", [
+            "We slowly work the neck, the trapezius, the upper back, the front of the shoulders and the chest, which often pulls the shoulders forward. Myofascial release and trigger point work help where it has been stuck for a long time.",
+            "We also check the jaw and the breath. When breathing drops into the belly, the shoulders can finally come down."]),
+          ("Making it last", [
+            "A good massage releases a lot, but your desk is the same on Monday morning. We show you one or two things to do during the day, with no equipment, and look together at what can change in your habits. It’s what we call {link:approche}."]),
+        ],
+        faq=[
+          ("Is 60 minutes enough for neck and shoulders?", "Yes, 60 minutes is enough to work the neck, shoulders and upper back well. Choose 90 minutes if other areas need attention too."),
+          ("Do you also help with headaches?", "Often, yes. Many tension headaches come from the neck and jaw. See our page on {link:c-tete}."),
+          ("Can it hurt?", "Some areas are tender, which is normal. But you stay in control of the pressure, and we adjust as soon as you ask."),
+        ])),
+dict(key="c-tete", who=["maud", "mamoun"], menu={"maud": [0], "mamoun": [0]},
+     img="hero-hands-v2.jpg", img_w=1300, img_h=1625,
+     fr=dict(slug="massotherapie-maux-de-tete-tension-montreal", nav="Maux de tête de tension",
+        title="Massothérapie et maux de tête de tension, Montréal | Brave",
+        desc="Maux de tête qui partent de la nuque ou de la mâchoire ? Massothérapie douce et en profondeur avec Maud Verney et Mamoun Bennani (RMPQ), Plateau-Mont-Royal.",
+        h1="Maux de tête de tension",
+        lead="Une bande qui serre autour du front, une douleur qui monte de la nuque vers l’arrière de la tête, une mâchoire crispée au réveil. Ces maux de tête-là répondent souvent bien au travail des tissus du cou, de la tête et de la mâchoire.",
+        alt="Des mains posées sur la nuque d’une personne allongée",
+        sections=[
+          ("Quand le massage peut aider", [
+            "Les maux de tête de tension viennent souvent de muscles qui restent contractés longtemps. La base du crâne, les côtés du cou, les épaules, les tempes et les muscles de la mâchoire. Le stress et le manque de sommeil les entretiennent.",
+            ("ul", ["Douleur qui serre plutôt qu’elle ne pulse",
+                    "Mal de tête qui empire en fin de journée de travail",
+                    "Mâchoire serrée ou grincement des dents la nuit",
+                    "Nuque raide en même temps que le mal de tête"])]),
+          ("Comment se passe la séance", [
+            "On travaille doucement d’abord, puis plus en profondeur, la nuque, la base du crâne, les épaules et le visage, en particulier les muscles qui ferment la mâchoire. Le rythme est lent, pour que le système nerveux puisse se déposer.",
+            "Beaucoup de personnes sentent la tête plus légère dès la fin de la séance. Pour un soulagement qui dure, on cherche avec vous ce qui déclenche les crises."]),
+          ("Quand consulter d’abord", [
+            "Un mal de tête soudain et très fort, accompagné de fièvre, de troubles de la vue ou de la parole, ou apparu après un coup à la tête, demande un avis médical rapide. Les migraines diagnostiquées sont un cas à part. On peut aider à réduire les tensions autour, en accord avec votre médecin."]),
+        ],
+        faq=[
+          ("Vous massez la mâchoire et le visage ?", "Oui, avec votre accord. Les muscles de la mâchoire sont souvent au cœur des maux de tête de tension, et on peut les travailler de l’extérieur."),
+          ("À quelle fréquence venir ?", "Au début, deux séances à deux semaines d’intervalle aident à voir ce qui change. Ensuite, une fois par mois suffit souvent comme entretien."),
+          ("Quelle durée choisir ?", "60 minutes pour la nuque, la tête et les épaules. 90 minutes si le dos est aussi très tendu."),
+        ]),
+     en=dict(slug="massage-tension-headaches-montreal", nav="Tension headaches",
+        title="Massage therapy for tension headaches, Montréal | Brave",
+        desc="Headaches that start in the neck or jaw? Gentle and deep massage therapy with Maud Verney and Mamoun Bennani (RMPQ), Plateau-Mont-Royal, Montréal.",
+        h1="Tension headaches",
+        lead="A band squeezing around the forehead, pain rising from the neck to the back of the head, a clenched jaw on waking. These headaches often respond well to work on the tissues of the neck, head and jaw.",
+        alt="Hands resting on the neck of a person lying down",
+        sections=[
+          ("When massage can help", [
+            "Tension headaches often come from muscles that stay contracted for a long time. The base of the skull, the sides of the neck, the shoulders, the temples and the jaw muscles. Stress and lack of sleep keep them going.",
+            ("ul", ["Pain that squeezes rather than throbs",
+                    "A headache that gets worse at the end of a workday",
+                    "A clenched jaw or grinding at night",
+                    "A stiff neck at the same time as the headache"])]),
+          ("How a session works", [
+            "We work gently first, then deeper, on the neck, the base of the skull, the shoulders and the face, especially the muscles that close the jaw. The pace is slow, so the nervous system can settle.",
+            "Many people feel their head lighter by the end of the session. For relief that lasts, we look with you at what triggers the headaches."]),
+          ("When to see a doctor first", [
+            "A sudden, very strong headache with fever, vision or speech problems, or one that started after a blow to the head needs quick medical advice. Diagnosed migraines are a separate case. We can help reduce the tension around them, in agreement with your doctor."]),
+        ],
+        faq=[
+          ("Do you massage the jaw and face?", "Yes, with your consent. The jaw muscles are often at the heart of tension headaches, and we can work them from the outside."),
+          ("How often should I come?", "At first, two sessions two weeks apart help show what changes. After that, once a month is often enough to maintain."),
+          ("Which length should I choose?", "60 minutes for the neck, head and shoulders. 90 minutes if your back is also very tight."),
+        ])),
+dict(key="c-chronique", who=["maud", "mamoun"], menu={"maud": [0, 1], "mamoun": [0]},
+     img="band-maud-hands-v2.jpg", img_w=1040, img_h=1300,
+     fr=dict(slug="massotherapie-douleur-chronique-montreal", nav="Douleur chronique",
+        title="Massothérapie et douleur chronique, Plateau-Mont-Royal | Brave",
+        desc="Une douleur qui dure depuis des mois ou des années ? Massothérapie lente, à l’écoute et en profondeur avec Maud Verney et Mamoun Bennani (RMPQ), à Montréal.",
+        h1="Vivre avec une douleur chronique",
+        lead="Quand une douleur dure depuis des mois, elle ne se loge plus seulement dans un muscle. Elle fatigue, elle inquiète, elle change la façon de bouger et de dormir. On travaille avec tout ça, lentement, sans forcer.",
+        alt="Les mains de Maud posées sur le dos d’une cliente",
+        sections=[
+          ("Ce que nous savons de la douleur qui dure", [
+            "Avec le temps, le corps apprend à se protéger. Les muscles restent sur leurs gardes, le système nerveux devient plus sensible, et des zones qui n’étaient pas touchées au départ finissent par tirer aussi. Ce n’est pas « dans votre tête ». C’est un corps qui s’est adapté.",
+            "C’est pour ça qu’on ne cherche pas seulement à « défaire un nœud ». On cherche à redonner au corps un sentiment de sécurité, pour qu’il puisse relâcher."]),
+          ("Comment on vous accompagne", [
+            "La première séance commence par une vraie discussion. Votre histoire, ce qui a été essayé, ce qui aide un peu, ce qui empire. On respecte vos limites, et on ne va jamais plus loin que ce que votre corps accepte ce jour-là.",
+            ("ul", ["Un toucher qui part du plus doux et va en profondeur seulement si c’est utile",
+                    "Du temps sur les zones voisines, pas seulement là où ça fait mal",
+                    "Une attention au système nerveux et à la respiration",
+                    "Une ou deux pistes simples à essayer entre les séances"])]),
+          ("Un travail d’équipe", [
+            "La douleur chronique se travaille rarement seul. On collabore volontiers avec votre médecin, physiothérapeute ou psychologue. Notre rôle est d’offrir un espace où votre corps peut se détendre et où vous repartez avec un peu plus de marge, séance après séance. C’est ce que nous appelons {link:approche}."]),
+        ],
+        faq=[
+          ("Et si le massage me fait mal ?", "On commence doucement et vous gardez le contrôle en tout temps. Avec une douleur chronique, le but n’est jamais de « passer à travers » la douleur, mais de rester dans ce que votre corps accepte."),
+          ("Faut-il une prescription ?", "Non. Certaines assurances en demandent une pour rembourser, vérifiez votre régime. Nous remettons un reçu RMPQ après chaque massage."),
+          ("Maud ou Mamoun ?", "Les deux reçoivent des personnes qui vivent avec une douleur chronique. Maud travaille beaucoup à partir de l’écoute et du système nerveux, Mamoun relie le travail manuel au mouvement et au renforcement. Le questionnaire de la page {link:soins} peut vous aider à choisir."),
+        ]),
+     en=dict(slug="massage-chronic-pain-montreal", nav="Chronic pain",
+        title="Massage therapy and chronic pain, Plateau-Mont-Royal | Brave",
+        desc="Pain that has lasted for months or years? Slow, attentive and deep massage therapy with Maud Verney and Mamoun Bennani (RMPQ), in Montréal.",
+        h1="Living with chronic pain",
+        lead="When pain has lasted for months, it no longer sits in just one muscle. It tires you, worries you, changes how you move and sleep. We work with all of that, slowly, without forcing.",
+        alt="Maud’s hands resting on a client’s back",
+        sections=[
+          ("What we know about pain that lasts", [
+            "Over time, the body learns to protect itself. Muscles stay on guard, the nervous system becomes more sensitive, and areas that weren’t involved at first start to pull too. It isn’t “in your head”. It’s a body that has adapted.",
+            "That’s why we don’t only try to “undo a knot”. We try to give the body a sense of safety again, so it can let go."]),
+          ("How we support you", [
+            "The first session starts with a real conversation. Your story, what has been tried, what helps a little, what makes it worse. We respect your limits and never go further than what your body accepts that day.",
+            ("ul", ["Touch that starts gently and goes deep only when useful",
+                    "Time on the surrounding areas, not only where it hurts",
+                    "Attention to the nervous system and the breath",
+                    "One or two simple things to try between sessions"])]),
+          ("Teamwork", [
+            "Chronic pain is rarely worked on alone. We’re happy to collaborate with your doctor, physiotherapist or psychologist. Our role is to offer a space where your body can relax and where you leave with a little more room, session after session. It’s what we call {link:approche}."]),
+        ],
+        faq=[
+          ("What if the massage hurts?", "We start gently and you stay in control at all times. With chronic pain, the goal is never to “push through” pain, but to stay within what your body accepts."),
+          ("Do I need a prescription?", "No. Some insurers require one to reimburse, so check your plan. We give an RMPQ receipt after every massage."),
+          ("Maud or Mamoun?", "Both see people living with chronic pain. Maud works a lot from listening and the nervous system, Mamoun connects hands-on work with movement and strength. The questionnaire on our {link:soins} page can help you choose."),
+        ])),
+]

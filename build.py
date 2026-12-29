@@ -11,14 +11,14 @@ Styles: src/style.css. Photos: src/img/.
 import os, re, shutil, html, hashlib, json, datetime
 from content import (T, BOOK, MENU, book, CALENDLY, TRAINING_PAGE, XFIT_MAPS, MAPS, SITE,
                      PHONE, PHONE_TEL, EMAIL_MAUD, EMAIL_MAMOUN, SITE_MAMOUN, SITE_MAUD)
-from pages import TREATMENTS, APPROACH, FAQ_PAGE, BLOG, POSTS
+from pages import TREATMENTS, APPROACH, FAQ_PAGE, BLOG, POSTS, CONDITIONS
 
 E = html.escape
 LANGS = ("fr", "en")
 CSSV = hashlib.sha1(open("src/style.css", "rb").read()).hexdigest()[:8]
 TODAY = datetime.date.today().isoformat()
 EXT = 'target="_blank" rel="noopener"'
-TREAT = {t["key"]: t for t in TREATMENTS}
+TREAT = {t["key"]: t for t in TREATMENTS + CONDITIONS}
 PORTRAIT = {"maud": "maud-portrait-v3.jpg", "mamoun": "mamoun-portrait-v2.jpg"}
 LLMS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "llms.txt"), encoding="utf-8").read()
 GMB_MAUD = "https://www.google.com/maps/place/?q=place_id:ChIJnyfGxn8byUwRyjY4zaYhK9Q"
@@ -37,7 +37,7 @@ PATHS = {
     "faq": {"fr": FAQ_PAGE["fr"]["slug"] + ".html", "en": "en/" + FAQ_PAGE["en"]["slug"] + ".html"},
     "blog": {"fr": BLOG["fr"]["slug"] + "/index.html", "en": "en/" + BLOG["en"]["slug"] + "/index.html"},
 }
-for _t in TREATMENTS:
+for _t in TREATMENTS + CONDITIONS:
     PATHS[_t["key"]] = {"fr": _t["fr"]["slug"] + ".html", "en": "en/" + _t["en"]["slug"] + ".html"}
 for _p in POSTS:
     PATHS[_p["key"]] = {"fr": BLOG["fr"]["slug"] + "/" + _p["fr"]["slug"] + ".html",
@@ -46,9 +46,11 @@ for _p in POSTS:
 # How a page is named when linked from inside a sentence
 LINK_LABEL = {
     "fr": {"approche": "notre approche", "t-profonds": "massage en profondeur", "t-myofascial": "relâchement myofascial",
-           "t-prenatal": "massage prénatal", "t-nerveux": "massage pour le système nerveux", "t-thai": "massage thaï"},
+           "t-prenatal": "massage prénatal", "t-nerveux": "massage pour le système nerveux", "t-thai": "massage thaï",
+           "c-tete": "les maux de tête de tension", "soins": "Soins et tarifs", "c-dos": "le mal de dos", "c-nuque": "la nuque et les épaules", "c-chronique": "la douleur chronique"},
     "en": {"approche": "our approach", "t-profonds": "deep tissue massage", "t-myofascial": "myofascial release",
-           "t-prenatal": "prenatal massage", "t-nerveux": "nervous system massage", "t-thai": "Thai massage"},
+           "t-prenatal": "prenatal massage", "t-nerveux": "nervous system massage", "t-thai": "Thai massage",
+           "c-tete": "tension headaches", "soins": "Treatments", "c-dos": "back pain", "c-nuque": "neck and shoulders", "c-chronique": "chronic pain"},
 }
 for _p in POSTS:
     LINK_LABEL["fr"][_p["key"]] = "« " + _p["fr"]["title"] + " »"
@@ -352,6 +354,11 @@ class Site:
   <p class="small">{E(t["receipts"])}</p>
 </div></section>'''
 
+    def cond_links(self, frm, lang):
+        label = "Vous consultez pour" if lang == "fr" else "You’re coming in for"
+        links = "".join(f'<a href="{self.url(frm, c["key"], lang)}">{E(c[lang]["nav"])}</a>' for c in CONDITIONS)
+        return f'<nav class="conds" aria-label="{E(label)}"><span class="conds-label">{E(label)}</span>{links}</nav>'
+
     # ---------------------------------------------------------------- pages
     def home(self, lang):
         t = T[lang]; h = t["hero2"]
@@ -407,6 +414,7 @@ class Site:
     <div class="split"><h2 class="h2">{E(t["expertise"]["h"])}</h2><p class="lead">{E(t["expertise"]["p"])}</p></div>
     <p class="list-label">{E(t["soins_label"])}</p>
     <nav class="soins" aria-label="{E(t["soins_label"])}">{rows}</nav>
+    {self.cond_links(frm, lang)}
     <p class="small soins-more"><a href="{TRAINING_PAGE[lang]}">{E(t["training_line"])} →</a> · <a href="{self.url(frm, "soins", lang)}">{E(t["others"])} →</a></p>
   </div>
 </section>
@@ -455,7 +463,7 @@ class Site:
   <h1 class="h1">{E(sp["h1"])}</h1>
   <p class="lead">{E(sp["lead"])}</p>
 </div></section>
-<section class="sec tight"><div class="wrap">{self.treatment_cards(frm, lang)}{self.chooser(frm, lang)}</div></section>
+<section class="sec tight"><div class="wrap">{self.treatment_cards(frm, lang)}{self.cond_links(frm, lang)}{self.chooser(frm, lang)}</div></section>
 <section class="sec" id="tarifs"><div class="wrap">
   <div class="intro-block"><h2 class="h2">{E(t["pp_h"])}</h2><p class="lead">{E(t["pp_lead"])}</p></div>
   <div class="people">{self.person(frm, lang, "maud")}{self.person(frm, lang, "mamoun")}</div>
@@ -604,7 +612,7 @@ class Site:
     def run(self):
         for lang in LANGS:
             self.home(lang); self.soins(lang); self.approach(lang); self.faq(lang); self.blog(lang)
-            for tr in TREATMENTS:
+            for tr in TREATMENTS + CONDITIONS:
                 self.treatment(tr, lang)
             for p in POSTS:
                 self.post(p, lang)
