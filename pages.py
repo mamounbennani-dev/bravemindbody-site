@@ -731,3 +731,34 @@ dict(key="c-chronique", who=["maud", "mamoun"], menu={"maud": [0, 1], "mamoun": 
           ("Maud or Mamoun?", "Both see people living with chronic pain. Maud works a lot from listening and the nervous system, Mamoun connects hands-on work with movement and strength. The questionnaire on our {link:soins} page can help you choose."),
         ])),
 ]
+
+
+# ------------------------------------------------------------------ privacy (Québec Law 25)
+PRIVACY = {
+"fr": dict(
+  slug="confidentialite", nav="Confidentialité",
+  title="Politique de confidentialité · Brave Mind Body",
+  desc="Comment Maud Verney et Mamoun Bennani, massothérapeutes au studio Brave à Montréal, recueillent, utilisent et protègent vos renseignements personnels.",
+  h1="Politique de confidentialité", updated="Dernière mise à jour, décembre 2026",
+  sections=[
+    ("Qui est responsable", "<p>Maud Verney et Mamoun Bennani, massothérapeutes membres du RMPQ, sont responsables de la protection de vos renseignements personnels au studio Brave. Pour nous joindre, écrivez à <a href=\"mailto:maud.kcl.verney@gmail.com\">maud.kcl.verney@gmail.com</a> ou à <a href=\"mailto:mamounbennani@gmail.com\">mamounbennani@gmail.com</a>, ou appelez au <a href=\"tel:+14388682805\">438 868-2805</a>.</p>"),
+    ("Ce que nous recueillons et pourquoi", "<ul><li><b>Prise de rendez-vous.</b> Votre nom, vos coordonnées et l’heure de vos rendez-vous, recueillis par GOrendezvous pour réserver vos séances et vous les rappeler. Pour une consultation d’entraînement avec Mamoun, Calendly recueille les mêmes informations.</li><li><b>Renseignements de santé.</b> Ce que vous nous indiquez dans le formulaire de réservation ou pendant une séance (motif de consultation, blessures, conditions). Ils servent uniquement à vous offrir des soins sécuritaires et à tenir votre dossier client, comme l’exige la massothérapie. Les reçus d’assurance ne contiennent que ce que votre assureur demande.</li><li><b>Visites du site.</b> Un simple compteur des pages vues et des clics sur les boutons de réservation, sans témoins (cookies) et sans données qui vous identifient.</li></ul>"),
+    ("Qui y a accès", "<p>Maud et Mamoun seulement. Le studio utilise un même compte GOrendezvous, donc votre dossier peut être consulté par l’un ou l’autre, par exemple si vous réservez avec les deux. Vos renseignements ne sont jamais vendus ni partagés à des fins publicitaires. Ils sont hébergés par les services que nous utilisons (GOrendezvous, Calendly, Google, Cloudflare), dont certains peuvent les conserver à l’extérieur du Québec.</p>"),
+    ("Combien de temps", "<p>Les dossiers clients sont conservés pendant la durée exigée par les obligations professionnelles et fiscales, puis détruits. Les statistiques du site sont conservées uniquement sous forme de statistiques.</p>"),
+    ("Vos droits", "<p>Vous pouvez demander à consulter, corriger ou supprimer vos renseignements, ou retirer votre consentement, en nous écrivant à l’une des adresses ci-dessus. Nous vous répondrons dans un délai de 30 jours.</p>"),
+  ],
+),
+"en": dict(
+  slug="privacy", nav="Privacy",
+  title="Privacy policy · Brave Mind Body",
+  desc="How Maud Verney and Mamoun Bennani, massage therapists at the Brave studio in Montréal, collect, use and protect your personal information.",
+  h1="Privacy policy", updated="Last updated December 2026",
+  sections=[
+    ("Who is responsible", "<p>Maud Verney and Mamoun Bennani, registered massage therapists (RMPQ), are responsible for protecting your personal information at the Brave studio. To reach us, write to <a href=\"mailto:maud.kcl.verney@gmail.com\">maud.kcl.verney@gmail.com</a> or <a href=\"mailto:mamounbennani@gmail.com\">mamounbennani@gmail.com</a>, or call <a href=\"tel:+14388682805\">438 868-2805</a>.</p>"),
+    ("What we collect and why", "<ul><li><b>Booking.</b> Your name, contact details and appointment times, collected by GOrendezvous to book your sessions and remind you of them. For a training consultation with Mamoun, Calendly collects the same information.</li><li><b>Health information.</b> What you tell us in the booking form or during a session (reason for your visit, injuries, conditions). It is used only to give you safe care and keep your client file, as massage therapy requires. Insurance receipts contain only what your insurer asks for.</li><li><b>Website visits.</b> A simple count of page views and clicks on the booking buttons, with no cookies and no data that identifies you.</li></ul>"),
+    ("Who can see it", "<p>Only Maud and Mamoun. The studio uses one shared GOrendezvous account, so your file can be seen by either of us, for example if you book with both. Your information is never sold or shared for advertising. It is held by the services we use (GOrendezvous, Calendly, Google, Cloudflare), some of which may store it outside Québec.</p>"),
+    ("How long", "<p>Client files are kept for the period required by professional and tax obligations, then destroyed. Website statistics are kept as statistics only.</p>"),
+    ("Your rights", "<p>You can ask to see, correct or delete your information, or withdraw your consent, by writing to either address above. We will reply within 30 days.</p>"),
+  ],
+),
+}

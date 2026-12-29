@@ -4,6 +4,8 @@
 //    Google results keep working.
 // 3. Serves the finished site from /dist.
 const OLD_PAGES = {
+  "/reserver": "/massotherapie",
+  "/book": "/en/massage-therapy",
   "/services-9": "/massotherapie",
   "/projects": "/#contact",
   "/contact": "/#contact",

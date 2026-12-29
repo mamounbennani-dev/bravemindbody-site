@@ -11,7 +11,7 @@ Styles: src/style.css. Photos: src/img/.
 import os, re, shutil, html, hashlib, json, datetime
 from content import (T, BOOK, MENU, book, CALENDLY, TRAINING_PAGE, XFIT_MAPS, MAPS, SITE,
                      PHONE, PHONE_TEL, EMAIL_MAUD, EMAIL_MAMOUN, SITE_MAMOUN, SITE_MAUD)
-from pages import TREATMENTS, APPROACH, FAQ_PAGE, BLOG, POSTS, CONDITIONS
+from pages import TREATMENTS, APPROACH, FAQ_PAGE, BLOG, POSTS, CONDITIONS, PRIVACY
 
 E = html.escape
 LANGS = ("fr", "en")
@@ -36,6 +36,7 @@ PATHS = {
     "approche": {"fr": APPROACH["fr"]["slug"] + ".html", "en": "en/" + APPROACH["en"]["slug"] + ".html"},
     "faq": {"fr": FAQ_PAGE["fr"]["slug"] + ".html", "en": "en/" + FAQ_PAGE["en"]["slug"] + ".html"},
     "blog": {"fr": BLOG["fr"]["slug"] + "/index.html", "en": "en/" + BLOG["en"]["slug"] + "/index.html"},
+    "privacy": {"fr": PRIVACY["fr"]["slug"] + ".html", "en": "en/" + PRIVACY["en"]["slug"] + ".html"},
 }
 for _t in TREATMENTS + CONDITIONS:
     PATHS[_t["key"]] = {"fr": _t["fr"]["slug"] + ".html", "en": "en/" + _t["en"]["slug"] + ".html"}
@@ -176,7 +177,7 @@ class Site:
       <div><h2>{E(t["ft_studio"])}</h2><span>Studio 101-A</span><span>{E(t["street"])}</span><span>Montréal (Québec)</span><a href="tel:{PHONE_TEL}">{PHONE}</a></div>
     </div>
     <nav class="foot-links" aria-label="{E(t["sv_h"])}"><a href="{self.url(frm, "soins", lang)}">{E(t["sv_h"])}</a>{treat_links}<a href="{self.url(frm, "approche", lang)}">{E(APPROACH[lang]["nav"])}</a><a href="{self.url(frm, "blog", lang)}">{E(BLOG[lang]["nav"])}</a><a href="{self.url(frm, "faq", lang)}">{E(FAQ_PAGE[lang]["nav"])}</a></nav>
-    <div class="foot-base"><span>© {datetime.date.today().year} Brave Mind Body · Montréal</span><a href="{self.url(frm, key or "home", other)}" lang="{other}" hreflang="{other}">{E(t["other_label"])}</a></div>
+    <div class="foot-base"><span>© {datetime.date.today().year} Brave Mind Body · Montréal · <a href="{self.url(frm, "privacy", lang)}">{E(PRIVACY[lang]["nav"])}</a></span><a href="{self.url(frm, key or "home", other)}" lang="{other}" hreflang="{other}">{E(t["other_label"])}</a></div>
   </div>
 </footer>
 <div class="bookbar" aria-label="{E(t["book_bar"])}">
@@ -556,6 +557,17 @@ class Site:
         self.page("faq", lang, f["title"], f["desc"], body, current="faq",
                   ld=[self.faq_ld(lang, t["faq"]), self.crumbs_ld(lang, [("faq", f["h1"])])])
 
+    def privacy(self, lang):
+        d = PRIVACY[lang]
+        def body(frm):
+            secs = "".join(f'<h2>{E(h)}</h2>{html_}' for h, html_ in d["sections"])
+            return f'''<section class="page-head sec"><div class="wrap">
+  <h1 class="h1">{E(d["h1"])}</h1>
+  <p class="small">{E(d["updated"])}</p>
+</div></section>
+<section class="sec tight"><div class="wrap"><div class="prose">{secs}</div></div></section>'''
+        self.page("privacy", lang, d["title"], d["desc"], body)
+
     def blog(self, lang):
         b = BLOG[lang]
         def body(frm):
@@ -611,7 +623,7 @@ class Site:
     # ---------------------------------------------------------------- write
     def run(self):
         for lang in LANGS:
-            self.home(lang); self.soins(lang); self.approach(lang); self.faq(lang); self.blog(lang)
+            self.home(lang); self.soins(lang); self.approach(lang); self.faq(lang); self.blog(lang); self.privacy(lang)
             for tr in TREATMENTS + CONDITIONS:
                 self.treatment(tr, lang)
             for p in POSTS:
@@ -641,6 +653,24 @@ class Site:
                         part = re.sub(r" ([:;!?»])", nb + r"\1", part)
                         parts[i] = re.sub(r"« ", "«" + nb, part)
                 self.files[path] = "".join(parts)
+        # Lighter photos: a .webp copy of every .jpg, used by the pages (the .jpg stays for link previews)
+        try:
+            from PIL import Image
+        except ImportError:
+            Image = None
+        if Image:
+            imgdir = os.path.join(self.out, "img")
+            for f in os.listdir(imgdir):
+                if f.lower().endswith(".jpg"):
+                    Image.open(os.path.join(imgdir, f)).convert("RGB").save(os.path.join(imgdir, f[:-4] + ".webp"), "WEBP", quality=78, method=4)
+            jpg_src = re.compile(r'((?:src|href)="[^"]*img/[^"]+?)\.jpg"')
+            for path in list(self.files):
+                if path.endswith(".html"):
+                    self.files[path] = jpg_src.sub(r'\1.webp"', self.files[path])
+            css = os.path.join(self.out, "style.css")
+            if os.path.exists(css):
+                with open(css, encoding="utf-8") as fh: c = fh.read()
+                with open(css, "w", encoding="utf-8") as fh: fh.write(c.replace('img/hero-duo.jpg', 'img/hero-duo.webp'))
         for path, text in self.files.items():
             p = os.path.join(self.out, path)
             os.makedirs(os.path.dirname(p) or ".", exist_ok=True)

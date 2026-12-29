@@ -30,7 +30,7 @@ def book(who, lang, service_id=None):
     """Booking link in the visitor's language. who: "maud", "mamoun" or "studio" (first available with either).
     With service_id, it opens GOrendezvous on that exact service (and length)."""
     url = BOOK[who] + (f"&includedServiceIds={service_id}" if service_id else "")
-    return url + "&culture=" + lang
+    return url + ("&culture=fr-CA" if lang == "fr" else "")
 
 # Each practitioner's services on GOrendezvous: (name FR, name EN, [(minutes, price, service id), ...])
 MENU = {

@@ -5,7 +5,7 @@
   "main": "worker/index.js",
   // Rebuilds the site from content.py / pages.py on every deploy,
   // so edits made directly on GitHub go live without a local build.
-  "build": { "command": "python3 build.py" },
+  "build": { "command": "(python3 -m pip install --quiet pillow || python3 -m pip install --quiet --break-system-packages pillow) && python3 build.py" },
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
