@@ -281,6 +281,8 @@ class Site:
                             f'<span class="chip-d">{E(a)}</span><span class="chip-p">{E(b)}</span></a>' for a, b in tr["chips"])
             out.append(f'<div class="svc-group"><p class="svc-name">{E(tr["menu_name"])}</p><div class="chips">{chips}</div>'
                        f'<p class="small chip-note">{E(tr["chip_note"])} <a href="{CALENDLY}" {EXT}>{E(tr["cta"])}</a></p></div>')
+        if out:
+            out.append(f'<p class="small chip-note">{"Taxes incluses." if lang == "fr" else "Taxes included."}</p>')
         return "".join(out)
 
     def person(self, frm, lang, key):
