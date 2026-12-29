@@ -11,6 +11,17 @@ const OLD_PAGES = {
   "/%C3%A0-propos": "/approche",
   "/blog": "/blogue/",
   "/general-9": "/blogue/",
+  "/rendez-vous": "/massotherapie",
+  "/copie-de-rendez-vous": "/massotherapie",
+  "/notre-equipe": "/approche#equipe",
+  "/en/rendez-vous": "/en/massage-therapy",
+  "/en/copie-de-rendez-vous": "/en/massage-therapy",
+  "/en/notre-equipe": "/en/approach#equipe",
+  "/en/services-9": "/en/massage-therapy",
+  "/en/projects": "/en/#contact",
+  "/en/contact": "/en/#contact",
+  "/en/a-propos": "/en/approach",
+  "/en/blog": "/en/blog/",
 };
 
 // 4. Counts visits and booking clicks (no cookies, no personal data) and sends them to
@@ -62,7 +73,9 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     const path = url.pathname.replace(/\/+$/, "") || "/";
-    if (path.toLowerCase() === "/entrainement") return Response.redirect("https://www.mamounbennani.com/fr/entrainement-personnel", 301);
+    const lp = path.toLowerCase();
+    if (lp === "/entrainement" || lp === "/entrainement-personnel") return Response.redirect("https://www.mamounbennani.com/fr/entrainement-personnel", 301);
+    if (lp === "/en/entrainement" || lp === "/en/entrainement-personnel") return Response.redirect("https://www.mamounbennani.com/personal-training", 301);
     const to = OLD_PAGES[path] || OLD_PAGES[path.toLowerCase()];
     if (to) return Response.redirect(url.origin + to, 301);
     if (path.startsWith("/post/") || path.startsWith("/blog/")) return Response.redirect(url.origin + "/blogue/", 301);

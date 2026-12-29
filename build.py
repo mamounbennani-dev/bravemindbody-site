@@ -20,6 +20,9 @@ TODAY = datetime.date.today().isoformat()
 EXT = 'target="_blank" rel="noopener"'
 TREAT = {t["key"]: t for t in TREATMENTS}
 PORTRAIT = {"maud": "maud-portrait-v3.jpg", "mamoun": "mamoun-portrait-v2.jpg"}
+LLMS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "llms.txt"), encoding="utf-8").read()
+GMB_MAUD = "https://www.google.com/maps/place/?q=place_id:ChIJnyfGxn8byUwRyjY4zaYhK9Q"
+GMB_MAMOUN = "https://www.google.com/maps?cid=11642148420572315637"
 WORK = {"maud": "work-maud.jpg", "mamoun": "work-mamoun.jpg"}
 WORK_ALT = {"fr": {"maud": "Maud travaille le dos d’une cliente avec l’avant-bras", "mamoun": "Mamoun masse le dos d’un client dans la lumière chaude du studio"}, "en": {"maud": "Maud working on a client’s back with her forearm", "mamoun": "Mamoun giving a back massage in the warm light of the studio"}}
 FULLNAME = {"maud": "Maud Verney", "mamoun": "Mamoun Bennani"}
@@ -432,10 +435,15 @@ class Site:
               "name": "Brave Mind Body", "url": SITE + "/", "image": SITE + "/img/og.jpg", "logo": SITE + "/img/logo.png",
               "description": t["desc"], "telephone": "+14388682805", "priceRange": "$$",
               "address": {"@type": "PostalAddress", "streetAddress": "350 boulevard Saint-Joseph E, studio 101-A",
-                          "addressLocality": "Montréal", "addressRegion": "QC", "addressCountry": "CA"},
-              "areaServed": "Plateau-Mont-Royal, Montréal",
-              "employee": [{"@type": "Person", "name": "Maud Verney", "jobTitle": "Massothérapeute (RMPQ)"},
-                           {"@type": "Person", "name": "Mamoun Bennani", "jobTitle": "Massothérapeute (RMPQ)", "url": "https://www.mamounbennani.com/"}],
+                          "addressLocality": "Montréal", "addressRegion": "QC", "postalCode": "H2T 1J4", "addressCountry": "CA"},
+              "geo": {"@type": "GeoCoordinates", "latitude": 45.5255539, "longitude": -73.5881476},
+              "hasMap": MAPS,
+              "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:00", "closes": "20:00"}],
+              "areaServed": [{"@type": "Place", "name": n} for n in ["Plateau-Mont-Royal", "Mile End", "Outremont", "Rosemont", "Montréal"]],
+              "knowsLanguage": ["fr", "en"],
+              "sameAs": [GMB_MAUD, GMB_MAMOUN],
+              "employee": [{"@type": "Person", "name": "Maud Verney", "jobTitle": "Massothérapeute (RMPQ)", "sameAs": [GMB_MAUD]},
+                           {"@type": "Person", "name": "Mamoun Bennani", "jobTitle": "Massothérapeute (RMPQ) et entraîneur certifié (NSCA)", "url": "https://www.mamounbennani.com/", "sameAs": ["https://www.mamounbennani.com/", GMB_MAMOUN]}],
               "potentialAction": {"@type": "ReserveAction", "target": BOOK["studio"]}}
         self.page("home", lang, t["title"], t["desc"], body, ld=[ld])
 
@@ -603,6 +611,7 @@ class Site:
         self.not_found()
         if self.clean:
             self.files["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n"
+            self.files["llms.txt"] = LLMS
             urls = "".join(
                 f'<url><loc>{absolute(k, l)}</loc><lastmod>{TODAY}</lastmod>'
                 f'<xhtml:link rel="alternate" hreflang="fr" href="{absolute(k, "fr")}"/><xhtml:link rel="alternate" hreflang="en" href="{absolute(k, "en")}"/></url>'

@@ -48,7 +48,7 @@ MENU = {
 T = {
 # =============================================================== FRANÇAIS
 "fr": dict(
-  title="Brave · Massothérapie dans le Plateau-Mont-Royal, Montréal",
+  title="Massothérapie dans le Plateau-Mont-Royal, Montréal | Brave",
   desc="Studio de massothérapie de Maud Verney et Mamoun Bennani (RMPQ). Tissus profonds, myofascial, prénatal, thaï. Métro Laurier. Reçus d’assurance.",
   skip="Aller au contenu", menu="Menu", book="Réserver", other="EN", other_label="English",
   nav=[("approche", "Approche"), ("soins", "Soins"), ("home#reserver", "Maud et Mamoun"), ("blog", "Blogue"), ("faq", "Questions"), ("#contact", "Contact")],
@@ -212,7 +212,7 @@ T = {
 
 # =============================================================== ENGLISH
 "en": dict(
-  title="Brave · Massage therapy in the Plateau-Mont-Royal, Montréal",
+  title="Massage therapy in the Plateau-Mont-Royal, Montréal | Brave",
   desc="Massage studio of Maud Verney and Mamoun Bennani (RMPQ). Deep tissue, myofascial release, prenatal, Thai. Near Laurier metro. Insurance receipts.",
   skip="Skip to content", menu="Menu", book="Book", other="FR", other_label="Français",
   nav=[("approche", "Approach"), ("soins", "Treatments"), ("home#reserver", "Maud and Mamoun"), ("blog", "Blog"), ("faq", "Questions"), ("#contact", "Contact")],
