@@ -156,7 +156,7 @@ class Site:
     <a class="brand" href="{self.url(frm, "home", lang)}"><img src="{self.asset(frm, "img/logo.png")}" alt="Brave Mind Body" width="88" height="44"></a>
     <nav class="nav" id="nav" aria-label="{E(t["menu"])}">{"".join(items)}</nav>
     <div class="tools">
-      <a class="lang" href="{switch}" hreflang="{other}" lang="{other}" aria-label="{E(t["other_label"])}">{t["other"]}</a>
+      <a class="lang" href="{switch}" hreflang="{other}" lang="{other}" aria-label="{t["other"]} ({E(t["other_label"])})">{t["other"]}</a>
       <a class="btn btn-dark" href="{self.url(frm, "home", lang, "#reserver")}">{E(t["book"])}</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">{E(t["menu"])}</button>
     </div>
@@ -179,11 +179,11 @@ class Site:
     <div class="foot-base"><span>© {datetime.date.today().year} Brave Mind Body · Montréal · <a href="{self.url(frm, "privacy", lang)}">{E(PRIVACY[lang]["nav"])}</a></span><a href="{self.url(frm, key or "home", other)}" lang="{other}" hreflang="{other}">{E(t["other_label"])}</a></div>
   </div>
 </footer>
-<div class="bookbar" aria-label="{E(t["book_bar"])}">
+<aside class="bookbar" aria-label="{"Réservation rapide" if lang == "fr" else "Quick booking"}">
   <span class="bb-label">{E(t["book_bar"])}</span>
   <a class="btn btn-cream" href="{book("maud", lang)}" {EXT}>Maud</a>
   <a class="btn btn-light" href="{book("mamoun", lang)}" {EXT}>Mamoun</a>
-</div>
+</aside>
 <script>
 {{
   // counts clicks on booking and contact links (no cookies, no personal data)
@@ -265,8 +265,8 @@ class Site:
                 continue
             name = fr_name if lang == "fr" else en_name
             chips = "".join(
-                f'<a class="chip" href="{book(key, lang, sid)}" {EXT} aria-label="{E(t["book"])} : {E(name)}, {mins} min, {price_txt(price, lang)}">'
-                f'<span class="chip-d">{mins} min</span><span class="chip-p">{price_txt(price, lang)}</span></a>'
+                f'<a class="chip" href="{book(key, lang, sid)}" {EXT}><span class="visually-hidden">{E(t["book"])}, {E(name)}, </span>'
+                f'<span class="chip-d">{mins} min</span> <span class="chip-p">{price_txt(price, lang)}</span></a>'
                 for mins, price, sid in rows)
             out.append(f'<div class="svc-group"><p class="svc-name">{E(name)}</p><div class="chips">{chips}</div></div>')
         for who, label, price in extra:
@@ -276,8 +276,8 @@ class Site:
                        f'<span class="chip-d">{E(label[lang])}</span><span class="chip-p">{E(price[lang])}</span></a></div></div>')
         if groups is None and key == "mamoun":
             tr = t["training"]
-            chips = "".join(f'<a class="chip" href="{CALENDLY}" {EXT} aria-label="{E(tr["cta"])} : {E(tr["menu_name"])}, {E(a)} {E(b)}">'
-                            f'<span class="chip-d">{E(a)}</span><span class="chip-p">{E(b)}</span></a>' for a, b in tr["chips"])
+            chips = "".join(f'<a class="chip" href="{CALENDLY}" {EXT} ><span class="visually-hidden">{E(tr["cta"])}, {E(tr["menu_name"])}, </span>'
+                            f'<span class="chip-d">{E(a)}</span> <span class="chip-p">{E(b)}</span></a>' for a, b in tr["chips"])
             out.append(f'<div class="svc-group"><p class="svc-name">{E(tr["menu_name"])}</p><div class="chips">{chips}</div>'
                        f'<p class="small chip-note">{E(tr["chip_note"])} <a href="{CALENDLY}" {EXT}>{E(tr["cta"])}</a></p></div>')
         if out:
@@ -465,7 +465,7 @@ class Site:
   <h1 class="h1">{E(sp["h1"])}</h1>
   <p class="lead">{E(sp["lead"])}</p>
 </div></section>
-<section class="sec tight"><div class="wrap">{self.treatment_cards(frm, lang)}{self.cond_links(frm, lang)}{self.chooser(frm, lang)}</div></section>
+<section class="sec tight"><div class="wrap"><h2 class="visually-hidden">{E(sp["h1"])}</h2>{self.treatment_cards(frm, lang)}{self.cond_links(frm, lang)}{self.chooser(frm, lang)}</div></section>
 <section class="sec" id="tarifs"><div class="wrap">
   <div class="intro-block"><h2 class="h2">{E(t["pp_h"])}</h2><p class="lead">{E(t["pp_lead"])}</p></div>
   <div class="people">{self.person(frm, lang, "maud")}{self.person(frm, lang, "mamoun")}</div>
@@ -577,7 +577,7 @@ class Site:
   <h1 class="h1">{E(b["h1"])}</h1>
   <p class="lead">{E(b["lead"])}</p>
 </div></section>
-<section class="sec tight"><div class="wrap"><div class="posts">{self.post_cards(frm, lang, POSTS)}</div></div></section>'''
+<section class="sec tight"><div class="wrap"><h2 class="visually-hidden">{E(b["h1"])}</h2><div class="posts">{self.post_cards(frm, lang, POSTS)}</div></div></section>'''
         self.page("blog", lang, b["title"], b["desc"], body, current="blog",
                   ld=[self.crumbs_ld(lang, [("blog", b["h1"])])])
 

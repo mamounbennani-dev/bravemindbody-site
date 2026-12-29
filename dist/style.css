@@ -90,7 +90,7 @@ p{margin:0}
 .person img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 30%;align-self:start}
 .person-body{padding:clamp(24px,3.5vw,48px);display:flex;flex-direction:column;gap:14px;max-width:680px}
 .person h3{font-weight:400;font-size:32px;line-height:1.1}
-.person .role{font-size:14px;color:var(--accent)}
+.person .role{font-size:14px;color:#7F5033}
 .person .desc{color:var(--bark)}
 .person .btns{padding-top:8px;align-items:center}
 .person .btn{min-height:44px;font-size:14px}
@@ -333,7 +333,7 @@ p{margin:0}
 @media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
 .duo-col{display:flex;flex-direction:column;gap:12px}
 .duo-col h3{font:400 clamp(30px,3vw,38px)/1.1 var(--serif)}
-.duo-col .role{font-size:14px;color:var(--accent)}
+.duo-col .role{font-size:14px;color:#7F5033}
 .duo-col .desc{color:var(--bark);max-width:46ch}
 .duo-col .btns{align-items:center;padding-top:6px}
 
@@ -357,7 +357,7 @@ p{margin:0}
 .member img{width:100%;max-width:420px;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r)}
 .member>div{display:flex;flex-direction:column;gap:10px}
 .member h3{font:400 clamp(28px,3vw,36px)/1.1 var(--serif)}
-.member .role{font-size:14px;color:var(--accent)}
+.member .role{font-size:14px;color:#7F5033}
 .member .desc{color:var(--bark);max-width:46ch}
 .member .btns{align-items:center;padding-top:6px}
 .duo-face{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 35%;border-radius:var(--r);margin-bottom:10px}
