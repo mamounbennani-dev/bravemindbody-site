@@ -3,6 +3,9 @@
   // The finished site is in /dist (made by: python3 build.py).
   "name": "bravemindbody-site",
   "main": "worker/index.js",
+  // Rebuilds the site from content.py / pages.py on every deploy,
+  // so edits made directly on GitHub go live without a local build.
+  "build": { "command": "python3 build.py" },
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
