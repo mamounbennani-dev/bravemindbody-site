@@ -129,8 +129,7 @@ class Site:
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:image" content="{SITE}/img/{image}"><meta property="og:locale" content="{"fr_CA" if lang == "fr" else "en_CA"}">
 <meta name="theme-color" content="#F6F0E6">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="{self.asset(frm, "fonts/newsreader.woff2")}" as="font" type="font/woff2" crossorigin><link rel="preload" href="{self.asset(frm, "fonts/inter.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{a("style.css")}?v={CSSV}">
 <link rel="icon" type="image/png" href="{a("favicon.png")}"><link rel="apple-touch-icon" href="{a("img/icon-180.png")}">
 {lds}</head>
