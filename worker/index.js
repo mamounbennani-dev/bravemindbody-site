@@ -37,6 +37,7 @@ function isBot(request) {
   if (!h.get("accept-language")) return true; // every real browser sends its language
   if (/Chrome\/\d/.test(ua) && !/Edg|OPR|Firefox/.test(ua) && !h.get("sec-fetch-mode")) return true; // a real Chrome always sends this
   if (cf.asOrganization && HOSTING.test(cf.asOrganization)) return true;
+  if (SPAM_REF.test(h.get("referer") || "")) return true;
   return false;
 }
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto" });
