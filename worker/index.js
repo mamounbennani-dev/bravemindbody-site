@@ -29,7 +29,16 @@ const OLD_PAGES = {
 // 4. Counts visits and booking clicks (no cookies, no personal data) and sends them to
 //    Mamoun's coach area, where they show at app.mamounbennani.com/coach/stats?site=brave.
 const STATS_URL = "https://app.mamounbennani.com/__site", STATS_KEY = "bv-7Qm2xK9pLr4tWz6N";
-const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|curl|wget|python|headless|lighthouse|pingdom|uptime|monitor/i;
+const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|curl|wget|python|headless|lighthouse|pingdom|uptime|monitor|scan|fetch|go-http|axios|node-fetch|okhttp|java\/|libwww|httpclient|scrapy|phantom|selenium|puppeteer|playwright/i;
+const HOSTING = /amazon|aws|google|microsoft|azure|digitalocean|ovh|hetzner|linode|alibaba|tencent|oracle|vultr|choopa|leaseweb|contabo|m247|datacamp|scaleway|hostinger|ionos|huawei|hosting|host|server|cloud computing|cloud services|cloud infrastructure|data ?cent|colo|vps|dedicated|packet|equinix|zenlayer|cogent|hurricane|psychz|quadranet|servermania|frantech|ponynet|g-core|gcore|kamatera|upcloud|netcup|hostwinds|interserver|colocrossing|worldstream|serverius|tzulo|i3d|limestone|wholesale internet|bytedance/i;
+function isBot(request) {
+  const h = request.headers, ua = h.get("user-agent") || "", cf = request.cf || {};
+  if (!ua || BOT.test(ua)) return true;
+  if (!h.get("accept-language")) return true; // every real browser sends its language
+  if (/Chrome\/\d/.test(ua) && !/Edg|OPR|Firefox/.test(ua) && !h.get("sec-fetch-mode")) return true; // a real Chrome always sends this
+  if (cf.asOrganization && HOSTING.test(cf.asOrganization)) return true;
+  return false;
+}
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto" });
 async function visitorId(request, day) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(day + "|" + (request.headers.get("cf-connecting-ip") || "") + "|" + (request.headers.get("user-agent") || "") + "|brave-site"));
@@ -47,7 +56,7 @@ function source(request, url) {
   } catch { return "other"; }
 }
 function isPageView(request, url) {
-  if (request.method !== "GET" || !/text\/html/.test(request.headers.get("accept") || "") || BOT.test(request.headers.get("user-agent") || "")) return false;
+  if (request.method !== "GET" || !/text\/html/.test(request.headers.get("accept") || "") ) return false;
   return !/\.[a-z0-9]{2,5}$/i.test(url.pathname) || url.pathname.endsWith(".html");
 }
 async function send(body) {
@@ -56,10 +65,10 @@ async function send(body) {
 async function logVisit(request, url) {
   const day = today(), cf = request.cf || {}, ua = request.headers.get("user-agent") || "";
   const path = url.pathname.replace(/\.html$/, "").replace(/\/+$/, "") || "/";
-  await send({ t: "v", day, path, src: source(request, url), country: cf.country || "", city: cf.city || "", device: /mobile|iphone|android/i.test(ua) ? "mobile" : /ipad|tablet/i.test(ua) ? "tablet" : "desktop", lang: path.startsWith("/en") ? "en" : "fr", vid: await visitorId(request, day) });
+  await send({ t: "v", day, path, src: source(request, url), country: cf.country || "", city: cf.city || "", device: /mobile|iphone|android/i.test(ua) ? "mobile" : /ipad|tablet/i.test(ua) ? "tablet" : "desktop", lang: path.startsWith("/en") ? "en" : "fr", vid: await visitorId(request, day), bot: isBot(request), asorg: String(cf.asOrganization || "").slice(0, 80) });
 }
 async function logEvent(request) {
-  if (BOT.test(request.headers.get("user-agent") || "")) return;
+  if (isBot(request)) return;
   const b = await request.json().catch(() => ({})), kind = String(b.k || "").replace(/[^a-z_]/g, "").slice(0, 30); if (!kind) return;
   const day = today(); await send({ t: "e", day, kind, path: String(b.p || "").slice(0, 120), vid: await visitorId(request, day) });
 }
