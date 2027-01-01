@@ -31,7 +31,7 @@ const OLD_PAGES = {
 const STATS_URL = "https://app.mamounbennani.com/__site", STATS_KEY = "bv-7Qm2xK9pLr4tWz6N";
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|curl|wget|python|headless|lighthouse|pingdom|uptime|monitor|scan|fetch|go-http|axios|node-fetch|okhttp|java\/|libwww|httpclient|scrapy|phantom|selenium|puppeteer|playwright/i;
 const HOSTING = /amazon|aws|google|microsoft|azure|digitalocean|ovh|hetzner|linode|alibaba|tencent|oracle|vultr|choopa|leaseweb|contabo|m247|datacamp|scaleway|hostinger|ionos|huawei|hosting|host|server|cloud computing|cloud services|cloud infrastructure|data ?cent|colo|vps|dedicated|packet|equinix|zenlayer|cogent|hurricane|psychz|quadranet|servermania|frantech|ponynet|g-core|gcore|kamatera|upcloud|netcup|hostwinds|interserver|colocrossing|worldstream|serverius|tzulo|i3d|limestone|wholesale internet|bytedance/i;
-const SPAM_REF = /studioparachute|semalt|buttons-for|best-seo|seo-offer|traffic2|free-share|darodar|ilovevitaly|priceg|hulfingtonpost|get-free-traffic/i;
+const SPAM_REF = /semalt|buttons-for|best-seo|seo-offer|traffic2|free-share|darodar|ilovevitaly|priceg|hulfingtonpost|get-free-traffic/i;
 function isBot(request) {
   const h = request.headers, ua = h.get("user-agent") || "", cf = request.cf || {};
   if (!ua || BOT.test(ua)) return true;
